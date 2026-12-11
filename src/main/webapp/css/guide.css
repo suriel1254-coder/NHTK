@@ -1,0 +1,335 @@
+
+/* ========================================
+   1. 기본 설정
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    color: #142338;
+    font-family: "Hiragino Maru Gothic ProN",
+                 "Yu Gothic", Meiryo, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1 {
+    font-size: clamp(30px, 3.6vw, 54px);
+    margin: 0 0 12px;
+}
+
+h2 {
+    font-size: clamp(19px, 1.8vw, 27px);
+    margin: 0 0 12px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   2. 정착 가이드 전체 레이아웃
+======================================== */
+
+.guide {
+    width: min(94%, 1440px);
+    margin: 0 auto;
+    padding: 28px 0 44px;
+    flex: 1;
+}
+
+.crumb {
+    color: #66717c;
+    margin-bottom: 24px;
+    font-size: 15px;
+}
+
+
+/* ========================================
+   3. 상단 지역 소개 영역
+======================================== */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.hero img,
+.hero-placeholder {
+    width: 100%;
+    aspect-ratio: 2.65;
+    object-fit: cover;
+    border-radius: 28px;
+}
+
+.hero-placeholder {
+    display: grid;
+    place-items: center;
+    background: #e8f4fc;
+    color: #5689a5;
+    font-size: 40px;
+}
+
+.hero h2,
+.section-title {
+    border-left: 6px solid #70b5df;
+    padding-left: 12px;
+}
+
+
+/* ========================================
+   4. 상단 카테고리 탭
+======================================== */
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 24px 0;
+}
+
+.tabs a {
+    background: #e8f4fc;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.tabs a:first-child,
+.tabs a:hover {
+    background: #58a3cc;
+    color: white;
+}
+
+.guide section[id] {
+    scroll-margin-top: 20px;
+    margin-top: 26px;
+}
+
+
+/* ========================================
+   5. 정착 가이드 및 행정 안내 카드
+======================================== */
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 15px;
+    border: 1px solid #dce7ee;
+    border-radius: 20px;
+    min-height: 96px;
+}
+
+.tile strong {
+    display: block;
+    font-size: clamp(15px, 1.4vw, 21px);
+}
+
+.tile small {
+    display: block;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.tile b {
+    margin-left: auto;
+}
+
+.symbol {
+    font-size: 42px;
+    line-height: 1;
+    color: #5286a7;
+}
+
+
+/* ========================================
+   6. 카드별 배경 및 아이콘 색상
+======================================== */
+
+/* 분홍색 */
+
+.pink {
+    background: #fcf0f5;
+}
+
+.pink .symbol {
+    color: #ca7293;
+}
+
+/* 노란색 */
+
+.yellow {
+    background: #fcf7e9;
+}
+
+.yellow .symbol {
+    color: #b68b3e;
+}
+
+/* 하늘색 */
+
+.blue {
+    background: #edf7fc;
+}
+
+/* 초록색 */
+
+.green {
+    background: #f0f7eb;
+}
+
+.green .symbol {
+    color: #55965e;
+}
+
+/* 보라색 */
+
+.purple {
+    background: #f3effa;
+}
+
+.purple .symbol {
+    color: #8b7db8;
+}
+
+
+/* ========================================
+   7. 마우스 호버 및 포커스 효과
+======================================== */
+
+a.tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px #14233815;
+}
+
+a:focus-visible {
+    outline: 3px solid #1777af;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   8. 하단 체크리스트 및 지역 정보
+======================================== */
+
+.bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.bottom label {
+    display: block;
+    margin: 8px 0;
+}
+
+
+/* ========================================
+   9. 가이드 상세 페이지 레이아웃
+======================================== */
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 28px;
+}
+
+
+/* ========================================
+   10. 상세 페이지 왼쪽 사이드바
+======================================== */
+
+.detail-layout aside {
+    border: 1px solid #dce7ee;
+    border-radius: 18px;
+    padding: 16px;
+    align-self: start;
+}
+
+.side-link {
+    display: block;
+    padding: 14px 10px;
+    border-radius: 10px;
+}
+
+.side-link:hover,
+.side-link.active {
+    background: #fcf0f5;
+}
+
+
+/* ========================================
+   11. 상세 페이지 본문
+======================================== */
+
+.detail-layout article h2 {
+    margin-top: 28px;
+}
+
+.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.steps {
+    background: #edf7fc;
+    border-radius: 14px;
+    padding: 20px;
+    line-height: 2;
+}
+
+
+/* ========================================
+   12. 반응형 디자인
+======================================== */
+
+/* 태블릿 및 작은 화면 */
+
+@media (max-width: 850px) {
+
+    .tiles {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero,
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .tabs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* 모바일 화면 */
+
+@media (max-width: 480px) {
+
+    .tiles,
+    .bottom {
+        grid-template-columns: 1fr;
+    }
+
+}
