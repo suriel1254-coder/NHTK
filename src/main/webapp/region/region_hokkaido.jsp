@@ -456,66 +456,62 @@
             </section>
 
 
-            <%-- =====================================
-                 홋카이도 주요 도시 선택
-            ====================================== --%>
-
-            <section class="region-prefecture">
-
-
-                <%-- 도시 선택 제목 --%>
-
-                <h2 class="region-section-title">
-
-                    <span class="region-point"></span>
-
-                    市町村から探す
-
-                </h2>
-
-
-                <%-- 도시 선택 버튼 --%>
-
-                <div class="region-prefecture-list">
-
-
-                    <c:forTokens var="city"
-                                 items="${cityList}"
-                                 delims=",">
-
-                        <form action="${regionUrl}"
-                              method="post">
-
-                            <input type="hidden"
-                                   name="region"
-                                   value="hokkaido">
-
-                            <input type="hidden"
-                                   name="prefecture"
-                                   value="北海道">
-
-                            <input type="hidden"
-                                   name="city"
-                                   value="${city}市">
-
-
-                            <button type="submit"
-                                    class="region-prefecture-button">
-
-                                <c:out value="${city}" />市
-
-                                <span class="region-arrow"></span>
-
-                            </button>
-
-                        </form>
-
-                    </c:forTokens>
-
-
-                </div>
-
-            </section>
+			<%-- =====================================
+			     홋카이도 주요 도시 선택
+			     Guide Servlet 이동
+			====================================== --%>
+			
+			<c:url var="guideUrl" value="/Guide" />
+			
+			<section class="region-prefecture">
+			
+			    <h2 class="region-section-title">
+			
+			        <span class="region-point"></span>
+			
+			        市町村から探す
+			
+			    </h2>
+			
+			
+			    <div class="region-prefecture-list">
+			
+			        <c:forTokens var="city"
+			                     items="${cityList}"
+			                     delims=",">
+			
+			            <form action="${guideUrl}"
+			                  method="post"
+			                  accept-charset="UTF-8">
+			
+			                <%-- 홋카이도 지역 전달 --%>
+			
+			                <input type="hidden"
+			                       name="prefecture"
+			                       value="北海道">
+			
+			                <%-- 선택한 도시 전달 --%>
+			
+			                <input type="hidden"
+			                       name="city"
+			                       value="${city}市">
+			
+			                <button type="submit"
+			                        class="region-prefecture-button">
+			
+			                    <c:out value="${city}" />市
+			
+			                    <span class="region-arrow"></span>
+			
+			                </button>
+			
+			            </form>
+			
+			        </c:forTokens>
+			
+			    </div>
+			
+			</section>
 
 
             <%-- =====================================

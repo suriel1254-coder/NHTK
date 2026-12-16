@@ -12,7 +12,7 @@
 
 <c:url var="headerCommunity" value="/Community" />
 
-<c:url var="headerLogin" value="/Login" />
+<c:url var="headerLogin" value="/Member" />
 
 
 <%-- 헤더 로고 이미지 --%>
@@ -94,15 +94,18 @@
             </button>
 
 
-            <%-- 로그인 --%>
-
-            <button class="header-button login-link"
-                    type="submit"
-                    formaction="${headerLogin}">
-
-                ログイン
-
-            </button>
+			<%-- 로그인 화면 이동 --%>
+			
+			<button class="header-button login-link"
+			        type="submit"
+			        formaction="${headerLogin}"
+			        formmethod="post"
+			        name="t_gubun"
+			        value="loginPage">
+			
+			    ログイン
+			
+			</button>
 
 
         </form>

@@ -241,3 +241,27 @@
 .login-page * {
     font-family: "Zen Maru Gothic", sans-serif !important;
 }
+
+/* ========================================
+   Servlet 이동 버튼
+======================================== */
+
+.login-move-form {
+    margin: 0;
+    padding: 0;
+}
+
+:where(.login-move-form) button {
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: transparent;
+    border: none;
+
+    padding: 0;
+
+    font-family: inherit;
+    font-size: inherit;
+
+    cursor: pointer;
+}

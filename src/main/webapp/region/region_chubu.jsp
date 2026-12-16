@@ -4,15 +4,27 @@
 <%@ taglib prefix="c"
            uri="http://java.sun.com/jsp/jstl/core" %>
 
+
 <%-- Servlet 경로 --%>
+
 <c:url var="indexUrl" value="/Index" />
+
 <c:url var="regionUrl" value="/Region" />
 
+<c:url var="guideUrl" value="/Guide" />
+
+
 <%-- 중부 대표 사진 --%>
-<c:url var="photoUrl" value="/images/region_chubu.jpg" />
+
+<c:url var="photoUrl"
+       value="/images/region_chubu.jpg" />
+
 
 <%-- 중부 지도 --%>
-<c:url var="mapUrl" value="/images/chubu.png" />
+
+<c:url var="mapUrl"
+       value="/images/chubu.png" />
+
 
 <!DOCTYPE html>
 <html lang="ja">
@@ -113,7 +125,7 @@
                     </div>
 
 
-                    <%-- 중부 구성 지역 --%>
+                    <%-- 중부 지역 목록 --%>
 
                     <p class="region-description">
 
@@ -221,6 +233,7 @@
 
                         </span>
 
+
                         <span class="region-card-content">
 
                             <span class="region-card-title">
@@ -288,6 +301,7 @@
                             </svg>
 
                         </span>
+
 
                         <span class="region-card-content">
 
@@ -369,6 +383,7 @@
 
                         </span>
 
+
                         <span class="region-card-content">
 
                             <span class="region-card-title">
@@ -394,6 +409,7 @@
 
             <%-- =====================================
                  중부지방 6개 현 선택
+                 Guide Servlet으로 POST 전달
             ====================================== --%>
 
             <section class="region-prefecture">
@@ -412,12 +428,9 @@
                     <c:forEach var="prefecture"
                                items="${prefectureList}">
 
-                        <form action="${regionUrl}"
-                              method="post">
-
-                            <input type="hidden"
-                                   name="region"
-                                   value="chubu">
+                        <form action="${guideUrl}"
+                              method="post"
+                              accept-charset="UTF-8">
 
                             <input type="hidden"
                                    name="prefecture"
@@ -442,7 +455,7 @@
 
 
             <%-- =====================================
-                 선택한 항목 표시
+                 기존 생활 정보 카드 선택 처리
             ====================================== --%>
 
             <c:if test="${not empty param.category
@@ -453,21 +466,15 @@
                     <c:choose>
 
                         <c:when test="${param.category eq 'rent'}">
-
                             家賃相場
-
                         </c:when>
 
                         <c:when test="${param.category eq 'cost'}">
-
                             平均生活費
-
                         </c:when>
 
                         <c:when test="${param.category eq 'traffic'}">
-
                             交通アクセス
-
                         </c:when>
 
                         <c:otherwise>

@@ -20,9 +20,10 @@
     <c:set var="sidebarRegion" value="${localRegionName}" scope="request"/>
     <c:set var="sidebarOffice" value="行政窓口の案内" scope="request"/>
     <c:set var="topic" value="${empty param.topic ? 'home' : param.topic}"/>
-    <c:url var="localSidebarLink" value="/guide_detail.jsp"><c:param name="topic" value="local"/><c:param name="region" value="${cityKey}"/></c:url>
-    <c:set var="sidebarLocalUrl" value="${localSidebarLink}" scope="request"/>
-    <c:url var="back" value="/guide.jsp"><c:param name="region" value="${cityKey}"/></c:url>
+    
+	<%-- Servlet 이동 경로 --%>
+	<c:url var="indexUrl" value="/Index"/>
+	<c:url var="guideUrl" value="/Guide"/>
     <c:choose>
         <c:when test="${topic eq 'home'}"><c:set var="title" value="住まい探し"/></c:when>
         <c:when test="${topic eq 'phone'}"><c:set var="title" value="通信の契約"/></c:when>
@@ -37,7 +38,38 @@
         <c:otherwise><c:set var="title" value="ガイドが見つかりません。"/></c:otherwise>
     </c:choose>
     <main class="ng nd ${topic eq 'phone' ? 'nd-phone' : ''} ${topic eq 'bank' ? 'nd-bank' : ''} ${topic eq 'insurance' ? 'nd-insurance' : ''} ${topic eq 'move' ? 'nd-move' : ''} ${topic eq 'residence' ? 'nd-residence' : ''} ${topic eq 'number' ? 'nd-mynumber' : ''} ${topic eq 'office' ? 'nd-office' : ''} ${topic eq 'check' ? 'nd-check' : ''} ${topic eq 'local' ? 'nd-local' : ''}">
-        <div class="ng-crumb"><a href="<c:url value='/index'/>">HOME</a> / <a href="${back}">${(topic eq 'move' or topic eq 'residence' or topic eq 'number' or topic eq 'office') ? '行政手続き' : '定着ガイド'}</a> / <c:out value="${title}"/></div>
+        <%-- ========================================
+		     현재 위치 및 이전 페이지 이동
+		======================================== --%>
+		<div class="ng-crumb">
+		    <%-- 메인 화면 이동 --%>
+		    <form action="${indexUrl}" method="post" class="ng-crumb-form">
+		        <button type="submit" class="ng-crumb-button">
+		            HOME
+		        </button>
+		    </form>
+		    <span>/</span>
+		    <%-- 기존 지역의 정착 가이드로 이동 --%>
+		    <form action="${guideUrl}" method="post" class="ng-crumb-form">
+		        <input type="hidden" name="prefecture" value="${localRegionName}">
+		        <button type="submit" class="ng-crumb-button">
+		            <c:choose>
+		                <c:when test="${topic eq 'move' or topic eq 'residence' or topic eq 'number' or topic eq 'office'}">
+		                    行政手続き
+		                </c:when>
+		                <c:otherwise>
+		                    定着ガイド
+		                </c:otherwise>
+		            </c:choose>
+		        </button>
+		    </form>
+		    <span>/</span>
+		
+		    <%-- 현재 페이지 제목 --%>
+		    <span>
+		        <c:out value="${title}"/>
+		    </span>
+		</div>
         <section class="nd-hero">
             <c:if test="${topic eq 'local'}"><svg class="nd-hero-icon" viewBox="0 0 24 24" fill="none" stroke="#9781b5" stroke-width="1.6"><path d="M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg></c:if>
             <c:choose>

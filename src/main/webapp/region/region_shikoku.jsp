@@ -418,53 +418,53 @@
             </section>
 
 
-            <%-- =====================================
-                 시코쿠 지방 4개 현 선택
-            ====================================== --%>
-
-            <section class="region-prefecture">
-
-                <h2 class="region-section-title">
-
-                    <span class="region-point"></span>
-
-                    都道府県から探す
-
-                </h2>
-
-
-                <div class="region-prefecture-list">
-
-                    <c:forEach var="prefecture"
-                               items="${prefectureList}">
-
-                        <form action="${regionUrl}"
-                              method="post">
-
-                            <input type="hidden"
-                                   name="region"
-                                   value="shikoku">
-
-                            <input type="hidden"
-                                   name="prefecture"
-                                   value="${prefecture}">
-
-                            <button type="submit"
-                                    class="region-prefecture-button">
-
-                                <c:out value="${prefecture}" />
-
-                                <span class="region-arrow"></span>
-
-                            </button>
-
-                        </form>
-
-                    </c:forEach>
-
-                </div>
-
-            </section>
+			<%-- =====================================
+			     도도부현 선택
+			     Guide Servlet 이동
+			====================================== --%>
+			
+			<c:url var="guideUrl" value="/Guide" />
+			
+			<section class="region-prefecture">
+			
+			    <h2 class="region-section-title">
+			
+			        <span class="region-point"></span>
+			
+			        都道府県から探す
+			
+			    </h2>
+			
+			
+			    <div class="region-prefecture-list">
+			
+			        <c:forEach var="prefecture"
+			                   items="${prefectureList}">
+			
+			            <form action="${guideUrl}"
+			                  method="post"
+			                  accept-charset="UTF-8">
+			
+			                <input type="hidden"
+			                       name="prefecture"
+			                       value="${prefecture}">
+			
+			                <button type="submit"
+			                        class="region-prefecture-button">
+			
+			                    <c:out value="${prefecture}" />
+			
+			                    <span class="region-arrow"></span>
+			
+			                </button>
+			
+			            </form>
+			
+			        </c:forEach>
+			
+			    </div>
+			
+			</section>
 
 
             <%-- =====================================

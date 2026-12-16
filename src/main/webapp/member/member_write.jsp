@@ -150,15 +150,40 @@
                     </select>
                 </div>
 
-                <button type="submit" class="member-submit">新規会員登録</button>
-
-                <p class="member-login-text">
-                    すでにアカウントをお持ちですか？
-                    <a href="${pageContext.request.contextPath}/login">
-                        ログイン
-                    </a>
-                </p>
-            </form>
+			    <button type="submit"
+			            class="member-submit">
+			
+			        新規会員登録
+			
+			    </button>
+			
+			</form>
+			
+			
+			<%-- 로그인 화면 이동 --%>
+			
+			<form action="${pageContext.request.contextPath}/Member"
+			      method="post"
+			      class="member-login-form">
+			
+			    <input type="hidden"
+			           name="t_gubun"
+			           value="loginPage">
+			
+			    <p class="member-login-text">
+			
+			        すでにアカウントをお持ちですか？
+			
+			        <button type="submit"
+			                class="member-login-button">
+			
+			            ログイン
+			
+			        </button>
+			
+			    </p>
+			
+			</form>
         </div>
     </section>
 </main>
