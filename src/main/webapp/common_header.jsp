@@ -5,7 +5,7 @@
 
 <c:url var="headerAction" value="/Index" />
 <c:url var="headerCost" value="/Cost" />
-<c:url var="headerCommunity" value="/Community" />
+<c:url var="headerCommunity" value="/community" />
 <c:url var="headerLogin" value="/Member" />
 
 <%-- 헤더 로고 이미지 --%>
@@ -95,12 +95,12 @@
 
 
             <%-- 커뮤니티 --%>
-
-            <button class="header-button"
-                    type="submit"
-                    formaction="${headerCommunity}">
-                コミュニティー
-            </button>
+			<button class="header-button"
+			        type="submit"
+			        formaction="${headerCommunity}"
+			        formmethod="get">
+			    コミュニティー
+			</button>
 
 
             <%-- 로그인 상태에 따른 사용자 정보 표시 --%>
