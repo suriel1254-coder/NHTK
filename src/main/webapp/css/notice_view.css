@@ -1,0 +1,390 @@
+@charset "UTF-8";
+
+/* ========================================
+   공지사항 상세페이지 전체
+======================================== */
+
+.notice-view {
+    box-sizing: border-box;
+    width: min(100%, 820px);
+    min-height: 80vh;
+    margin: 0 auto;
+    padding: 28px clamp(16px, 3vw, 32px) 80px;
+
+    color: #17243c;
+    background-color: #ffffff;
+
+    font-family: "Yu Gothic", Meiryo, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.notice-view * {
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   SVG 아이콘
+======================================== */
+
+.notice-view .icon-definitions {
+    position: absolute;
+    overflow: hidden;
+}
+
+.notice-view .icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ========================================
+   목록으로 돌아가기
+======================================== */
+
+.notice-view .back-area {
+    margin-bottom: 36px;
+}
+
+.notice-view .back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #17243c;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.notice-view .back-button .icon {
+    width: 22px;
+    height: 22px;
+}
+
+.notice-view .back-button:hover {
+    color: #3489bb;
+}
+
+
+/* ========================================
+   게시글 상단
+======================================== */
+
+.notice-view .notice-heading {
+    padding-bottom: 23px;
+    border-bottom: 1px solid #dce3eb;
+}
+
+
+/* 공지사항 뱃지 */
+
+.notice-view .notice-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 7px 18px;
+
+    background-color: #d8edff;
+    color: #17243c;
+
+    border-radius: 7px;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.notice-view .notice-badge .icon {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* 게시글 제목 */
+
+.notice-view .notice-title {
+    margin: 18px 0 15px;
+
+    color: #101e38;
+
+    font-size: clamp(25px, 3vw, 32px);
+    font-weight: 700;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   작성자 / 작성일 / 조회수
+======================================== */
+
+.notice-view .notice-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    color: #35445b;
+    font-size: 14px;
+}
+
+.notice-view .notice-writer {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    font-weight: 600;
+}
+
+.notice-view .notice-writer .icon {
+    width: 19px;
+    height: 19px;
+}
+
+.notice-view .notice-date {
+    font-weight: 400;
+}
+
+.notice-view .notice-hit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.notice-view .notice-hit .icon {
+    width: 21px;
+    height: 21px;
+}
+
+.notice-view .meta-dot {
+    color: #718096;
+}
+
+
+/* ========================================
+   게시글 본문
+======================================== */
+
+.notice-view .notice-content {
+    padding-top: 28px;
+
+    color: #1d2b42;
+    font-size: 16px;
+    line-height: 1.95;
+
+    overflow-wrap: anywhere;
+}
+
+.notice-view .notice-content p {
+    margin: 0 0 12px;
+}
+
+
+/* ========================================
+   파란색 안내 박스
+======================================== */
+
+.notice-view .notice-guide {
+    margin: 34px 0;
+    padding: 24px 26px;
+
+    background-color: #eaf5fc;
+
+    border: none;
+    border-radius: 12px;
+}
+
+
+/* 안내 제목 */
+
+.notice-view .guide-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin: 0 0 17px;
+
+    color: #17243c;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.notice-view .guide-title .icon {
+    width: 26px;
+    height: 26px;
+
+    color: #247caf;
+}
+
+
+/* 안내 목록 */
+
+.notice-view .guide-list {
+    margin: 0;
+    padding-left: 22px;
+
+    list-style: disc;
+}
+
+.notice-view .guide-list li {
+    margin-bottom: 10px;
+    padding-left: 3px;
+
+    color: #25334a;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.notice-view .guide-list li:last-child {
+    margin-bottom: 0;
+}
+
+.notice-view .guide-list li::marker {
+    color: #2587bd;
+}
+
+
+/* ========================================
+   운영팀 서명
+======================================== */
+
+.notice-view .notice-content .notice-signature {
+    margin-top: 35px;
+
+    color: #17243c;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   모바일 화면
+======================================== */
+
+@media (max-width: 620px) {
+
+    .notice-view {
+        padding: 20px 18px 50px;
+    }
+
+    .notice-view .back-area {
+        margin-bottom: 26px;
+    }
+
+    .notice-view .back-button {
+        font-size: 14px;
+    }
+
+    .notice-view .notice-title {
+        font-size: 23px;
+    }
+
+    .notice-view .notice-badge {
+        padding: 6px 14px;
+        font-size: 14px;
+    }
+
+    .notice-view .notice-meta {
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .notice-view .notice-content {
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .notice-view .notice-guide {
+        margin: 26px 0;
+        padding: 18px 16px;
+    }
+
+    .notice-view .guide-title {
+        font-size: 17px;
+    }
+
+    .notice-view .guide-list li {
+        font-size: 13px;
+    }
+
+    .notice-view .notice-content .notice-signature {
+        font-size: 14px;
+    }
+}
+/* 관리자 수정 및 삭제 버튼 */
+
+.writer-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding-top: 20px;
+    margin-top: 30px;
+    border-top: 1px solid #e5e8eb;
+}
+
+.writer-buttons form {
+    margin: 0;
+}
+
+.edit-button,
+.delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.writer-buttons .icon {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 수정 버튼 */
+
+.edit-button {
+    background: #eaf6fc;
+    color: #2984a5;
+    border: 1px solid #b9ddea;
+}
+
+.edit-button:hover {
+    background: #d6eef9;
+}
+
+/* 삭제 버튼 */
+
+.delete-button {
+    background: #fff0f3;
+    color: #d75c78;
+    border: 1px solid #f2c5d0;
+}
+
+.delete-button:hover {
+    background: #ffdee6;
+}

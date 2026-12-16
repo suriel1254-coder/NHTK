@@ -44,8 +44,8 @@ public class DBConnection {
 		// 2번째 : DB에 접속한다.
 		
 		String db_url = "jdbc:oracle:thin:@1.245.91.229:1521/xe"; //DB주소
-		String db_user = "ai_01"; //계정 ID
-		String db_password = "1234"; //계정 PASSWORD
+		String db_user = "NHTK"; //계정 ID
+		String db_password = "Nhtk2026Dev"; //계정 PASSWORD
 		
 		try {
 			con = DriverManager.getConnection(db_url, db_user, db_password);

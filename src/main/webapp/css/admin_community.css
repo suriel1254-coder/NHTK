@@ -1,0 +1,214 @@
+.admin-page {
+    box-sizing: border-box;
+    width: min(100%, 820px);
+    margin: 0 auto;
+    padding: 24px clamp(16px, 3vw, 32px) 32px;
+    color: #17243c;
+    font: 15px/1.5 "Yu Gothic", Meiryo, sans-serif;
+}
+
+.admin-page * {
+    box-sizing: border-box;
+}
+
+.admin-page :is(button, select) {
+    color: inherit;
+    font: inherit;
+}
+
+.admin-page button {
+    cursor: pointer;
+}
+
+.admin-page .icon-definitions {
+    position: absolute;
+    overflow: hidden;
+}
+
+.admin-page .icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.admin-page .breadcrumb {
+    margin: 0 0 34px;
+    color: #53606d;
+    font-size: 13px;
+}
+
+.admin-page .breadcrumb span {
+    margin: 0 8px;
+}
+
+.admin-page .title-line {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.admin-page h1 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.3;
+}
+
+.admin-page .admin-badge {
+    padding: 4px 14px;
+    border-radius: 5px;
+    background: #d9edfa;
+    color: #245574;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.admin-page .page-intro p {
+    margin: 8px 0 24px;
+    min-height: 3.3em;
+    color: #424954;
+    line-height: 1.65;
+}
+
+.admin-page .board-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+}
+
+.admin-page .board-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+.admin-page .notice-tab {
+    background: #bfe1f5;
+    border-color: #bbdff3;
+}
+
+.admin-page .user-tab {
+    background: #fbedf1;
+    border-color: #f0d9e1;
+}
+
+.admin-page .guide-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 24px 0 18px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: #fff8e6;
+}
+
+.admin-page .info-icon {
+    width: 24px;
+    height: 24px;
+    color: #26719b;
+}
+
+.admin-page .guide-note p {
+    margin: 3px 0 0;
+    color: #414b56;
+    font-size: 12px;
+}
+
+.admin-page .toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 24px;
+}
+
+.admin-page .create-button,
+.admin-page .edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 6px;
+    background: #fff;
+    white-space: nowrap;
+}
+
+.admin-page .create-button {
+    min-height: 38px;
+    padding: 6px 14px;
+    border: 1px solid #469ccc;
+    color: #28698d;
+    font-weight: 700;
+}
+
+.admin-page .table-wrap {
+    overflow-x: auto;
+}
+
+.admin-page table {
+    width: 100%;
+    min-width: 570px;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+    font-size: 14px;
+}
+
+.admin-page thead th {
+    padding: 10px 14px;
+    background: #e3f2fb;
+    white-space: nowrap;
+}
+
+.admin-page thead th:first-child {
+    width: 43%;
+    border-radius: 6px 0 0 6px;
+}
+
+.admin-page thead th:last-child {
+    border-radius: 0 6px 6px 0;
+}
+
+.admin-page tbody th,
+.admin-page tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e1e7ec;
+}
+
+.admin-page time {
+    white-space: nowrap;
+}
+
+.admin-page select,
+.admin-page .edit-button {
+    min-height: 34px;
+    padding: 4px 10px;
+    border: 1px solid #cbd6de;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 13px;
+}
+
+.admin-page .edit-button .icon {
+    width: 16px;
+    height: 16px;
+}
+
+@media (max-width: 620px) {
+    .admin-page .board-tab {
+        gap: 5px;
+        font-size: 13px;
+    }
+
+    .admin-page .page-intro p {
+        min-height: 0;
+    }
+}
