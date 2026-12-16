@@ -1,0 +1,279 @@
+
+/* ========================================
+   1. 사이드바 기본 설정
+======================================== */
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Nunito:wght@700;800;900&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+.nd-side {
+    color: #142338;
+    font-family: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
+    box-sizing: border-box;
+}
+
+.nd-side a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.nd-side * {
+    box-sizing: border-box;
+}
+
+.nd-side {
+    border: 1px solid #e0e3e9;
+    border-radius: 18px;
+    padding: .7em;
+}
+
+
+/* ========================================
+   2. 사이드바 제목
+======================================== */
+
+.nd-side h2 {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    margin: .35em .3em .8em;
+}
+
+.nd-side h2 .guide-icon {
+    width: 1.3em;
+    height: 1.3em;
+}
+
+
+/* ========================================
+   3. 사이드바 메뉴 링크
+======================================== */
+
+.nd-link {
+    display: flex;
+    align-items: center;
+    gap: .65em;
+    padding: .85em .55em;
+    border-radius: 13px;
+    min-height: 3.3em;
+}
+
+.nd-link .guide-icon {
+    width: 1.9em;
+    height: 1.9em;
+    object-fit: contain;
+}
+
+.nd-link span {
+    margin-left: auto;
+    font-size: 1.5em;
+}
+
+/* 현재 선택된 메뉴 */
+
+.nd-link.active {
+    background: #fcecf3;
+    font-weight: 800;
+}
+
+
+/* ========================================
+   4. 관련 가이드
+======================================== */
+
+.nd-side h3 {
+    border-top: 1px solid #dfe3ea;
+    padding: 1.25em 0 .7em;
+    margin: .9em .5em .4em;
+    font-size: 1.1em;
+}
+
+.nd-side h3:before {
+    content: '';
+    display: inline-block;
+    width: 9px;
+    height: 1.3em;
+    background: #65b8e4;
+    border-radius: 6px;
+    margin-right: .7em;
+    vertical-align: middle;
+}
+
+.nd-link.related {
+    border: 1px solid #f0f0f3;
+    margin-bottom: 3px;
+}
+
+
+/* ========================================
+   5. 하위 메뉴 화살표
+======================================== */
+
+.nd-link span {
+    font-size: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+    flex: none;
+}
+
+
+/* ========================================
+   6. 현재 선택된 지역
+======================================== */
+
+.nd-side .side-region {
+    display: flex;
+    align-items: center;
+    gap: .65em;
+    padding: .8em .55em 1em;
+    border-bottom: 1px solid #dfe3ea;
+}
+
+.nd-side .side-region .guide-icon {
+    width: 1.9em;
+    height: 1.9em;
+    flex: none;
+}
+
+.nd-side .side-region small,
+.nd-side .side-region strong {
+    display: block;
+}
+
+.nd-side .side-region small {
+    color: #66717c;
+    font-size: .75em;
+    margin-bottom: .25em;
+}
+
+.nd-side .side-region strong {
+    font-size: .95em;
+}
+
+
+/* ========================================
+   7. 아코디언 메뉴 그룹
+======================================== */
+
+.nd-side .side-group {
+    padding: .5em 0;
+    border-bottom: 1px solid #dfe3ea;
+}
+
+
+/* ========================================
+   8. 부모 메뉴
+   - 정착 가이드
+   - 행정 절차
+======================================== */
+
+.nd-side .side-parent {
+    display: flex;
+    align-items: center;
+    gap: .55em;
+    padding: .65em .45em;
+    font-size: 1.2em;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 12px;
+}
+
+/* 기본 삼각형 제거 */
+
+.nd-side .side-parent::-webkit-details-marker {
+    display: none;
+}
+
+.nd-side .side-parent::marker {
+    content: "";
+}
+
+/* 부모 메뉴 아이콘 */
+
+.nd-side .side-parent .guide-icon {
+    width: 1.3em;
+    height: 1.3em;
+    flex: none;
+    overflow: visible;
+}
+
+
+/* ========================================
+   9. 아코디언 펼치기 및 접기 화살표
+======================================== */
+
+.nd-side .side-parent::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    flex: none;
+}
+
+/* 메뉴가 펼쳐진 상태 */
+
+.nd-side .side-group[open] > .side-parent::after {
+    transform: rotate(225deg);
+}
+
+/* 마우스 호버 */
+
+.nd-side .side-parent:hover {
+    background: #f2f8fc;
+}
+
+
+/* ========================================
+   10. 부모 메뉴 하단 설명
+   - 全国共通
+   - 東京都・新宿区
+======================================== */
+
+.nd-side .side-caption {
+    color: #66717c;
+    font-size: .75em;
+    padding: .1em .75em .5em;
+}
+
+
+/* ========================================
+   11. 하위 메뉴
+======================================== */
+
+.nd-side .side-children {
+    padding-left: .25em;
+}
+
+.nd-side .side-children .nd-link {
+    font-size: .95em;
+}
+
+.nd-side .side-children .guide-icon {
+    flex: none;
+    overflow: visible;
+}
+
+
+/* ========================================
+   12. 관련 가이드 여백 조정
+======================================== */
+
+.nd-side h3 {
+    border-top: 0;
+    margin-top: .3em;
+}
+
+/* 사이드바 일반 메뉴 */
+.nd-side {
+    font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* 사이드바 제목 및 상위 메뉴 */
+.nd-side h2,
+.nd-side h3,
+.nd-side .side-parent {
+    font-family: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
+}

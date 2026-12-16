@@ -1,0 +1,516 @@
+@charset "UTF-8";
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Zen Maru Gothic", sans-serif;
+    color: #263b53;
+}
+
+body {
+    background: #f4f9fd;
+}
+
+/* 회원가입 페이지 전체 */
+.member-write-page {
+    position: relative;
+    width: 100%;
+    min-height: 900px;
+    padding: 65px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #e8f5ff 0%, #d9edfa 45%, #eff8ff 100%);
+}
+
+/* 배경 이미지 */
+.member-write-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(
+            rgba(232, 245, 255, 0.15),
+            rgba(217, 237, 250, 0.15)
+        ),
+        url("../images/member_write_bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.member-write-background::before {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    top: -150px;
+    right: -100px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.member-write-background::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    bottom: -130px;
+    left: -90px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* 회원가입 영역 */
+.member-write-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 회원가입 카드 */
+.member-write-card {
+    width: 100%;
+    max-width: 570px;
+    padding: 36px 44px 32px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 12px 35px rgba(73, 116, 151, 0.15);
+    text-align: center;
+}
+
+/* 브랜드 */
+.member-brand {
+    margin-bottom: 8px;
+    color: #397cae;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+/* 제목 */
+.member-write-card h1 {
+    margin: 0;
+    color: #263b53;
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+/* 설명 */
+.member-description {
+    margin: 12px 0 25px;
+    color: #8495a8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* 안내 메시지 */
+.member-message {
+    margin-bottom: 20px;
+    padding: 11px 14px;
+    border-radius: 9px;
+    background: #fff0f1;
+    color: #d66b75;
+    font-size: 13px;
+}
+
+/* 회원가입 폼 */
+.member-write-form {
+    width: 100%;
+    text-align: left;
+}
+
+/* 입력 항목 */
+.form-group {
+    width: 100%;
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #344c65;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* 입력창 및 선택창 */
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 47px;
+    padding: 0 14px;
+    border: 1px solid #dce6ef;
+    border-radius: 9px;
+    outline: none;
+    background: #fbfdff;
+    color: #344c65;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #aab7c4;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #78b6df;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(120, 182, 223, 0.13);
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group select:disabled {
+    background: #f0f3f6;
+    color: #aab4bf;
+    cursor: not-allowed;
+}
+
+/* 아이디 입력과 중복 확인 버튼 */
+.id-input-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.id-input-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.id-check-button {
+    flex-shrink: 0;
+    height: 47px;
+    padding: 0 16px;
+    border: 1px solid #78afd3;
+    border-radius: 9px;
+    background: #edf7ff;
+    color: #397cae;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.id-check-button:hover {
+    border-color: #4d95c5;
+    background: #dcefff;
+}
+
+/* 국가번호와 전화번호 입력 */
+.phone-input-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.phone-input-row select {
+    flex: 0 0 42%;
+    min-width: 0;
+}
+
+.phone-input-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 입력 안내 문구 */
+.input-message {
+    min-height: 0;
+    margin: 6px 0 0;
+    color: #8a9aaa;
+    font-size: 11px;
+    line-height: 1.5;
+    transition: color 0.2s ease;
+}
+
+/* 비밀번호 및 전화번호 오류 */
+#t_password.password-invalid,
+#t_password_check.password-invalid,
+#t_phone.password-invalid,
+#t_phone_check.password-invalid {
+    border: 1px solid #d66b75 !important;
+    background: #fff9f9;
+}
+
+#passwordRule.password-invalid,
+#passwordMessage.password-invalid,
+#phoneMessage.password-invalid {
+    color: #d66b75 !important;
+}
+
+/* 비밀번호 및 전화번호 정상 */
+#t_password.password-valid,
+#t_password_check.password-valid,
+#t_phone.password-valid,
+#t_phone_check.password-valid {
+    border: 1px solid #29956c !important;
+    background: #f8fffb;
+}
+
+#passwordRule.password-valid,
+#passwordMessage.password-valid,
+#phoneMessage.password-valid {
+    color: #29956c !important;
+}
+
+/* 비밀번호 및 전화번호 안내 문구 */
+#passwordRule,
+#passwordMessage,
+#phoneMessage {
+    margin-top: 6px;
+    font-size: 12px;
+    transition: color 0.2s ease;
+}
+
+/* 회원가입 버튼 */
+.member-submit {
+    width: 100%;
+    height: 50px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #4b91c2;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(75, 145, 194, 0.2);
+    transition: all 0.2s ease;
+}
+
+.member-submit:hover {
+    background: #347eaf;
+    box-shadow: 0 7px 15px rgba(75, 145, 194, 0.28);
+    transform: translateY(-1px);
+}
+
+.member-submit:active {
+    transform: translateY(0);
+}
+
+/* 로그인 이동 */
+.member-login-text {
+    margin: 22px 0 0;
+    color: #8796a5;
+    font-size: 12px;
+    text-align: center;
+}
+
+.member-login-text a {
+    margin-left: 5px;
+    color: #397cae;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.member-login-text a:hover {
+    color: #245f8c;
+    text-decoration: underline;
+}
+
+/* 반응형 */
+@media (max-width: 600px) {
+    .member-write-page {
+        min-height: 800px;
+        padding: 40px 15px;
+    }
+
+    .member-write-card {
+        max-width: 100%;
+        padding: 30px 22px 27px;
+        border-radius: 18px;
+    }
+
+    .member-write-card h1 {
+        font-size: 25px;
+    }
+
+    .member-description {
+        font-size: 13px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group input,
+    .form-group select {
+        height: 45px;
+        font-size: 12px;
+    }
+
+    .id-check-button {
+        height: 45px;
+        padding: 0 11px;
+        font-size: 11px;
+    }
+
+    .member-submit {
+        height: 47px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .member-write-card {
+        padding: 27px 17px 24px;
+    }
+
+    .id-input-row {
+        gap: 6px;
+    }
+
+    .id-check-button {
+        padding: 0 8px;
+    }
+
+    .phone-input-row {
+        gap: 6px;
+    }
+
+    .phone-input-row select {
+        flex-basis: 44%;
+        padding: 0 8px;
+    }
+
+    .phone-input-row input {
+        padding: 0 9px;
+    }
+}
+
+/* 전화번호 인증 기능 추가 */
+.phone-verification-send {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.phone-verification-button {
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid #78afd3;
+    border-radius: 9px;
+    background: #edf7ff;
+    color: #397cae;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.phone-verification-button:hover {
+    border-color: #4d95c5;
+    background: #dcefff;
+}
+
+.phone-verification-button:disabled {
+    border-color: #29956c;
+    background: #f8fffb;
+    color: #29956c;
+    cursor: default;
+}
+
+.phone-verification-area {
+    margin-top: 15px;
+}
+
+.phone-verification-area[hidden] {
+    display: none;
+}
+
+.phone-verification-area > label {
+    display: block;
+    margin-bottom: 8px;
+    color: #344c65;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.phone-verification-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.phone-verification-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+#t_phone_verification.password-invalid {
+    border: 1px solid #d66b75 !important;
+    background: #fff9f9;
+}
+
+#t_phone_verification.password-valid {
+    border: 1px solid #29956c !important;
+    background: #f8fffb;
+}
+
+#verificationMessage.password-invalid {
+    color: #d66b75 !important;
+}
+
+#verificationMessage.password-valid {
+    color: #29956c !important;
+}
+
+@media (max-width: 600px) {
+    .phone-verification-row {
+        gap: 6px;
+    }
+
+    .phone-verification-row .phone-verification-button {
+        padding: 0 12px;
+    }
+}
+
+.member-login-form {
+    margin: 0;
+    padding: 0;
+}
+
+.member-login-button {
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: transparent;
+    border: none;
+
+    padding: 0;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 700;
+
+    color: #388fb5;
+
+    cursor: pointer;
+}
+
+.member-login-button:hover {
+    text-decoration: underline;
+}

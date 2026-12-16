@@ -1,0 +1,6507 @@
+@charset "UTF-8";
+
+@import url("./common_header.css");
+@import url("./common_footer.css");
+
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Nunito:wght@700;800;900&display=swap');
+
+
+/* =========================================
+   1. 기본 설정
+========================================= */
+
+.region-body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    color: #0b193e;
+
+    font-family:
+        "M PLUS Rounded 1c",
+        "Yu Gothic",
+        "Meiryo",
+        sans-serif;
+}
+
+.region-page,
+.region-page * {
+    box-sizing: border-box;
+}
+
+.region-page {
+    --region-color: #ffb3d0;
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+}
+
+.region-page form {
+    margin: 0;
+    padding: 0;
+}
+
+.region-page button {
+    appearance: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.region-page button:focus-visible {
+    outline: 3px solid #62bfff;
+    outline-offset: 4px;
+}
+
+.region-container {
+    position: relative;
+    z-index: 2;
+    width: 94%;
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 22px 0 0;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   2. 공통 헤더
+========================================= */
+
+.region-body .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    width: 96%;
+    max-width: 1560px;
+    margin: 0 auto;
+    padding: 10px 2%;
+    gap: 15px;
+    background: #ffffff;
+    border-bottom: 2px solid #a9dbff;
+}
+
+.region-body .site-header form {
+    margin: 0;
+    padding: 0;
+}
+
+.region-body .header-brand-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.region-body .header-brand-image {
+    display: block;
+    width: clamp(155px, 15vw, 225px);
+    height: auto;
+}
+
+.region-body .site-header .header-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 2.5vw, 38px);
+    font-size: clamp(15px, 1.35vw, 20px);
+    font-weight: 800;
+}
+
+.region-body .site-header .header-button {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #0b193e;
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.region-body .site-header .header-button:hover {
+    color: #249de5;
+}
+
+.region-body .site-header .login-link {
+    padding-left: 25px;
+    border-left: 1px solid #91b7d0;
+}
+
+
+/* =========================================
+   3. 지역별 포인트 색상
+========================================= */
+
+.region-hokkaido {
+    --region-color: #d8b8ea;
+}
+
+.region-tohoku {
+    --region-color: #a6d7fa;
+}
+
+.region-kanto {
+    --region-color: #ffb3d0;
+}
+
+.region-chubu {
+    --region-color: #cde48e;
+}
+
+.region-tokai {
+    --region-color: #ffe38b;
+}
+
+.region-kansai {
+    --region-color: #ffc89e;
+}
+
+.region-chugoku {
+    --region-color: #d6b5e9;
+}
+
+.region-shikoku {
+    --region-color: #acd5f4;
+}
+
+.region-kyushu {
+    --region-color: #ffafc5;
+}
+
+.region-okinawa {
+    --region-color: #ffc0d4;
+}
+
+
+/* =========================================
+   4. 상단 지역 소개
+========================================= */
+
+.region-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 3%;
+    margin: 0 0 48px;
+    padding: 0 8px;
+}
+
+.region-info {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    justify-content: flex-start;
+    width: 48%;
+    min-width: 0;
+    padding: 0 0 0 12px;
+}
+
+.region-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 28px;
+    padding: 0;
+    color: #4b5568;
+    font-size: clamp(15px, 1.35vw, 21px);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.region-breadcrumb button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    transition: color 0.2s ease;
+}
+
+.region-breadcrumb button:hover {
+    color: #329ee3;
+}
+
+.region-title {
+    position: relative;
+    width: fit-content;
+    margin: 0 0 12px;
+    padding: 0;
+    color: #08183d;
+    font-size: clamp(46px, 4.5vw, 68px);
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: 2px;
+}
+
+.region-english {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    color: #4c586c;
+    font-family: "Nunito", sans-serif;
+    font-size: clamp(21px, 1.9vw, 29px);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: 1px;
+}
+
+.region-point {
+    display: inline-block;
+    width: 12px;
+    height: 35px;
+    flex-shrink: 0;
+    background: var(--region-color);
+    border-radius: 20px;
+}
+
+.region-description {
+    margin: 15px 0 0;
+    padding: 0;
+    color: #0b193e;
+    font-size: clamp(16px, 1.55vw, 24px);
+    font-weight: 700;
+    line-height: 1.65;
+    letter-spacing: 0.3px;
+}
+
+
+/* =========================================
+   5. 지역 대표 사진
+========================================= */
+
+.region-visual {
+    position: relative;
+    width: 49%;
+    flex-shrink: 0;
+    margin-top: 14px;
+}
+
+.region-photo {
+    position: relative;
+    width: 89%;
+    height: clamp(225px, 33vh, 300px);
+    margin: 0;
+    overflow: hidden;
+    border-radius: 30px;
+    background: #edf5ff;
+}
+
+.region-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    object-fit: cover;
+    object-position: center center;
+}
+
+.region-kanto .region-photo img {
+    object-position: center 25%;
+}
+
+.region-hokkaido .region-photo img {
+    object-position: center 50%;
+}
+
+.region-tohoku .region-photo img {
+    object-position: center 50%;
+}
+
+
+/* =========================================
+   6. 지역 지도
+========================================= */
+
+.region-page .region-map {
+    --size: clamp(120px, 11.5vw, 165px);
+
+    position: absolute;
+    right: 0;
+    bottom: -30px;
+    z-index: 5;
+    width: var(--size);
+    height: var(--size);
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    pointer-events: none;
+
+    filter:
+        drop-shadow(
+            0 4px 5px rgba(18, 44, 72, 0.20)
+        );
+}
+
+.region-page .region-map svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   7. 생활 정보 카드
+========================================= */
+
+.region-page .region-card-list {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+    gap: 16px;
+    width: 100%;
+    max-width: 1460px;
+    margin: 0 auto 28px;
+    padding: 0;
+}
+
+.region-page > .region-card-list {
+    width: 94%;
+}
+
+.region-card-form {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.region-page .region-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(15px, 2.1vw, 34px);
+
+    width: 100%;
+    height: clamp(135px, 19vh, 170px);
+    min-height: 0;
+
+    margin: 0;
+    padding: 15px 12px;
+
+    border: 1.5px solid;
+    border-radius: 26px;
+
+    color: #0b193e;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.region-page .region-card:hover {
+    transform: translateY(-5px);
+}
+
+.region-page .region-card:active {
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   8. 집세 카드
+========================================= */
+
+.region-page .card-rent {
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff7fa,
+            #fff0f6
+        );
+
+    border-color: #ffc7dc;
+}
+
+.card-rent .region-card-icon {
+    color: #ed7097;
+}
+
+.region-page .card-rent:hover {
+    border-color: #f39ab8;
+
+    box-shadow:
+        0 8px 20px rgba(231, 130, 167, 0.18);
+}
+
+
+/* =========================================
+   9. 평균 생활비 카드
+========================================= */
+
+.region-page .card-cost {
+
+    background:
+        linear-gradient(
+            135deg,
+            #f4faff,
+            #eaf5ff
+        );
+
+    border-color: #b9dcff;
+}
+
+.card-cost .region-card-icon {
+    color: #287ed2;
+}
+
+.region-page .card-cost:hover {
+    border-color: #83bff4;
+
+    box-shadow:
+        0 8px 20px rgba(92, 165, 224, 0.18);
+}
+
+
+/* =========================================
+   10. 교통 카드
+========================================= */
+
+.region-page .card-traffic {
+
+    background:
+        linear-gradient(
+            135deg,
+            #f6fcf4,
+            #eef9ea
+        );
+
+    border-color: #c8e9c3;
+}
+
+.card-traffic .region-card-icon {
+    color: #4b9c40;
+}
+
+.region-page .card-traffic:hover {
+    border-color: #94cf8c;
+
+    box-shadow:
+        0 8px 20px rgba(126, 185, 116, 0.18);
+}
+
+
+/* =========================================
+   11. 카드 SVG 아이콘
+========================================= */
+
+.region-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: clamp(72px, 7.4vw, 105px);
+    height: clamp(72px, 7.4vw, 105px);
+
+    margin: 0;
+    padding: 0;
+
+    transition: transform 0.25s ease;
+}
+
+.region-card-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.card-traffic .region-card-icon circle {
+    fill: currentColor;
+    stroke: none;
+}
+
+.region-card:hover .region-card-icon {
+    transform: scale(1.08);
+}
+
+
+/* =========================================
+   12. 카드 내부 내용
+========================================= */
+
+.region-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+}
+
+.region-card-title {
+    display: block;
+    margin: 0;
+    padding: 0;
+    color: #09183d;
+    font-size: clamp(20px, 2vw, 31px);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   13. 자세히 보기 버튼
+========================================= */
+
+.region-page .region-card .region-detail {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+
+    gap: 16px;
+
+    width: clamp(135px, 12vw, 175px);
+    height: clamp(38px, 3.2vw, 46px);
+    min-height: 0;
+
+    margin: 0;
+    padding: 0 10px;
+
+    border: 1.5px solid #a8d5ff;
+    border-radius: 50px;
+
+    background: #ffffff;
+    color: #0b193e;
+
+    font-size: clamp(15px, 1.35vw, 20px);
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+
+    box-sizing: border-box;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.region-page .region-card:hover .region-detail {
+    background: #f5fbff;
+    border-color: #79bdfa;
+}
+
+
+/* =========================================
+   14. 공통 화살표
+========================================= */
+
+.region-arrow {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+
+    border-top: 2.5px solid currentColor;
+    border-right: 2.5px solid currentColor;
+
+    transform: rotate(45deg);
+
+    transition: transform 0.2s ease;
+}
+
+.region-card:hover .region-arrow,
+.region-prefecture-button:hover .region-arrow {
+
+    transform:
+        translateX(3px)
+        rotate(45deg);
+}
+
+
+/* =========================================
+   15. 도도부현 선택
+========================================= */
+
+.region-page .region-prefecture {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.region-page > .region-prefecture {
+    width: 94%;
+}
+
+.region-section-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin: 0 0 14px;
+    padding: 0;
+
+    color: #0b193e;
+
+    font-size: clamp(22px, 1.9vw, 29px);
+    font-weight: 900;
+    line-height: 1.3;
+}
+
+.region-prefecture-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin: 0;
+    padding-left: 15px;
+}
+
+.region-prefecture-list form {
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.region-prefecture-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    min-width: clamp(110px, 9.4vw, 140px);
+    height: clamp(39px, 3.2vw, 46px);
+
+    margin: 0;
+    padding: 0 15px;
+
+    background: #ffffff;
+    border: 1.5px solid #bfdeff;
+    border-radius: 15px;
+
+    color: #0b193e;
+
+    font-size: clamp(15px, 1.3vw, 20px);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.region-prefecture-button:hover {
+    transform: translateY(-3px);
+    background: #f7fbff;
+    border-color: var(--region-color);
+
+    box-shadow:
+        0 5px 12px rgba(76, 109, 152, 0.13);
+}
+
+.region-prefecture-button:active {
+    transform: translateY(0);
+}
+
+.region-prefecture-button .region-arrow {
+    width: 7px;
+    height: 7px;
+}
+
+
+/* =========================================
+   16. 선택한 상세 정보
+========================================= */
+
+.region-selection {
+    width: 100%;
+    max-width: 1460px;
+    margin: 22px auto 0;
+    padding: 18px 22px;
+
+    border: 1px solid #e4eef8;
+    border-left: 7px solid var(--region-color);
+    border-radius: 15px;
+
+    background: #f9fcff;
+
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.region-page > .region-selection {
+    width: 94%;
+}
+
+.region-selection p {
+    margin: 8px 0 0;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   17. 하단 배경 및 푸터
+========================================= */
+
+.region-body .region-scenery {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin-top: auto;
+    margin-bottom: 0;
+    padding: 0;
+    line-height: 0;
+    flex-shrink: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.region-body .region-scenery .home-scenery {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+}
+
+.region-body .region-scenery .home-scenery > svg {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    vertical-align: bottom;
+}
+
+.region-body .common-footer {
+    margin-top: 0;
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   18. 관동 전용 벚꽃잎 SVG
+========================================= */
+
+.region-kanto {
+
+    --sakura-petal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 50'%3E%3Cdefs%3E%3ClinearGradient id='pink' x1='0' y1='0' x2='0.8' y2='1'%3E%3Cstop offset='0' stop-color='%23ff94b8'/%3E%3Cstop offset='0.55' stop-color='%23ffc1d7'/%3E%3Cstop offset='1' stop-color='%23ffe1ec'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 48 C8 37 1 29 4 17 C6 8 13 3 20 2 L23 8 L28 3 C37 8 39 18 34 27 C29 36 16 43 5 48Z' fill='url(%23pink)'/%3E%3Cpath d='M6 47 Q20 32 23 20 Q18 35 6 47Z' fill='%23ffffff' opacity='.5'/%3E%3C/svg%3E");
+
+    --sakura-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 40'%3E%3Cpath d='M2 29 C10 14 18 6 33 6 L32 12 L39 9 C49 14 47 24 37 29 C27 34 13 30 2 29Z' fill='%23ffb5d0'/%3E%3Cpath d='M4 29 Q21 25 31 17 Q22 27 4 29Z' fill='%23ffe6ef'/%3E%3C/svg%3E");
+
+    --sakura-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 50'%3E%3Cpath d='M33 47 C26 38 37 27 34 17 C31 7 24 4 19 3 L16 9 L11 4 C2 10 1 21 7 30 C15 40 25 44 33 47Z' fill='%23ffc9de'/%3E%3Cpath d='M32 46 Q19 31 16 18 Q18 34 32 46Z' fill='%23fff0f6'/%3E%3C/svg%3E");
+}
+
+
+/* =========================================
+   19. 관동 벚꽃잎 배경
+========================================= */
+
+.region-kanto::before,
+.region-kanto::after {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    pointer-events: none;
+    background-repeat: no-repeat;
+
+    opacity: 0.4;
+}
+
+.region-kanto::before {
+
+    background-image:
+        var(--sakura-petal),
+        var(--sakura-small),
+        var(--sakura-light),
+        var(--sakura-petal),
+        var(--sakura-small),
+        var(--sakura-light);
+
+    background-size:
+        22px 28px,
+        16px 13px,
+        27px 33px,
+        17px 21px,
+        24px 19px,
+        19px 24px;
+
+    background-position:
+        1.2% 8%,
+        2.8% 19%,
+        0.5% 36%,
+        1.5% 58%,
+        3% 82%,
+        1% 92%;
+
+    animation: sakura-left 8s ease-in-out infinite;
+}
+
+.region-kanto::after {
+
+    background-image:
+        var(--sakura-light),
+        var(--sakura-petal),
+        var(--sakura-small),
+        var(--sakura-light),
+        var(--sakura-petal),
+        var(--sakura-small),
+        var(--sakura-petal);
+
+    background-size:
+        24px 30px,
+        18px 23px,
+        20px 16px,
+        15px 19px,
+        27px 34px,
+        22px 18px,
+        16px 20px;
+
+    background-position:
+        98.5% 5%,
+        99% 23%,
+        97.8% 39%,
+        99.2% 58%,
+        98% 76%,
+        95% 88%,
+        91% 94%;
+
+    animation: sakura-right 10s ease-in-out infinite;
+}
+
+
+/* 관동 제목 장식 */
+
+.region-kanto .region-title::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    right: -35px;
+    width: 24px;
+    height: 30px;
+
+    background:
+        var(--sakura-petal)
+        center / contain no-repeat;
+
+    opacity: 0.4;
+    pointer-events: none;
+
+    animation: sakura-title 5s ease-in-out infinite;
+}
+
+.region-kanto .region-title::after {
+    content: "";
+    position: absolute;
+    top: 23px;
+    right: -48px;
+    width: 17px;
+    height: 14px;
+
+    background:
+        var(--sakura-small)
+        center / contain no-repeat;
+
+    opacity: 0.4;
+    pointer-events: none;
+
+    animation:
+        sakura-title 6s ease-in-out infinite reverse;
+}
+
+
+/* 관동 사진 주변 장식 */
+
+.region-kanto .region-visual::before {
+    content: "";
+    position: absolute;
+    left: -40px;
+    bottom: 15px;
+    width: 30px;
+    height: 36px;
+
+    background:
+        var(--sakura-light)
+        center / contain no-repeat;
+
+    opacity: 0.4;
+    pointer-events: none;
+
+    animation: sakura-title 7s ease-in-out infinite;
+}
+
+.region-kanto .region-visual::after {
+    content: "";
+    position: absolute;
+    left: -18px;
+    bottom: -12px;
+    width: 20px;
+    height: 16px;
+
+    background:
+        var(--sakura-small)
+        center / contain no-repeat;
+
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+
+/* 관동 애니메이션 */
+
+@keyframes sakura-left {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+@keyframes sakura-right {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes sakura-title {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(10deg);
+    }
+}
+
+
+/* =========================================
+   20. 홋카이도 전용 눈송이 SVG
+========================================= */
+
+.region-hokkaido {
+
+    --snow-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%237fc4ed' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath id='a' d='M30 30V4M23 10L30 17L37 10M25 21L30 26L35 21'/%3E%3Cuse href='%23a' transform='rotate(60 30 30)'/%3E%3Cuse href='%23a' transform='rotate(120 30 30)'/%3E%3Cuse href='%23a' transform='rotate(180 30 30)'/%3E%3Cuse href='%23a' transform='rotate(240 30 30)'/%3E%3Cuse href='%23a' transform='rotate(300 30 30)'/%3E%3Ccircle cx='30' cy='30' r='4' fill='%23e9f8ff'/%3E%3C/g%3E%3C/svg%3E");
+
+    --snow-purple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23b49adf' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath id='b' d='M30 30V5M24 11L30 17L36 11M26 4L30 8L34 4'/%3E%3Cuse href='%23b' transform='rotate(60 30 30)'/%3E%3Cuse href='%23b' transform='rotate(120 30 30)'/%3E%3Cuse href='%23b' transform='rotate(180 30 30)'/%3E%3Cuse href='%23b' transform='rotate(240 30 30)'/%3E%3Cuse href='%23b' transform='rotate(300 30 30)'/%3E%3Cpath d='M30 21L38 25V35L30 39L22 35V25Z' fill='%23f4edff'/%3E%3C/g%3E%3C/svg%3E");
+
+    --snow-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%2392ccee' stroke-width='2.5' fill='none' stroke-linecap='round'%3E%3Cpath d='M20 3V37M5.3 11.5L34.7 28.5M5.3 28.5L34.7 11.5M15 7L20 12L25 7M15 33L20 28L25 33'/%3E%3C/g%3E%3C/svg%3E");
+
+    --snow-dot:
+        radial-gradient(
+            circle,
+            #9bcef3 0%,
+            #c6e7ff 45%,
+            transparent 72%
+        );
+
+    --snow-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 1Q21 19 39 20Q21 21 20 39Q19 21 1 20Q19 19 20 1Z' fill='%239ccff2'/%3E%3C/svg%3E");
+}
+
+
+/* =========================================
+   21. 홋카이도 눈송이 배경
+========================================= */
+
+.region-hokkaido::before,
+.region-hokkaido::after {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    pointer-events: none;
+    background-repeat: no-repeat;
+
+    opacity: 0.4;
+}
+
+.region-hokkaido::before {
+
+    background-image:
+        var(--snow-blue),
+        var(--snow-dot),
+        var(--snow-purple),
+        var(--snow-small),
+        var(--snow-dot),
+        var(--snow-blue),
+        var(--snow-star),
+        var(--snow-purple),
+        var(--snow-dot),
+        var(--snow-small),
+        var(--snow-star);
+
+    background-size:
+        35px 35px,
+        9px 9px,
+        23px 23px,
+        18px 18px,
+        12px 12px,
+        32px 32px,
+        18px 18px,
+        27px 27px,
+        8px 8px,
+        21px 21px,
+        15px 15px;
+
+    background-position:
+        0.8% 7%,
+        2.3% 14%,
+        1.3% 24%,
+        0.5% 36%,
+        2.2% 43%,
+        0.6% 56%,
+        1.8% 65%,
+        0.8% 77%,
+        3% 86%,
+        5% 91%,
+        9% 94%;
+
+    animation: snow-left 10s ease-in-out infinite;
+}
+
+.region-hokkaido::after {
+
+    background-image:
+        var(--snow-purple),
+        var(--snow-star),
+        var(--snow-dot),
+        var(--snow-blue),
+        var(--snow-small),
+        var(--snow-dot),
+        var(--snow-purple),
+        var(--snow-star),
+        var(--snow-blue),
+        var(--snow-dot),
+        var(--snow-small),
+        var(--snow-star);
+
+    background-size:
+        32px 32px,
+        17px 17px,
+        10px 10px,
+        28px 28px,
+        21px 21px,
+        8px 8px,
+        35px 35px,
+        18px 18px,
+        26px 26px,
+        10px 10px,
+        19px 19px,
+        14px 14px;
+
+    background-position:
+        98.8% 6%,
+        97% 12%,
+        99% 18%,
+        98.3% 29%,
+        99% 39%,
+        97.8% 47%,
+        99% 57%,
+        98% 69%,
+        97% 79%,
+        94% 84%,
+        91% 90%,
+        87% 94%;
+
+    animation: snow-right 13s ease-in-out infinite;
+}
+
+
+/* 홋카이도 제목 장식 */
+
+.region-hokkaido .region-title::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    right: -45px;
+    width: 35px;
+    height: 35px;
+
+    background:
+        var(--snow-blue)
+        center / contain no-repeat;
+
+    opacity: 0.4;
+    pointer-events: none;
+
+    animation: snow-rotate 22s linear infinite;
+}
+
+.region-hokkaido .region-title::after {
+    content: "";
+    position: absolute;
+    top: 24px;
+    right: -61px;
+    width: 23px;
+    height: 23px;
+
+    background:
+        var(--snow-purple)
+        center / contain no-repeat;
+
+    opacity: 0.4;
+    pointer-events: none;
+
+    animation: snow-rotate 17s linear infinite reverse;
+}
+
+
+/* 홋카이도 사진 주변 장식 */
+
+.region-hokkaido .region-visual::before {
+    content: "";
+    position: absolute;
+    left: -48px;
+    bottom: 15px;
+    width: 36px;
+    height: 36px;
+
+    background:
+        var(--snow-purple)
+        center / contain no-repeat;
+
+    opacity: 0.4;
+    pointer-events: none;
+
+    animation: snow-floating 8s ease-in-out infinite;
+}
+
+.region-hokkaido .region-visual::after {
+    content: "";
+    position: absolute;
+    left: -20px;
+    bottom: -18px;
+    width: 22px;
+    height: 22px;
+
+    background:
+        var(--snow-blue)
+        center / contain no-repeat;
+
+    opacity: 0.4;
+    pointer-events: none;
+
+    animation: snow-rotate 20s linear infinite;
+}
+
+
+/* 홋카이도 애니메이션 */
+
+@keyframes snow-left {
+
+    0%, 100% {
+        transform: translateY(-5px);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+@keyframes snow-right {
+
+    0%, 100% {
+        transform: translateY(-8px);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+@keyframes snow-rotate {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes snow-floating {
+
+    0%, 100% {
+        transform: translateY(-4px) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateY(8px) rotate(25deg);
+    }
+}
+
+
+/* =========================================
+   22. 도호쿠 전용 단풍잎 SVG
+========================================= */
+
+.region-tohoku {
+
+    /* 붉은색 단풍잎 */
+
+    --maple-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 68'%3E%3Cpath fill='%23ed7768' d='M32 2L37 17L42 12L41 26L55 15L51 30L61 28L52 40L59 43L42 47L45 54L33 49L31 63L28 62L30 49L18 55L21 47L4 44L12 40L3 28L14 31L9 15L23 26L22 12L27 17Z'/%3E%3Cpath d='M31 50L32 11M31 47L14 23M32 46L50 23M31 47L12 39M32 47L52 39' fill='none' stroke='%23ffcec0' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 주황색 단풍잎 */
+
+    --maple-orange: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 68'%3E%3Cpath fill='%23ffa45d' d='M32 2L37 17L42 12L41 26L55 15L51 30L61 28L52 40L59 43L42 47L45 54L33 49L31 63L28 62L30 49L18 55L21 47L4 44L12 40L3 28L14 31L9 15L23 26L22 12L27 17Z'/%3E%3Cpath d='M31 50L32 11M31 47L14 23M32 46L50 23M31 47L12 39M32 47L52 39' fill='none' stroke='%23ffe3b0' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 노란색 은행잎 */
+
+    --ginkgo-yellow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 65'%3E%3Cpath d='M30 52Q20 35 3 29Q1 18 12 10Q20 3 28 6L30 16L33 6Q44 3 52 14Q60 22 56 30Q41 35 30 52Z' fill='%23f6cb55'/%3E%3Cpath d='M30 61L30 45M30 47L12 17M30 47L23 10M30 47L38 10M30 47L48 17' fill='none' stroke='%23e8a63d' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 작은 낙엽 */
+
+    --autumn-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 50'%3E%3Cpath d='M5 45Q-1 12 34 3Q40 35 5 45Z' fill='%23ef9b67'/%3E%3Cpath d='M3 48L30 9M12 35L11 23M18 27L28 25' fill='none' stroke='%23ffe1b6' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+
+/* =========================================
+   23. 도호쿠 왼쪽 단풍잎
+========================================= */
+
+.region-tohoku::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    background-image:
+        var(--maple-red),
+        var(--autumn-leaf),
+        var(--ginkgo-yellow),
+        var(--maple-orange),
+        var(--autumn-leaf),
+        var(--maple-red),
+        var(--ginkgo-yellow),
+        var(--maple-orange);
+
+    background-repeat: no-repeat;
+
+    background-size:
+        34px 36px,
+        17px 22px,
+        26px 28px,
+        30px 32px,
+        15px 20px,
+        25px 27px,
+        30px 32px,
+        20px 22px;
+
+    background-position:
+        0.8% 6%,
+        2.1% 17%,
+        0.7% 29%,
+        1.5% 42%,
+        0.5% 56%,
+        1.1% 71%,
+        2.5% 87%,
+        6% 93%;
+
+    opacity: 0.4;
+
+    animation:
+        maple-left 10s ease-in-out infinite;
+}
+
+
+/* =========================================
+   24. 도호쿠 오른쪽 단풍잎
+========================================= */
+
+.region-tohoku::after {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    background-image:
+        var(--maple-orange),
+        var(--ginkgo-yellow),
+        var(--autumn-leaf),
+        var(--maple-red),
+        var(--maple-orange),
+        var(--ginkgo-yellow),
+        var(--maple-red),
+        var(--autumn-leaf);
+
+    background-repeat: no-repeat;
+
+    background-size:
+        32px 34px,
+        22px 25px,
+        18px 23px,
+        28px 30px,
+        20px 23px,
+        30px 33px,
+        25px 27px,
+        17px 22px;
+
+    background-position:
+        98.5% 5%,
+        97.2% 15%,
+        99% 27%,
+        98.3% 41%,
+        99% 57%,
+        98% 73%,
+        95% 85%,
+        90% 93%;
+
+    opacity: 0.4;
+
+    animation:
+        maple-right 12s ease-in-out infinite;
+}
+
+
+/* =========================================
+   25. 도호쿠 제목 주변 단풍잎
+========================================= */
+
+.region-tohoku .region-title::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -12px;
+    right: -46px;
+
+    width: 37px;
+    height: 39px;
+
+    background:
+        var(--maple-red)
+        center / contain no-repeat;
+
+    opacity: 0.4;
+
+    pointer-events: none;
+
+    animation:
+        maple-rotate 7s ease-in-out infinite;
+}
+
+.region-tohoku .region-title::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 25px;
+    right: -60px;
+
+    width: 23px;
+    height: 25px;
+
+    background:
+        var(--ginkgo-yellow)
+        center / contain no-repeat;
+
+    opacity: 0.4;
+
+    pointer-events: none;
+
+    animation:
+        maple-rotate 9s ease-in-out infinite reverse;
+}
+
+
+/* =========================================
+   26. 도호쿠 사진 주변 단풍잎
+========================================= */
+
+.region-tohoku .region-visual::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -45px;
+    bottom: 18px;
+
+    width: 35px;
+    height: 37px;
+
+    background:
+        var(--maple-orange)
+        center / contain no-repeat;
+
+    opacity: 0.4;
+
+    pointer-events: none;
+
+    animation:
+        maple-rotate 8s ease-in-out infinite;
+}
+
+.region-tohoku .region-visual::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: -20px;
+    bottom: -15px;
+
+    width: 22px;
+    height: 27px;
+
+    background:
+        var(--autumn-leaf)
+        center / contain no-repeat;
+
+    opacity: 0.4;
+
+    pointer-events: none;
+
+    animation:
+        maple-rotate 6s ease-in-out infinite reverse;
+}
+
+
+/* =========================================
+   27. 도호쿠 단풍잎 애니메이션
+========================================= */
+
+@keyframes maple-left {
+
+    0%, 100% {
+        transform: translateY(-4px);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+@keyframes maple-right {
+
+    0%, 100% {
+        transform: translateY(5px);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes maple-rotate {
+
+    0%, 100% {
+
+        transform:
+            translateY(0)
+            rotate(-18deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(7px)
+            rotate(16deg);
+    }
+}
+
+
+/* =========================================
+   28. 일반 노트북 화면
+========================================= */
+
+@media screen and (max-width: 1280px) {
+
+    .region-container {
+        width: 94%;
+        padding-top: 18px;
+    }
+
+    .region-hero {
+        margin-bottom: 43px;
+    }
+
+    .region-info {
+        padding-left: 5px;
+    }
+
+    .region-breadcrumb {
+        margin-bottom: 22px;
+    }
+
+    .region-point {
+        width: 10px;
+        height: 30px;
+    }
+
+    .region-page .region-card {
+        gap: 15px;
+        border-radius: 22px;
+    }
+
+    .region-page .region-card-list {
+        gap: 13px;
+        margin-bottom: 24px;
+    }
+
+    .region-prefecture-list {
+        gap: 10px;
+        padding-left: 10px;
+    }
+
+    .region-prefecture-button {
+        gap: 10px;
+        padding: 0 12px;
+    }
+}
+
+
+/* =========================================
+   29. 세로 높이가 낮은 PC 화면
+========================================= */
+
+@media screen and (min-width: 1001px)
+                   and (max-height: 820px) {
+
+    .region-container {
+        padding-top: 14px;
+    }
+
+    .region-breadcrumb {
+        margin-bottom: 15px;
+        font-size: 17px;
+    }
+
+    .region-title {
+        margin-bottom: 8px;
+        font-size: 52px;
+    }
+
+    .region-english {
+        font-size: 23px;
+    }
+
+    .region-description {
+        margin-top: 10px;
+        font-size: 18px;
+    }
+
+    .region-hero {
+        margin-bottom: 40px;
+    }
+
+    .region-visual {
+        margin-top: 8px;
+    }
+
+    .region-photo {
+        height: 230px;
+        border-radius: 25px;
+    }
+
+    .region-page .region-map {
+        --size: 135px;
+        bottom: -25px;
+    }
+
+    .region-page .region-card {
+        height: 135px;
+        padding: 12px;
+    }
+
+    .region-card-icon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .region-card-title {
+        font-size: 25px;
+    }
+
+    .region-card-content {
+        gap: 9px;
+    }
+
+    .region-page .region-card-list {
+        margin-bottom: 20px;
+    }
+
+    .region-page .region-card .region-detail {
+        width: 150px;
+        height: 38px;
+        font-size: 17px;
+    }
+
+    .region-section-title {
+        margin-bottom: 10px;
+        font-size: 23px;
+    }
+
+    .region-prefecture-button {
+        min-width: 115px;
+        height: 39px;
+        font-size: 17px;
+    }
+
+    .region-point {
+        width: 10px;
+        height: 28px;
+    }
+}
+
+
+/* =========================================
+   30. 태블릿
+========================================= */
+
+@media screen and (max-width: 1000px) {
+
+    .region-hero {
+        gap: 3%;
+    }
+
+    .region-info {
+        width: 48%;
+    }
+
+    .region-visual {
+        width: 49%;
+    }
+
+    .region-page .region-card {
+        flex-direction: column;
+        gap: 10px;
+        height: auto;
+        min-height: 190px;
+        padding: 16px 8px;
+    }
+
+    .region-card-content {
+        gap: 10px;
+    }
+
+    .region-card-icon {
+        width: 70px;
+        height: 70px;
+    }
+
+    .region-card-title {
+        font-size: 21px;
+    }
+
+    .region-page .region-card .region-detail {
+        width: 135px;
+        height: 37px;
+        font-size: 15px;
+    }
+
+    .region-page .region-map {
+        --size: 125px;
+        bottom: -25px;
+    }
+}
+
+
+/* =========================================
+   31. 모바일
+========================================= */
+
+@media screen and (max-width: 700px) {
+
+    .region-body .site-header {
+        width: 94%;
+        flex-wrap: wrap;
+        padding: 10px 1%;
+        gap: 12px;
+    }
+
+    .region-body .site-header .header-menu {
+        flex-wrap: wrap;
+        gap: 10px 14px;
+        font-size: 14px;
+    }
+
+    .region-body .site-header .login-link {
+        padding-left: 12px;
+    }
+
+    .region-container {
+        width: 91%;
+        padding-top: 18px;
+    }
+
+    .region-hero {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        margin-bottom: 42px;
+        padding: 0;
+    }
+
+    .region-info {
+        width: 100%;
+        padding: 0;
+    }
+
+    .region-breadcrumb {
+        gap: 9px;
+        margin-bottom: 17px;
+        font-size: 14px;
+    }
+
+    .region-title {
+        font-size: 40px;
+    }
+
+    .region-english {
+        gap: 10px;
+        font-size: 21px;
+    }
+
+    .region-point {
+        width: 8px;
+        height: 26px;
+    }
+
+    .region-description {
+        margin-top: 10px;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .region-visual {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .region-photo {
+        width: 89%;
+        height: 205px;
+        border-radius: 22px;
+    }
+
+    .region-page .region-map {
+        --size: 105px;
+        right: 0;
+        bottom: -22px;
+    }
+
+    .region-page .region-card-list {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .region-page > .region-card-list,
+    .region-page > .region-prefecture,
+    .region-page > .region-selection {
+        width: 91%;
+    }
+
+    .region-page .region-card {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 20px;
+        height: auto;
+        min-height: 100px;
+        padding: 12px 20px;
+        border-radius: 20px;
+    }
+
+    .region-card-icon {
+        width: 65px;
+        height: 65px;
+    }
+
+    .region-card-content {
+        flex: 1;
+        align-items: flex-start;
+    }
+
+    .region-card-title {
+        font-size: 21px;
+    }
+
+    .region-page .region-card .region-detail {
+        width: 130px;
+        height: 34px;
+        padding: 0 6px;
+        font-size: 15px;
+    }
+
+    .region-section-title {
+        gap: 12px;
+        font-size: 21px;
+    }
+
+    .region-prefecture-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 0;
+    }
+
+    .region-prefecture-button {
+        width: 100%;
+        min-width: 0;
+        height: 45px;
+        border-radius: 14px;
+        font-size: 16px;
+    }
+
+
+    /* 관동 모바일 장식 */
+
+    .region-kanto .region-title::before {
+        width: 18px;
+        height: 23px;
+        right: -25px;
+    }
+
+    .region-kanto .region-title::after {
+        width: 13px;
+        height: 11px;
+        right: -34px;
+        top: 16px;
+    }
+
+
+    /* 홋카이도 및 도호쿠 모바일 장식 */
+
+    .region-hokkaido .region-title::before,
+    .region-tohoku .region-title::before {
+        width: 25px;
+        height: 25px;
+        right: -32px;
+        top: -5px;
+    }
+
+    .region-hokkaido .region-title::after,
+    .region-tohoku .region-title::after {
+        width: 17px;
+        height: 17px;
+        right: -42px;
+        top: 20px;
+    }
+
+
+    /* 모바일 사진 주변 장식 정리 */
+
+    .region-kanto .region-visual::before,
+    .region-kanto .region-visual::after,
+    .region-hokkaido .region-visual::before,
+    .region-hokkaido .region-visual::after,
+    .region-tohoku .region-visual::before,
+    .region-tohoku .region-visual::after {
+        display: none;
+    }
+}
+
+
+/* =========================================
+   32. 애니메이션 최소화 설정
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .region-page * {
+        transition: none;
+    }
+
+    .region-page::before,
+    .region-page::after,
+    .region-page *::before,
+    .region-page *::after {
+        animation: none;
+    }
+}
+
+/* ==========================================
+   중부지방 CHUBU
+========================================== */
+
+.region-chubu {
+    --region-color: #cde48e;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #ffffff;
+
+    /* 초록색 나뭇잎 */
+    --chubu-leaf-green: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 54C1 29 16 6 56 7C57 39 37 59 8 54Z' fill='%2398cf72'/%3E%3Cpath d='M7 57Q25 35 48 16M22 40L20 25M29 33L43 34' fill='none' stroke='%236ba84b' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E");
+
+    /* 연두색 나뭇잎 */
+    --chubu-leaf-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M55 54C62 29 47 6 7 7C6 39 26 59 55 54Z' fill='%23c1e889'/%3E%3Cpath d='M57 57Q39 35 16 16M41 40L44 25M34 33L21 34' fill='none' stroke='%238fbe59' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E");
+
+    /* 작은 새싹 */
+    --chubu-sprout: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M40 69Q40 45 39 32' fill='none' stroke='%237eaf58' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M40 43Q7 47 7 12Q39 9 40 43Z' fill='%239dd779'/%3E%3Cpath d='M40 35Q42 5 74 8Q73 39 40 35Z' fill='%23bce88c'/%3E%3C/svg%3E");
+
+    /* 일본 알프스 산맥 */
+    --chubu-mountain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120'%3E%3Cpath d='M3 108L69 31L132 108Z' fill='%23b7df9c'/%3E%3Cpath d='M84 108L164 20L237 108Z' fill='%23b4d9a4'/%3E%3Cpath d='M30 108L113 8L200 108Z' fill='%238fc9a1'/%3E%3Cpath d='M82 45L113 8L145 45L128 38L119 47L108 36L99 44Z' fill='%23ffffff'/%3E%3Cpath d='M3 108H237' stroke='%2378b88b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+
+    /* 구름 */
+    --chubu-cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 65'%3E%3Cpath d='M24 58C-1 58 0 28 25 27C31 0 70 0 80 24C104 8 124 24 121 37C146 38 144 58 119 58Z' fill='%23b9e3f8'/%3E%3C/svg%3E");
+
+    /* 반짝임 */
+    --chubu-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 0Q25 25 50 25Q25 25 25 50Q25 25 0 25Q25 25 25 0Z' fill='%23b9df73'/%3E%3C/svg%3E");
+}
+
+
+/* ==========================================
+   중부지방 포인트 색상
+========================================== */
+
+.region-chubu .region-point {
+    background-color: #cde48e;
+}
+
+
+/* ==========================================
+   중부지방 배경 장식 공통
+========================================== */
+
+.region-chubu::before,
+.region-chubu::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    background-repeat: no-repeat;
+
+    opacity: 0.4;
+
+    z-index: 0;
+}
+
+
+/* ==========================================
+   왼쪽 배경 장식
+========================================== */
+
+.region-chubu::before {
+
+    background-image:
+        var(--chubu-leaf-green),
+        var(--chubu-leaf-light),
+        var(--chubu-cloud),
+        var(--chubu-leaf-green),
+        var(--chubu-star),
+        var(--chubu-sprout),
+        var(--chubu-leaf-light),
+        var(--chubu-leaf-green);
+
+    background-size:
+        30px 30px,
+        21px 21px,
+        100px 48px,
+        24px 24px,
+        22px 22px,
+        48px 48px,
+        24px 24px,
+        18px 18px;
+
+    background-position:
+        left 2% top 8%,
+        left 5% top 18%,
+        left 35% top 6%,
+        left 1% top 38%,
+        left 38% top 34%,
+        left 1.5% bottom 17%,
+        left 6% bottom 7%,
+        left 15% bottom 4%;
+
+    animation: chubuFloatLeft 9s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   오른쪽 배경 장식
+========================================== */
+
+.region-chubu::after {
+
+    background-image:
+        var(--chubu-leaf-light),
+        var(--chubu-leaf-green),
+        var(--chubu-star),
+        var(--chubu-cloud),
+        var(--chubu-leaf-light),
+        var(--chubu-mountain),
+        var(--chubu-leaf-green),
+        var(--chubu-star);
+
+    background-size:
+        32px 32px,
+        20px 20px,
+        25px 25px,
+        105px 50px,
+        30px 30px,
+        175px 88px,
+        25px 25px,
+        18px 18px;
+
+    background-position:
+        right 2% top 3%,
+        right 5% top 9%,
+        right 1% top 30%,
+        right 3% bottom 28%,
+        right 1% bottom 19%,
+        right 6% bottom 8%,
+        right 20% bottom 7%,
+        right 3% bottom 5%;
+
+    animation: chubuFloatRight 11s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   중부지방 본문 레이어
+========================================== */
+
+.region-chubu .region-container {
+    position: relative;
+    z-index: 2;
+}
+
+.region-chubu .region-scenery {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ==========================================
+   제목 주변 장식
+========================================== */
+
+.region-chubu .region-title {
+    position: relative;
+    width: fit-content;
+}
+
+.region-chubu .region-title::before {
+    content: "";
+
+    position: absolute;
+
+    width: 37px;
+    height: 37px;
+
+    right: -46px;
+    top: -4px;
+
+    background-image: var(--chubu-leaf-green);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    opacity: 0.4;
+
+    pointer-events: none;
+
+    animation: chubuLeafMove 6s ease-in-out infinite;
+}
+
+.region-chubu .region-title::after {
+    content: "";
+
+    position: absolute;
+
+    width: 23px;
+    height: 23px;
+
+    right: -64px;
+    top: 31px;
+
+    background-image: var(--chubu-leaf-light);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    opacity: 0.4;
+
+    pointer-events: none;
+
+    animation: chubuLeafMove 8s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   대표 사진 주변 장식
+========================================== */
+
+.region-chubu .region-visual {
+    position: relative;
+}
+
+.region-chubu .region-visual::before {
+    content: "";
+
+    position: absolute;
+
+    width: 75px;
+    height: 38px;
+
+    left: -65px;
+    bottom: 7px;
+
+    background-image: var(--chubu-cloud);
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    opacity: 0.4;
+
+    pointer-events: none;
+
+    animation: chubuCloudMove 9s ease-in-out infinite;
+}
+
+.region-chubu .region-visual::after {
+    content: "";
+
+    position: absolute;
+
+    width: 30px;
+    height: 30px;
+
+    right: 4%;
+    top: -15px;
+
+    background-image: var(--chubu-leaf-green);
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    opacity: 0.4;
+
+    pointer-events: none;
+
+    animation: chubuLeafMove 7s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   중부지방 대표 사진
+========================================== */
+
+.region-chubu .region-photo {
+    width: 89%;
+    overflow: hidden;
+    border-radius: 30px;
+}
+
+.region-chubu .region-photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center center;
+}
+
+
+/* ==========================================
+   중부지방 지도
+
+   가로가 긴 중부 지도에 맞춰 조정
+========================================== */
+
+.region-chubu .region-map {
+    position: absolute;
+
+    width: clamp(155px, 14vw, 205px);
+    height: auto;
+    aspect-ratio: 343 / 238;
+
+    right: 0;
+    bottom: -25px;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    filter: drop-shadow(
+        0 5px 5px rgba(26, 55, 83, 0.18)
+    );
+}
+
+.region-chubu .region-map svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ==========================================
+   중부지방 현 선택 버튼
+========================================== */
+
+.region-chubu .region-prefecture-button:hover {
+    background-color: #f5fbe9;
+
+    border-color: #b6d878;
+
+    box-shadow: 0 4px 12px rgba(133, 177, 76, 0.15);
+
+    transform: translateY(-3px);
+}
+
+.region-chubu .region-prefecture-button:focus-visible {
+    outline: 3px solid #b6d878;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   중부지방 선택 항목
+========================================== */
+
+.region-chubu .region-selection {
+    background-color: #f7fced;
+
+    border: 1px solid #dcebbd;
+
+    border-radius: 20px;
+
+    padding: 20px 25px;
+
+    margin-top: 25px;
+
+    color: #0b193e;
+}
+
+
+/* ==========================================
+   배경 애니메이션
+========================================== */
+
+@keyframes chubuFloatLeft {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes chubuFloatRight {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes chubuLeafMove {
+
+    0% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(10deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+}
+
+@keyframes chubuCloudMove {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(9px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+
+/* ==========================================
+   태블릿 대응
+========================================== */
+
+@media screen and (max-width: 1000px) {
+
+    .region-chubu .region-map {
+        width: 150px;
+        bottom: -20px;
+    }
+
+    .region-chubu .region-title::before {
+        width: 30px;
+        height: 30px;
+        right: -37px;
+    }
+
+    .region-chubu .region-title::after {
+        width: 20px;
+        height: 20px;
+        right: -49px;
+    }
+
+    .region-chubu .region-visual::before {
+        width: 55px;
+        height: 28px;
+        left: -35px;
+    }
+}
+
+
+/* ==========================================
+   모바일 대응
+========================================== */
+
+@media screen and (max-width: 700px) {
+
+    .region-chubu .region-photo {
+        width: 91%;
+        border-radius: 22px;
+    }
+
+    .region-chubu .region-map {
+        width: 135px;
+        right: 0;
+        bottom: -18px;
+    }
+
+    .region-chubu .region-visual::before {
+        display: none;
+    }
+
+    .region-chubu .region-visual::after {
+        width: 23px;
+        height: 23px;
+    }
+
+    .region-chubu::before {
+        background-image:
+            var(--chubu-leaf-green),
+            var(--chubu-leaf-light),
+            var(--chubu-sprout);
+
+        background-size:
+            23px 23px,
+            18px 18px,
+            32px 32px;
+
+        background-position:
+            left 2% top 3%,
+            left 3% top 35%,
+            left 2% bottom 5%;
+    }
+
+    .region-chubu::after {
+        background-image:
+            var(--chubu-leaf-light),
+            var(--chubu-cloud),
+            var(--chubu-mountain);
+
+        background-size:
+            24px 24px,
+            65px 32px,
+            100px 50px;
+
+        background-position:
+            right 3% top 5%,
+            right 2% top 40%,
+            right 3% bottom 4%;
+    }
+}
+
+
+/* ==========================================
+   애니메이션 최소화 설정
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .region-chubu::before,
+    .region-chubu::after,
+    .region-chubu .region-title::before,
+    .region-chubu .region-title::after,
+    .region-chubu .region-visual::before,
+    .region-chubu .region-visual::after {
+        animation: none;
+    }
+}
+
+/* ==========================================
+   도카이 지방 TOKAI
+   녹차 / 찻잎 / 후지산 / 반짝임
+========================================== */
+
+.region-page.region-tokai {
+
+    --region-color: #ffe38b;
+
+    position: relative;
+    isolation: isolate;
+
+    background-color: #ffffff;
+
+
+    /* 녹차잎 */
+
+    --tokai-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 70'%3E%3Cpath d='M8 59Q1 16 61 7Q66 52 8 59Z' fill='%238bc875' stroke='%2365ad55' stroke-width='2'/%3E%3Cpath d='M5 64Q30 37 55 14M20 48L18 31M29 39L45 39M37 31L36 20' fill='none' stroke='%23e3f3c8' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 연한 녹차잎 */
+
+    --tokai-leaf-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 70'%3E%3Cpath d='M61 59Q68 16 8 7Q3 52 61 59Z' fill='%23bedf76' stroke='%239bc55a' stroke-width='2'/%3E%3Cpath d='M64 64L15 14M49 48L51 31M40 39L24 39M32 31L33 20' fill='none' stroke='%23edf8ca' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 녹차잔 */
+
+    --tokai-tea: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M31 28Q22 21 31 13M49 26Q40 17 49 7M67 28Q58 21 67 13' fill='none' stroke='%2393c878' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='50' cy='87' rx='40' ry='7' fill='%23e9cd8b'/%3E%3Cpath d='M15 41Q18 85 50 85Q82 85 85 41Z' fill='%23fff3cd' stroke='%23c8a75c' stroke-width='3'/%3E%3Cellipse cx='50' cy='41' rx='35' ry='10' fill='%23fcf5de' stroke='%23c8a75c' stroke-width='3'/%3E%3Cellipse cx='50' cy='42' rx='28' ry='6' fill='%239bc75a'/%3E%3Cpath d='M27 62Q48 72 72 62' fill='none' stroke='%23c6d978' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 후지산 */
+
+    --tokai-fuji: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Ccircle cx='123' cy='25' r='17' fill='%23ffd57b'/%3E%3Cpath d='M5 87L63 18H94L155 87Z' fill='%238bc6ee' stroke='%2368a9db' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M39 47L63 18H94L121 48L101 40L91 50L79 39L67 50L56 40Z' fill='%23ffffff'/%3E%3Cpath d='M8 87H152' stroke='%2368a9db' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 노란색 반짝임 */
+
+    --tokai-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 1Q26 24 49 25Q26 26 25 49Q24 26 1 25Q24 24 25 1Z' fill='%23f6c746'/%3E%3C/svg%3E");
+
+
+    /* 연한 노란색 반짝임 */
+
+    --tokai-star-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 1Q26 24 49 25Q26 26 25 49Q24 26 1 25Q24 24 25 1Z' fill='%23ffdf7a'/%3E%3C/svg%3E");
+
+
+    /* 작은 노란색 점 */
+
+    --tokai-dot: radial-gradient(
+        circle,
+        #ffdc72 50%,
+        transparent 58%
+    );
+}
+
+
+/* ==========================================
+   도카이 포인트 색상
+========================================== */
+
+.region-tokai .region-point {
+    background-color: #ffe38b;
+}
+
+
+/* ==========================================
+   도카이 배경 공통 설정
+========================================== */
+
+.region-page.region-tokai::before,
+.region-page.region-tokai::after {
+    content: "";
+
+    display: block;
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    background-repeat: no-repeat;
+
+    opacity: 0.4;
+}
+
+
+/* ==========================================
+   도카이 왼쪽 배경
+========================================== */
+
+.region-page.region-tokai::before {
+
+    background-image:
+        var(--tokai-leaf),
+        var(--tokai-star),
+        var(--tokai-leaf-light),
+        var(--tokai-dot),
+        var(--tokai-star-light),
+        var(--tokai-leaf),
+        var(--tokai-tea),
+        var(--tokai-star),
+        var(--tokai-leaf-light),
+        var(--tokai-dot),
+        var(--tokai-leaf);
+
+    background-size:
+        30px 30px,
+        18px 18px,
+        23px 23px,
+        12px 12px,
+        24px 24px,
+        27px 27px,
+        52px 52px,
+        19px 19px,
+        26px 26px,
+        13px 13px,
+        22px 22px;
+
+    background-position:
+        0.7% 6%,
+        2.5% 14%,
+        1% 25%,
+        2.4% 32%,
+        38% 8%,
+        0.8% 45%,
+        0.5% 65%,
+        2.2% 79%,
+        1% 89%,
+        5% 92%,
+        9% 95%;
+
+    animation:
+        tokaiFloatLeft 10s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   도카이 오른쪽 배경
+========================================== */
+
+.region-page.region-tokai::after {
+
+    background-image:
+        var(--tokai-star),
+        var(--tokai-leaf-light),
+        var(--tokai-dot),
+        var(--tokai-leaf),
+        var(--tokai-star-light),
+        var(--tokai-tea),
+        var(--tokai-leaf-light),
+        var(--tokai-star),
+        var(--tokai-leaf-light),
+        var(--tokai-leaf),
+        var(--tokai-dot);
+
+    background-size:
+        26px 26px,
+        30px 30px,
+        12px 12px,
+        24px 24px,
+        20px 20px,
+        48px 48px,
+        25px 25px,
+        18px 18px,
+        35px 35px,
+        24px 24px,
+        12px 12px;
+
+    background-position:
+        98% 4%,
+        99% 13%,
+        97% 19%,
+        99% 31%,
+        98.5% 42%,
+        99% 57%,
+        98% 70%,
+        96% 78%,
+        92% 87%,
+        98% 92%,
+        85% 94%;
+
+    animation:
+        tokaiFloatRight 12s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   도카이 제목 주변 장식
+========================================== */
+
+.region-tokai .region-title {
+    position: relative;
+
+    width: fit-content;
+
+    overflow: visible;
+}
+
+.region-tokai .region-title::before,
+.region-tokai .region-title::after {
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    z-index: 3;
+
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    pointer-events: none;
+
+    opacity: 0.4;
+}
+
+
+/* 제목 옆 녹차잎 */
+
+.region-tokai .region-title::before {
+
+    width: 42px;
+    height: 42px;
+
+    right: -48px;
+    top: -10px;
+
+    background-image: var(--tokai-leaf);
+
+    animation:
+        tokaiLeafRotate 7s ease-in-out infinite;
+}
+
+
+/* 제목 옆 반짝임 */
+
+.region-tokai .region-title::after {
+
+    width: 25px;
+    height: 25px;
+
+    right: -65px;
+    top: 29px;
+
+    background-image: var(--tokai-star);
+
+    animation:
+        tokaiStarMove 5s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   도카이 대표 사진 주변 장식
+========================================== */
+
+.region-tokai .region-visual {
+    position: relative;
+    overflow: visible;
+}
+
+.region-tokai .region-visual::before,
+.region-tokai .region-visual::after {
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    z-index: 3;
+
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    pointer-events: none;
+
+    opacity: 0.4;
+}
+
+
+/* 사진 왼쪽 녹차잔 */
+
+.region-tokai .region-visual::before {
+
+    width: 58px;
+    height: 58px;
+
+    left: -63px;
+    bottom: 4px;
+
+    background-image: var(--tokai-tea);
+
+    animation:
+        tokaiTeaMove 8s ease-in-out infinite;
+}
+
+
+/* 사진 왼쪽 작은 찻잎 */
+
+.region-tokai .region-visual::after {
+
+    width: 25px;
+    height: 25px;
+
+    left: -23px;
+    bottom: -18px;
+
+    background-image: var(--tokai-leaf-light);
+
+    animation:
+        tokaiLeafRotate 9s ease-in-out infinite reverse;
+}
+
+
+/* ==========================================
+   도카이 대표 사진
+========================================== */
+
+.region-tokai .region-photo {
+    width: 89%;
+    overflow: hidden;
+}
+
+.region-tokai .region-photo img {
+    object-fit: cover;
+    object-position: center 45%;
+}
+
+
+/* ==========================================
+   도카이 지도
+========================================== */
+
+.region-page.region-tokai .region-map {
+
+    width: clamp(140px, 13vw, 185px);
+    height: auto;
+
+    aspect-ratio: 301 / 263;
+
+    right: 0;
+    bottom: -28px;
+
+    z-index: 5;
+}
+
+.region-page.region-tokai .region-map svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ==========================================
+   도카이 현 선택 버튼
+========================================== */
+
+.region-tokai .region-prefecture-button:hover {
+
+    background-color: #fffbea;
+
+    border-color: #f3ce62;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 5px 12px rgba(222, 179, 62, 0.16);
+}
+
+.region-tokai .region-prefecture-button:focus-visible {
+    outline: 3px solid #f3ce62;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   도카이 선택 결과
+========================================== */
+
+.region-tokai .region-selection {
+
+    background-color: #fffdf3;
+
+    border-color: #f5e6ad;
+    border-left-color: #ffe38b;
+
+    color: #0b193e;
+}
+
+
+/* ==========================================
+   도카이 배경 애니메이션
+========================================== */
+
+@keyframes tokaiFloatLeft {
+
+    0%, 100% {
+        transform: translate(0, -4px);
+    }
+
+    50% {
+        transform: translate(4px, 7px);
+    }
+}
+
+@keyframes tokaiFloatRight {
+
+    0%, 100% {
+        transform: translate(0, 5px);
+    }
+
+    50% {
+        transform: translate(-4px, -7px);
+    }
+}
+
+@keyframes tokaiLeafRotate {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-12deg);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(15deg);
+    }
+}
+
+@keyframes tokaiStarMove {
+
+    0%, 100% {
+        transform: scale(0.9) rotate(0deg);
+    }
+
+    50% {
+        transform: scale(1.12) rotate(15deg);
+    }
+}
+
+@keyframes tokaiTeaMove {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+
+/* ==========================================
+   도카이 노트북 대응
+========================================== */
+
+@media screen and (min-width: 1001px)
+              and (max-height: 820px) {
+
+    .region-page.region-tokai .region-map {
+        width: 150px;
+        bottom: -23px;
+    }
+
+    .region-tokai .region-visual::before {
+        width: 46px;
+        height: 46px;
+
+        left: -50px;
+    }
+}
+
+
+/* ==========================================
+   도카이 태블릿 대응
+========================================== */
+
+@media screen and (max-width: 1000px) {
+
+    .region-page.region-tokai .region-map {
+        width: 138px;
+        bottom: -22px;
+    }
+
+    .region-tokai .region-title::before {
+        width: 32px;
+        height: 32px;
+
+        right: -39px;
+        top: -6px;
+    }
+
+    .region-tokai .region-title::after {
+        width: 19px;
+        height: 19px;
+
+        right: -52px;
+        top: 24px;
+    }
+
+    .region-tokai .region-visual::before {
+        width: 40px;
+        height: 40px;
+
+        left: -43px;
+    }
+}
+
+
+/* ==========================================
+   도카이 모바일 대응
+========================================== */
+
+@media screen and (max-width: 700px) {
+
+    .region-page.region-tokai .region-map {
+        width: 120px;
+        bottom: -18px;
+    }
+
+    .region-tokai .region-title::before {
+        width: 27px;
+        height: 27px;
+
+        right: -33px;
+        top: -5px;
+    }
+
+    .region-tokai .region-title::after {
+        width: 17px;
+        height: 17px;
+
+        right: -43px;
+        top: 20px;
+    }
+
+    .region-tokai .region-visual::before,
+    .region-tokai .region-visual::after {
+        display: none;
+    }
+
+    .region-page.region-tokai::before {
+
+        background-image:
+            var(--tokai-leaf),
+            var(--tokai-star),
+            var(--tokai-leaf-light),
+            var(--tokai-tea);
+
+        background-size:
+            24px 24px,
+            18px 18px,
+            22px 22px,
+            35px 35px;
+
+        background-position:
+            1% 4%,
+            2% 25%,
+            1% 65%,
+            3% 92%;
+    }
+
+    .region-page.region-tokai::after {
+
+        background-image:
+            var(--tokai-star),
+            var(--tokai-leaf-light),
+            var(--tokai-star-light),
+            var(--tokai-leaf);
+
+        background-size:
+            22px 22px,
+            25px 25px,
+            18px 18px,
+            28px 28px;
+
+        background-position:
+            97% 5%,
+            98% 30%,
+            98% 67%,
+            96% 93%;
+    }
+}
+
+
+/* ==========================================
+   도카이 애니메이션 최소화
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .region-page.region-tokai::before,
+    .region-page.region-tokai::after,
+    .region-tokai .region-title::before,
+    .region-tokai .region-title::after,
+    .region-tokai .region-visual::before,
+    .region-tokai .region-visual::after {
+        animation: none;
+    }
+}
+
+/* ==========================================
+   긴키지방 KANSAI
+   부채 / 매화 / 청해파 / 금빛 반짝임
+========================================== */
+
+.region-page.region-kansai {
+
+    --region-color: #ffc89e;
+
+    position: relative;
+    isolation: isolate;
+
+    background-color: #ffffff;
+
+
+    /* 일본 전통 부채 */
+
+    --kansai-fan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cpath d='M5 39Q60 -18 115 39L79 67Q60 48 41 67Z' fill='%23ffac82' stroke='%23dc7954' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M18 28L46 62L55 57L40 15ZM60 10L60 55L70 57L83 16ZM101 28L76 63L83 64L115 39Z' fill='%23ffdfab'/%3E%3Cpath d='M60 90L5 39M60 90L21 26M60 90L40 15M60 90V10M60 90L81 15M60 90L100 26M60 90L115 39' fill='none' stroke='%23c88b51' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M5 39Q60 -18 115 39' fill='none' stroke='%23d66e4d' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='60' cy='88' r='5' fill='%23cb914e'/%3E%3C/svg%3E");
+
+
+    /* 살구색 매화 */
+
+    --kansai-flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='%23f59378'%3E%3Ccircle cx='40' cy='20' r='16'/%3E%3Ccircle cx='60' cy='35' r='16'/%3E%3Ccircle cx='52' cy='58' r='16'/%3E%3Ccircle cx='28' cy='58' r='16'/%3E%3Ccircle cx='20' cy='35' r='16'/%3E%3C/g%3E%3Ccircle cx='40' cy='40' r='8' fill='%23ffe6ad'/%3E%3Cpath d='M40 40V21M40 40L58 34M40 40L51 55M40 40L29 55M40 40L22 34' stroke='%23fff4d8' stroke-width='2'/%3E%3Cg fill='%23fff4d8'%3E%3Ccircle cx='40' cy='21' r='3'/%3E%3Ccircle cx='58' cy='34' r='3'/%3E%3Ccircle cx='51' cy='55' r='3'/%3E%3Ccircle cx='29' cy='55' r='3'/%3E%3Ccircle cx='22' cy='34' r='3'/%3E%3C/g%3E%3C/svg%3E");
+
+
+    /* 연한 분홍색 매화 */
+
+    --kansai-flower-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='%23ffb4aa'%3E%3Ccircle cx='40' cy='20' r='16'/%3E%3Ccircle cx='60' cy='35' r='16'/%3E%3Ccircle cx='52' cy='58' r='16'/%3E%3Ccircle cx='28' cy='58' r='16'/%3E%3Ccircle cx='20' cy='35' r='16'/%3E%3C/g%3E%3Ccircle cx='40' cy='40' r='8' fill='%23f2c66e'/%3E%3Cpath d='M40 40V21M40 40L58 34M40 40L51 55M40 40L29 55M40 40L22 34' stroke='%23fff7e6' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 일본 전통 청해파 문양 */
+
+    --kansai-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 75'%3E%3Cg fill='none' stroke='%23e7a66e' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M45 35A30 30 0 0 1 105 35M52 35A23 23 0 0 1 98 35M59 35A16 16 0 0 1 91 35M66 35A9 9 0 0 1 84 35'/%3E%3Cpath d='M15 62A30 30 0 0 1 75 62M22 62A23 23 0 0 1 68 62M29 62A16 16 0 0 1 61 62M36 62A9 9 0 0 1 54 62'/%3E%3Cpath d='M75 62A30 30 0 0 1 135 62M82 62A23 23 0 0 1 128 62M89 62A16 16 0 0 1 121 62M96 62A9 9 0 0 1 114 62'/%3E%3C/g%3E%3C/svg%3E");
+
+
+    /* 금빛 반짝임 */
+
+    --kansai-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 1Q26 24 49 25Q26 26 25 49Q24 26 1 25Q24 24 25 1Z' fill='%23eab552'/%3E%3C/svg%3E");
+
+
+    /* 작은 꽃잎 */
+
+    --kansai-petal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 50'%3E%3Cpath d='M5 45Q-2 15 15 5L22 12L29 4Q48 19 5 45Z' fill='%23ffab91'/%3E%3C/svg%3E");
+
+
+    /* 금빛 점 */
+
+    --kansai-dot: radial-gradient(
+        circle,
+        #efbc70 50%,
+        transparent 58%
+    );
+}
+
+
+/* ==========================================
+   긴키지방 포인트 색상
+========================================== */
+
+.region-kansai .region-point {
+    background-color: #ffc89e;
+}
+
+
+/* ==========================================
+   긴키지방 배경 공통
+========================================== */
+
+.region-page.region-kansai::before,
+.region-page.region-kansai::after {
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    background-repeat: no-repeat;
+
+    opacity: 0.4;
+}
+
+
+/* ==========================================
+   긴키지방 왼쪽 배경
+========================================== */
+
+.region-page.region-kansai::before {
+
+    background-image:
+        var(--kansai-flower),
+        var(--kansai-petal),
+        var(--kansai-star),
+        var(--kansai-flower-light),
+        var(--kansai-dot),
+        var(--kansai-wave),
+        var(--kansai-petal),
+        var(--kansai-fan),
+        var(--kansai-star),
+        var(--kansai-flower),
+        var(--kansai-petal);
+
+    background-size:
+        32px 32px,
+        19px 23px,
+        20px 20px,
+        26px 26px,
+        12px 12px,
+        85px 43px,
+        20px 24px,
+        48px 40px,
+        20px 20px,
+        27px 27px,
+        18px 22px;
+
+    background-position:
+        0.8% 6%,
+        2.8% 13%,
+        1% 21%,
+        0.6% 32%,
+        2.5% 39%,
+        37% 5%,
+        0.8% 55%,
+        0.5% 70%,
+        2% 81%,
+        1.2% 90%,
+        7% 94%;
+
+    animation:
+        kansaiFloatLeft 11s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   긴키지방 오른쪽 배경
+========================================== */
+
+.region-page.region-kansai::after {
+
+    background-image:
+        var(--kansai-fan),
+        var(--kansai-star),
+        var(--kansai-flower-light),
+        var(--kansai-petal),
+        var(--kansai-dot),
+        var(--kansai-flower),
+        var(--kansai-star),
+        var(--kansai-wave),
+        var(--kansai-petal),
+        var(--kansai-flower-light),
+        var(--kansai-star);
+
+    background-size:
+        46px 39px,
+        18px 18px,
+        28px 28px,
+        18px 23px,
+        13px 13px,
+        32px 32px,
+        20px 20px,
+        105px 53px,
+        19px 23px,
+        25px 25px,
+        18px 18px;
+
+    background-position:
+        98.5% 4%,
+        96% 10%,
+        99% 19%,
+        98% 31%,
+        97% 41%,
+        99% 53%,
+        98% 68%,
+        95% 81%,
+        99% 87%,
+        93% 92%,
+        87% 95%;
+
+    animation:
+        kansaiFloatRight 13s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   긴키지방 제목 주변 장식
+========================================== */
+
+.region-kansai .region-title {
+    position: relative;
+
+    width: fit-content;
+
+    overflow: visible;
+}
+
+.region-kansai .region-title::before,
+.region-kansai .region-title::after {
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    z-index: 3;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    pointer-events: none;
+
+    opacity: 0.4;
+}
+
+
+/* 제목 옆 일본식 부채 */
+
+.region-kansai .region-title::before {
+
+    width: 58px;
+    height: 49px;
+
+    right: -65px;
+    top: -13px;
+
+    background-image: var(--kansai-fan);
+
+    transform-origin: center bottom;
+
+    animation:
+        kansaiFanMove 7s ease-in-out infinite;
+}
+
+
+/* 제목 옆 금빛 반짝임 */
+
+.region-kansai .region-title::after {
+
+    width: 25px;
+    height: 25px;
+
+    right: -74px;
+    top: 35px;
+
+    background-image: var(--kansai-star);
+
+    animation:
+        kansaiStarMove 5s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   긴키 대표 사진 주변 장식
+========================================== */
+
+.region-kansai .region-visual {
+    position: relative;
+    overflow: visible;
+}
+
+.region-kansai .region-visual::before,
+.region-kansai .region-visual::after {
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    z-index: 3;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    pointer-events: none;
+
+    opacity: 0.4;
+}
+
+
+/* 사진 왼쪽 매화 */
+
+.region-kansai .region-visual::before {
+
+    width: 45px;
+    height: 45px;
+
+    left: -53px;
+    bottom: 15px;
+
+    background-image: var(--kansai-flower);
+
+    animation:
+        kansaiFlowerMove 10s ease-in-out infinite;
+}
+
+
+/* 사진 왼쪽 작은 꽃잎 */
+
+.region-kansai .region-visual::after {
+
+    width: 23px;
+    height: 27px;
+
+    left: -25px;
+    bottom: -16px;
+
+    background-image: var(--kansai-petal);
+
+    animation:
+        kansaiPetalMove 8s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   긴키 대표 사진
+========================================== */
+
+.region-kansai .region-photo {
+    width: 89%;
+    overflow: hidden;
+}
+
+.region-kansai .region-photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 50%;
+}
+
+
+/* ==========================================
+   긴키 지도
+
+   세로가 긴 지도에 맞춰 크기 조절
+========================================== */
+
+.region-page.region-kansai .region-map {
+
+    width: auto;
+    height: clamp(145px, 12vw, 180px);
+
+    aspect-ratio: 209 / 319;
+
+    right: 0;
+    bottom: -28px;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    filter: drop-shadow(
+        0 4px 5px rgba(18, 44, 72, 0.20)
+    );
+}
+
+.region-page.region-kansai .region-map svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ==========================================
+   긴키지방 도도부현 선택 버튼
+========================================== */
+
+.region-kansai .region-prefecture-button:hover {
+
+    background-color: #fff5ed;
+
+    border-color: #f3ad7b;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 5px 12px rgba(226, 148, 93, 0.16);
+}
+
+.region-kansai .region-prefecture-button:focus-visible {
+    outline: 3px solid #ffc89e;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   긴키지방 선택 결과
+========================================== */
+
+.region-kansai .region-selection {
+
+    background-color: #fff8f2;
+
+    border-color: #f8d9c1;
+    border-left-color: #ffc89e;
+
+    color: #0b193e;
+}
+
+
+/* ==========================================
+   긴키지방 배경 애니메이션
+========================================== */
+
+@keyframes kansaiFloatLeft {
+
+    0%, 100% {
+        transform: translate(0, -4px);
+    }
+
+    50% {
+        transform: translate(4px, 7px);
+    }
+}
+
+@keyframes kansaiFloatRight {
+
+    0%, 100% {
+        transform: translate(0, 4px);
+    }
+
+    50% {
+        transform: translate(-4px, -8px);
+    }
+}
+
+
+/* 부채 움직임 */
+
+@keyframes kansaiFanMove {
+
+    0%, 100% {
+        transform: rotate(-13deg);
+    }
+
+    50% {
+        transform: rotate(9deg);
+    }
+}
+
+
+/* 매화 움직임 */
+
+@keyframes kansaiFlowerMove {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(20deg);
+    }
+}
+
+
+/* 꽃잎 움직임 */
+
+@keyframes kansaiPetalMove {
+
+    0%, 100% {
+        transform: translate(0, 0) rotate(-15deg);
+    }
+
+    50% {
+        transform: translate(4px, -6px) rotate(18deg);
+    }
+}
+
+
+/* 반짝임 움직임 */
+
+@keyframes kansaiStarMove {
+
+    0%, 100% {
+        transform: scale(0.85) rotate(0deg);
+    }
+
+    50% {
+        transform: scale(1.12) rotate(15deg);
+    }
+}
+
+
+/* ==========================================
+   긴키지방 노트북 대응
+========================================== */
+
+@media screen and (min-width: 1001px)
+              and (max-height: 820px) {
+
+    .region-page.region-kansai .region-map {
+        height: 145px;
+        bottom: -24px;
+    }
+
+    .region-kansai .region-title::before {
+        width: 48px;
+        height: 40px;
+
+        right: -54px;
+        top: -10px;
+    }
+
+    .region-kansai .region-title::after {
+        width: 20px;
+        height: 20px;
+
+        right: -60px;
+        top: 28px;
+    }
+}
+
+
+/* ==========================================
+   긴키지방 태블릿 대응
+========================================== */
+
+@media screen and (max-width: 1000px) {
+
+    .region-page.region-kansai .region-map {
+        height: 135px;
+        bottom: -23px;
+    }
+
+    .region-kansai .region-title::before {
+        width: 43px;
+        height: 36px;
+
+        right: -49px;
+        top: -8px;
+    }
+
+    .region-kansai .region-title::after {
+        width: 18px;
+        height: 18px;
+
+        right: -55px;
+        top: 25px;
+    }
+
+    .region-kansai .region-visual::before {
+        width: 33px;
+        height: 33px;
+
+        left: -38px;
+    }
+}
+
+
+/* ==========================================
+   긴키지방 모바일 대응
+========================================== */
+
+@media screen and (max-width: 700px) {
+
+    .region-page.region-kansai .region-map {
+        height: 115px;
+        bottom: -17px;
+    }
+
+    .region-kansai .region-title::before {
+        width: 36px;
+        height: 30px;
+
+        right: -41px;
+        top: -7px;
+    }
+
+    .region-kansai .region-title::after {
+        width: 16px;
+        height: 16px;
+
+        right: -48px;
+        top: 21px;
+    }
+
+    .region-kansai .region-visual::before,
+    .region-kansai .region-visual::after {
+        display: none;
+    }
+
+    .region-page.region-kansai::before {
+
+        background-image:
+            var(--kansai-flower),
+            var(--kansai-star),
+            var(--kansai-petal),
+            var(--kansai-fan);
+
+        background-size:
+            24px 24px,
+            17px 17px,
+            17px 21px,
+            38px 32px;
+
+        background-position:
+            1% 3%,
+            2% 26%,
+            1% 65%,
+            3% 92%;
+    }
+
+    .region-page.region-kansai::after {
+
+        background-image:
+            var(--kansai-star),
+            var(--kansai-flower-light),
+            var(--kansai-petal),
+            var(--kansai-wave);
+
+        background-size:
+            20px 20px,
+            24px 24px,
+            18px 22px,
+            80px 40px;
+
+        background-position:
+            97% 5%,
+            98% 30%,
+            98% 68%,
+            96% 93%;
+    }
+}
+
+
+/* ==========================================
+   긴키지방 애니메이션 최소화
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .region-page.region-kansai::before,
+    .region-page.region-kansai::after,
+    .region-kansai .region-title::before,
+    .region-kansai .region-title::after,
+    .region-kansai .region-visual::before,
+    .region-kansai .region-visual::after {
+        animation: none;
+    }
+}
+
+/* ==========================================
+   주고쿠 지방 CHUGOKU
+   도리이 / 바다 물결 / 갈매기 / 반짝임
+========================================== */
+
+.region-page.region-chugoku {
+
+    --region-color: #d6b5e9;
+
+    position: relative;
+    isolation: isolate;
+
+    background-color: #ffffff;
+
+
+    /* 미야지마 도리이 */
+
+    --chugoku-torii: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 110'%3E%3Cpath d='M8 12Q60 25 112 12L106 24Q60 34 14 24Z' fill='%23565b75'/%3E%3Cpath d='M14 24Q60 34 106 24L102 32Q60 41 18 32Z' fill='%23ed775e'/%3E%3Cpath d='M30 29L40 30L36 90H24Z' fill='%23e86855'/%3E%3Cpath d='M80 30L90 29L96 90H84Z' fill='%23e86855'/%3E%3Crect x='15' y='43' width='90' height='8' rx='2' fill='%23ed775e'/%3E%3Crect x='55' y='31' width='10' height='15' rx='2' fill='%23df604c'/%3E%3Cpath d='M20 88L25 61M42 88L36 61M78 88L84 61M100 88L95 61' stroke='%23ed775e' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M5 91Q15 85 25 91T45 91T65 91T85 91T105 91M16 101Q26 95 36 101T56 101T76 101T96 101' fill='none' stroke='%237ac5ef' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 하늘색 바다 물결 */
+
+    --chugoku-wave-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cpath d='M5 12Q18 27 31 12Q44 27 57 12Q70 27 83 12Q96 27 109 12' fill='none' stroke='%2369bfe9' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22 33Q35 48 48 33Q61 48 74 33Q87 48 100 33' fill='none' stroke='%2396d6f3' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+
+    /* 연보라색 물결 */
+
+    --chugoku-wave-purple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'%3E%3Cpath d='M5 10Q16 23 27 10T49 10T71 10T93 10M17 30Q28 43 39 30T61 30T83 30' fill='none' stroke='%23b79add' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+
+    /* 갈매기 */
+
+    --chugoku-bird: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 55'%3E%3Cpath d='M5 13Q30 6 50 34Q70 6 95 13' fill='none' stroke='%2374b9df' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+
+    /* 작은 갈매기 두 마리 */
+
+    --chugoku-birds: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 80'%3E%3Cpath d='M5 14Q24 9 41 30Q58 9 77 14' fill='none' stroke='%2384bfdf' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M60 46Q76 42 91 59Q106 42 122 46' fill='none' stroke='%23a9a0dc' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 연보라색 반짝임 */
+
+    --chugoku-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 1Q26 24 49 25Q26 26 25 49Q24 26 1 25Q24 24 25 1Z' fill='%23bd91dd'/%3E%3C/svg%3E");
+
+
+    /* 금빛 반짝임 */
+
+    --chugoku-star-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 1Q26 24 49 25Q26 26 25 49Q24 26 1 25Q24 24 25 1Z' fill='%23f0c263'/%3E%3C/svg%3E");
+
+
+    /* 물방울 */
+
+    --chugoku-drop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 50'%3E%3Cpath d='M20 3Q5 22 5 32A15 15 0 0 0 35 32Q35 22 20 3Z' fill='%2398d5f4'/%3E%3Cpath d='M12 32Q12 38 18 40' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 작은 연보라색 점 */
+
+    --chugoku-dot: radial-gradient(
+        circle,
+        #d6b5e9 52%,
+        transparent 58%
+    );
+}
+
+
+/* ==========================================
+   주고쿠 포인트 색상
+========================================== */
+
+.region-chugoku .region-point {
+    background-color: #d6b5e9;
+}
+
+
+/* ==========================================
+   주고쿠 배경 공통
+========================================== */
+
+.region-page.region-chugoku::before,
+.region-page.region-chugoku::after {
+    content: "";
+
+    display: block;
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    background-repeat: no-repeat;
+
+    opacity: 0.4;
+}
+
+
+/* ==========================================
+   주고쿠 왼쪽 배경
+========================================== */
+
+.region-page.region-chugoku::before {
+
+    background-image:
+        var(--chugoku-bird),
+        var(--chugoku-star),
+        var(--chugoku-drop),
+        var(--chugoku-wave-blue),
+        var(--chugoku-dot),
+        var(--chugoku-birds),
+        var(--chugoku-star-gold),
+        var(--chugoku-drop),
+        var(--chugoku-torii),
+        var(--chugoku-wave-purple),
+        var(--chugoku-star);
+
+    background-size:
+        38px 22px,
+        20px 20px,
+        15px 19px,
+        58px 29px,
+        12px 12px,
+        75px 46px,
+        20px 20px,
+        17px 22px,
+        48px 44px,
+        65px 33px,
+        18px 18px;
+
+    background-position:
+        0.8% 5%,
+        2.7% 14%,
+        1% 24%,
+        0.5% 35%,
+        2.3% 44%,
+        37% 6%,
+        0.7% 57%,
+        1.5% 69%,
+        0.4% 80%,
+        2% 91%,
+        8% 94%;
+
+    animation:
+        chugokuFloatLeft 11s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   주고쿠 오른쪽 배경
+========================================== */
+
+.region-page.region-chugoku::after {
+
+    background-image:
+        var(--chugoku-birds),
+        var(--chugoku-star),
+        var(--chugoku-wave-purple),
+        var(--chugoku-drop),
+        var(--chugoku-star-gold),
+        var(--chugoku-wave-blue),
+        var(--chugoku-dot),
+        var(--chugoku-bird),
+        var(--chugoku-torii),
+        var(--chugoku-star),
+        var(--chugoku-drop);
+
+    background-size:
+        57px 35px,
+        19px 19px,
+        52px 26px,
+        17px 22px,
+        23px 23px,
+        57px 29px,
+        12px 12px,
+        40px 22px,
+        65px 60px,
+        20px 20px,
+        17px 22px;
+
+    background-position:
+        98.5% 4%,
+        96% 11%,
+        99% 19%,
+        98.5% 30%,
+        99% 41%,
+        98.5% 54%,
+        97% 65%,
+        99% 73%,
+        96% 82%,
+        91% 90%,
+        86% 94%;
+
+    animation:
+        chugokuFloatRight 13s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   주고쿠 제목 주변 장식
+========================================== */
+
+.region-chugoku .region-title {
+    position: relative;
+
+    width: fit-content;
+
+    overflow: visible;
+}
+
+.region-chugoku .region-title::before,
+.region-chugoku .region-title::after {
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    z-index: 3;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    pointer-events: none;
+
+    opacity: 0.4;
+}
+
+
+/* 제목 옆 도리이 */
+
+.region-chugoku .region-title::before {
+
+    width: 58px;
+    height: 54px;
+
+    right: -68px;
+    top: -12px;
+
+    background-image: var(--chugoku-torii);
+}
+
+
+/* 제목 옆 반짝임 */
+
+.region-chugoku .region-title::after {
+
+    width: 23px;
+    height: 23px;
+
+    right: -81px;
+    top: 38px;
+
+    background-image: var(--chugoku-star-gold);
+
+    animation:
+        chugokuStarMove 5s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   주고쿠 대표 사진 주변 장식
+========================================== */
+
+.region-chugoku .region-visual {
+    position: relative;
+    overflow: visible;
+}
+
+.region-chugoku .region-visual::before,
+.region-chugoku .region-visual::after {
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    z-index: 3;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    pointer-events: none;
+
+    opacity: 0.4;
+}
+
+
+/* 사진 왼쪽 바다 물결 */
+
+.region-chugoku .region-visual::before {
+
+    width: 73px;
+    height: 37px;
+
+    left: -76px;
+    bottom: 5px;
+
+    background-image: var(--chugoku-wave-blue);
+
+    animation:
+        chugokuWaveMove 7s ease-in-out infinite;
+}
+
+
+/* 사진 왼쪽 갈매기 */
+
+.region-chugoku .region-visual::after {
+
+    width: 48px;
+    height: 30px;
+
+    left: -54px;
+    bottom: 48px;
+
+    background-image: var(--chugoku-birds);
+
+    animation:
+        chugokuBirdMove 9s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   주고쿠 대표 사진
+========================================== */
+
+.region-chugoku .region-photo {
+    width: 89%;
+    overflow: hidden;
+}
+
+.region-chugoku .region-photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 48%;
+}
+
+
+/* ==========================================
+   주고쿠 지도
+
+   가로가 긴 지도 비율 적용
+========================================== */
+
+.region-page.region-chugoku .region-map {
+
+    width: clamp(145px, 13vw, 190px);
+    height: auto;
+
+    aspect-ratio: 260 / 203;
+
+    right: 0;
+    bottom: -27px;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    filter: drop-shadow(
+        0 4px 5px rgba(18, 44, 72, 0.20)
+    );
+}
+
+.region-page.region-chugoku .region-map svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ==========================================
+   주고쿠 도도부현 선택 버튼
+========================================== */
+
+.region-chugoku .region-prefecture-button:hover {
+
+    background-color: #faf5ff;
+
+    border-color: #c8a0e1;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 5px 12px rgba(166, 119, 203, 0.16);
+}
+
+.region-chugoku .region-prefecture-button:focus-visible {
+    outline: 3px solid #d6b5e9;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   주고쿠 선택 결과
+========================================== */
+
+.region-chugoku .region-selection {
+
+    background-color: #fcf8ff;
+
+    border-color: #eadbf5;
+    border-left-color: #d6b5e9;
+
+    color: #0b193e;
+}
+
+
+/* ==========================================
+   주고쿠 배경 애니메이션
+========================================== */
+
+@keyframes chugokuFloatLeft {
+
+    0%, 100% {
+        transform: translate(0, -4px);
+    }
+
+    50% {
+        transform: translate(4px, 7px);
+    }
+}
+
+@keyframes chugokuFloatRight {
+
+    0%, 100% {
+        transform: translate(0, 5px);
+    }
+
+    50% {
+        transform: translate(-4px, -7px);
+    }
+}
+
+
+/* 바다 물결 움직임 */
+
+@keyframes chugokuWaveMove {
+
+    0%, 100% {
+        transform: translateX(-3px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+}
+
+
+/* 갈매기 움직임 */
+
+@keyframes chugokuBirdMove {
+
+    0%, 100% {
+        transform: translate(0, 0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translate(5px, -7px) rotate(5deg);
+    }
+}
+
+
+/* 반짝임 움직임 */
+
+@keyframes chugokuStarMove {
+
+    0%, 100% {
+        transform: scale(0.85) rotate(0deg);
+    }
+
+    50% {
+        transform: scale(1.12) rotate(15deg);
+    }
+}
+
+
+/* ==========================================
+   주고쿠 노트북 대응
+========================================== */
+
+@media screen and (min-width: 1001px)
+              and (max-height: 820px) {
+
+    .region-page.region-chugoku .region-map {
+        width: 155px;
+        bottom: -23px;
+    }
+
+    .region-chugoku .region-title::before {
+        width: 48px;
+        height: 44px;
+
+        right: -56px;
+        top: -9px;
+    }
+
+    .region-chugoku .region-title::after {
+        width: 19px;
+        height: 19px;
+
+        right: -65px;
+        top: 30px;
+    }
+
+    .region-chugoku .region-visual::before {
+        width: 58px;
+        height: 29px;
+
+        left: -62px;
+    }
+
+    .region-chugoku .region-visual::after {
+        width: 40px;
+        height: 25px;
+
+        left: -45px;
+        bottom: 39px;
+    }
+}
+
+
+/* ==========================================
+   주고쿠 태블릿 대응
+========================================== */
+
+@media screen and (max-width: 1000px) {
+
+    .region-page.region-chugoku .region-map {
+        width: 140px;
+        bottom: -22px;
+    }
+
+    .region-chugoku .region-title::before {
+        width: 43px;
+        height: 40px;
+
+        right: -49px;
+        top: -8px;
+    }
+
+    .region-chugoku .region-title::after {
+        width: 18px;
+        height: 18px;
+
+        right: -57px;
+        top: 28px;
+    }
+
+    .region-chugoku .region-visual::before {
+        width: 43px;
+        height: 22px;
+
+        left: -46px;
+    }
+
+    .region-chugoku .region-visual::after {
+        width: 32px;
+        height: 20px;
+
+        left: -35px;
+        bottom: 33px;
+    }
+}
+
+
+/* ==========================================
+   주고쿠 모바일 대응
+========================================== */
+
+@media screen and (max-width: 700px) {
+
+    .region-page.region-chugoku .region-map {
+        width: 120px;
+        bottom: -18px;
+    }
+
+    .region-chugoku .region-title::before {
+        width: 35px;
+        height: 33px;
+
+        right: -41px;
+        top: -7px;
+    }
+
+    .region-chugoku .region-title::after {
+        width: 15px;
+        height: 15px;
+
+        right: -48px;
+        top: 24px;
+    }
+
+    .region-chugoku .region-visual::before,
+    .region-chugoku .region-visual::after {
+        display: none;
+    }
+
+    .region-page.region-chugoku::before {
+
+        background-image:
+            var(--chugoku-bird),
+            var(--chugoku-star),
+            var(--chugoku-drop),
+            var(--chugoku-torii);
+
+        background-size:
+            30px 17px,
+            17px 17px,
+            14px 18px,
+            38px 35px;
+
+        background-position:
+            1% 3%,
+            2% 26%,
+            1% 65%,
+            3% 92%;
+    }
+
+    .region-page.region-chugoku::after {
+
+        background-image:
+            var(--chugoku-star-gold),
+            var(--chugoku-wave-blue),
+            var(--chugoku-drop),
+            var(--chugoku-birds);
+
+        background-size:
+            20px 20px,
+            45px 23px,
+            15px 19px,
+            45px 28px;
+
+        background-position:
+            97% 5%,
+            98% 30%,
+            98% 68%,
+            96% 93%;
+    }
+}
+
+
+/* ==========================================
+   주고쿠 애니메이션 최소화
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .region-page.region-chugoku::before,
+    .region-page.region-chugoku::after,
+    .region-chugoku .region-title::before,
+    .region-chugoku .region-title::after,
+    .region-chugoku .region-visual::before,
+    .region-chugoku .region-visual::after {
+        animation: none;
+    }
+}
+
+/* ==========================================
+   시코쿠 지방 SHIKOKU
+   귤 / 자전거 / 현수교 / 바다 물결
+========================================== */
+
+.region-page.region-shikoku {
+
+    --region-color: #acd5f4;
+
+    position: relative;
+    isolation: isolate;
+
+    background-color: #ffffff;
+
+
+    /* 에히메 귤 */
+
+    --shikoku-orange: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 30Q45 18 51 9' fill='none' stroke='%237b9949' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M50 25Q50 3 82 8Q77 29 50 25Z' fill='%2378be65'/%3E%3Cpath d='M52 24L74 12' stroke='%23b9dd8d' stroke-width='2'/%3E%3Cpath d='M50 26C15 16 4 42 9 65C14 92 39 96 50 93C68 98 93 87 93 59C93 33 76 19 50 26Z' fill='%23ffa634' stroke='%23ed8e20' stroke-width='2.5'/%3E%3Cpath d='M21 49Q24 36 37 35' fill='none' stroke='%23ffe2a0' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='72' r='2.5' fill='%23ef8e20'/%3E%3Ccircle cx='76' cy='65' r='2' fill='%23ef8e20'/%3E%3Ccircle cx='59' cy='79' r='2' fill='%23ef8e20'/%3E%3C/svg%3E");
+
+
+    /* 귤 단면 */
+
+    --shikoku-orange-slice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ffad42'/%3E%3Ccircle cx='50' cy='50' r='39' fill='%23fff3ce'/%3E%3Ccircle cx='50' cy='50' r='34' fill='%23ffc45e'/%3E%3Cpath d='M50 16V84M16 50H84M26 26L74 74M26 74L74 26' fill='none' stroke='%23fff4d9' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23fff4d9'/%3E%3C/svg%3E");
+
+
+    /* 귤잎 */
+
+    --shikoku-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 65 65'%3E%3Cpath d='M8 55Q1 12 58 6Q61 48 8 55Z' fill='%238aca75'/%3E%3Cpath d='M5 59L51 13M20 44L19 29M30 35L43 34' fill='none' stroke='%23d9efaf' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 시마나미카이도 자전거 */
+
+    --shikoku-bike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 90'%3E%3Cg fill='none' stroke='%235ca9da' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='28' cy='61' r='23'/%3E%3Ccircle cx='102' cy='61' r='23'/%3E%3Cpath d='M28 61L48 27L63 61H28L48 27H88L63 61M102 61L84 13H97Q105 13 103 20'/%3E%3Cpath d='M48 27L43 16M34 16H53'/%3E%3C/g%3E%3Ccircle cx='63' cy='61' r='5' fill='%23f1aa4c'/%3E%3Cpath d='M63 61L71 70H78' fill='none' stroke='%23f1aa4c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 세토내해 현수교 */
+
+    --shikoku-bridge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 95'%3E%3Cg fill='none' stroke='%236da8ce' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 65H175' stroke-width='5'/%3E%3Cpath d='M42 12V77M138 12V77M35 77H49M131 77H145' stroke-width='5'/%3E%3Cpath d='M5 59Q27 43 42 15Q90 84 138 15Q153 43 175 59' stroke-width='3.5'/%3E%3Cpath d='M17 49V65M29 36V65M54 30V65M66 41V65M78 47V65M90 50V65M102 47V65M114 41V65M126 30V65M151 36V65M163 49V65' stroke-width='2'/%3E%3C/g%3E%3Cpath d='M10 85Q20 78 30 85T50 85T70 85T90 85T110 85T130 85T150 85T170 85' stroke='%238fd3ed' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 바다 물결 */
+
+    --shikoku-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cpath d='M5 12Q18 27 31 12Q44 27 57 12Q70 27 83 12Q96 27 109 12' fill='none' stroke='%236abfe8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M20 33Q33 48 46 33Q59 48 72 33Q85 48 98 33' fill='none' stroke='%2392d7ec' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+
+    /* 주황색 반짝임 */
+
+    --shikoku-star-orange: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 1Q26 24 49 25Q26 26 25 49Q24 26 1 25Q24 24 25 1Z' fill='%23ffb64e'/%3E%3C/svg%3E");
+
+
+    /* 하늘색 반짝임 */
+
+    --shikoku-star-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 1Q26 24 49 25Q26 26 25 49Q24 26 1 25Q24 24 25 1Z' fill='%2389c9ef'/%3E%3C/svg%3E");
+
+
+    /* 작은 물방울 */
+
+    --shikoku-dot: radial-gradient(
+        circle,
+        #98d6ef 52%,
+        transparent 58%
+    );
+}
+
+
+/* ==========================================
+   시코쿠 포인트 색상
+========================================== */
+
+.region-shikoku .region-point {
+    background-color: #acd5f4;
+}
+
+
+/* ==========================================
+   시코쿠 배경 공통 설정
+========================================== */
+
+.region-page.region-shikoku::before,
+.region-page.region-shikoku::after {
+
+    content: "";
+
+    display: block;
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    background-repeat: no-repeat;
+
+    opacity: 0.4;
+}
+
+
+/* ==========================================
+   시코쿠 왼쪽 배경
+========================================== */
+
+.region-page.region-shikoku::before {
+
+    background-image:
+        var(--shikoku-orange),
+        var(--shikoku-leaf),
+        var(--shikoku-star-blue),
+        var(--shikoku-wave),
+        var(--shikoku-dot),
+        var(--shikoku-bike),
+        var(--shikoku-orange-slice),
+        var(--shikoku-star-orange),
+        var(--shikoku-leaf),
+        var(--shikoku-orange),
+        var(--shikoku-wave);
+
+    background-size:
+        33px 33px,
+        20px 20px,
+        19px 19px,
+        54px 27px,
+        12px 12px,
+        62px 43px,
+        29px 29px,
+        18px 18px,
+        22px 22px,
+        35px 35px,
+        65px 33px;
+
+    background-position:
+        0.7% 5%,
+        2.7% 13%,
+        0.8% 23%,
+        0.4% 34%,
+        2.1% 43%,
+        37% 6%,
+        0.7% 55%,
+        1.8% 67%,
+        0.7% 78%,
+        1.3% 89%,
+        7% 94%;
+
+    animation:
+        shikokuFloatLeft 11s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   시코쿠 오른쪽 배경
+========================================== */
+
+.region-page.region-shikoku::after {
+
+    background-image:
+        var(--shikoku-orange-slice),
+        var(--shikoku-star-orange),
+        var(--shikoku-leaf),
+        var(--shikoku-wave),
+        var(--shikoku-dot),
+        var(--shikoku-orange),
+        var(--shikoku-star-blue),
+        var(--shikoku-bike),
+        var(--shikoku-bridge),
+        var(--shikoku-leaf),
+        var(--shikoku-star-orange);
+
+    background-size:
+        30px 30px,
+        19px 19px,
+        25px 25px,
+        55px 28px,
+        13px 13px,
+        34px 34px,
+        20px 20px,
+        48px 33px,
+        125px 66px,
+        24px 24px,
+        18px 18px;
+
+    background-position:
+        98.5% 4%,
+        96% 11%,
+        99% 19%,
+        98.5% 30%,
+        97% 41%,
+        99% 54%,
+        98% 65%,
+        99% 73%,
+        94% 84%,
+        98% 92%,
+        86% 94%;
+
+    animation:
+        shikokuFloatRight 13s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   시코쿠 제목 주변 장식
+========================================== */
+
+.region-shikoku .region-title {
+    position: relative;
+
+    width: fit-content;
+
+    overflow: visible;
+}
+
+.region-shikoku .region-title::before,
+.region-shikoku .region-title::after {
+
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    z-index: 3;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    pointer-events: none;
+
+    opacity: 0.4;
+}
+
+
+/* 제목 옆 귤 */
+
+.region-shikoku .region-title::before {
+
+    width: 47px;
+    height: 47px;
+
+    right: -57px;
+    top: -13px;
+
+    background-image: var(--shikoku-orange);
+
+    animation:
+        shikokuOrangeMove 7s ease-in-out infinite;
+}
+
+
+/* 제목 옆 귤잎 */
+
+.region-shikoku .region-title::after {
+
+    width: 26px;
+    height: 26px;
+
+    right: -71px;
+    top: 32px;
+
+    background-image: var(--shikoku-leaf);
+
+    animation:
+        shikokuLeafMove 8s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   시코쿠 대표 사진 주변 장식
+========================================== */
+
+.region-shikoku .region-visual {
+    position: relative;
+    overflow: visible;
+}
+
+.region-shikoku .region-visual::before,
+.region-shikoku .region-visual::after {
+
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    z-index: 3;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    pointer-events: none;
+
+    opacity: 0.4;
+}
+
+
+/* 사진 왼쪽 자전거 */
+
+.region-shikoku .region-visual::before {
+
+    width: 70px;
+    height: 49px;
+
+    left: -77px;
+    bottom: 18px;
+
+    background-image: var(--shikoku-bike);
+
+    animation:
+        shikokuBikeMove 8s ease-in-out infinite;
+}
+
+
+/* 사진 왼쪽 바다 물결 */
+
+.region-shikoku .region-visual::after {
+
+    width: 62px;
+    height: 31px;
+
+    left: -69px;
+    bottom: -16px;
+
+    background-image: var(--shikoku-wave);
+
+    animation:
+        shikokuWaveMove 7s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   시코쿠 대표 사진
+========================================== */
+
+.region-shikoku .region-photo {
+    width: 89%;
+    overflow: hidden;
+}
+
+.region-shikoku .region-photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 50%;
+}
+
+
+/* ==========================================
+   시코쿠 지도
+========================================== */
+
+.region-page.region-shikoku .region-map {
+
+    width: auto;
+    height: clamp(140px, 12vw, 175px);
+
+    aspect-ratio: 199 / 228;
+
+    right: 0;
+    bottom: -28px;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    filter: drop-shadow(
+        0 4px 5px rgba(18, 44, 72, 0.20)
+    );
+}
+
+.region-page.region-shikoku .region-map svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ==========================================
+   시코쿠 도도부현 선택 버튼
+========================================== */
+
+.region-shikoku .region-prefecture-button:hover {
+
+    background-color: #eff8ff;
+
+    border-color: #8fc7ee;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 5px 12px rgba(96, 166, 217, 0.16);
+}
+
+.region-shikoku .region-prefecture-button:focus-visible {
+
+    outline: 3px solid #acd5f4;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   시코쿠 선택 결과
+========================================== */
+
+.region-shikoku .region-selection {
+
+    background-color: #f5fbff;
+
+    border-color: #d3eafa;
+    border-left-color: #acd5f4;
+
+    color: #0b193e;
+}
+
+
+/* ==========================================
+   시코쿠 배경 애니메이션
+========================================== */
+
+@keyframes shikokuFloatLeft {
+
+    0%, 100% {
+        transform: translate(0, -4px);
+    }
+
+    50% {
+        transform: translate(4px, 7px);
+    }
+}
+
+@keyframes shikokuFloatRight {
+
+    0%, 100% {
+        transform: translate(0, 5px);
+    }
+
+    50% {
+        transform: translate(-4px, -7px);
+    }
+}
+
+
+/* 귤 움직임 */
+
+@keyframes shikokuOrangeMove {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(10deg);
+    }
+}
+
+
+/* 귤잎 움직임 */
+
+@keyframes shikokuLeafMove {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-15deg);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(15deg);
+    }
+}
+
+
+/* 자전거 움직임 */
+
+@keyframes shikokuBikeMove {
+
+    0%, 100% {
+        transform: translateX(-3px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+}
+
+
+/* 바다 물결 움직임 */
+
+@keyframes shikokuWaveMove {
+
+    0%, 100% {
+        transform: translateX(4px);
+    }
+
+    50% {
+        transform: translateX(-4px);
+    }
+}
+
+
+/* ==========================================
+   시코쿠 노트북 대응
+========================================== */
+
+@media screen and (min-width: 1001px)
+              and (max-height: 820px) {
+
+    .region-page.region-shikoku .region-map {
+        height: 145px;
+        bottom: -23px;
+    }
+
+    .region-shikoku .region-title::before {
+        width: 40px;
+        height: 40px;
+
+        right: -48px;
+        top: -10px;
+    }
+
+    .region-shikoku .region-title::after {
+        width: 21px;
+        height: 21px;
+
+        right: -59px;
+        top: 27px;
+    }
+
+    .region-shikoku .region-visual::before {
+        width: 57px;
+        height: 40px;
+
+        left: -63px;
+        bottom: 16px;
+    }
+
+    .region-shikoku .region-visual::after {
+        width: 48px;
+        height: 24px;
+
+        left: -55px;
+        bottom: -11px;
+    }
+}
+
+
+/* ==========================================
+   시코쿠 태블릿 대응
+========================================== */
+
+@media screen and (max-width: 1000px) {
+
+    .region-page.region-shikoku .region-map {
+        height: 130px;
+        bottom: -22px;
+    }
+
+    .region-shikoku .region-title::before {
+        width: 35px;
+        height: 35px;
+
+        right: -43px;
+        top: -8px;
+    }
+
+    .region-shikoku .region-title::after {
+        width: 19px;
+        height: 19px;
+
+        right: -51px;
+        top: 24px;
+    }
+
+    .region-shikoku .region-visual::before {
+        width: 43px;
+        height: 30px;
+
+        left: -48px;
+        bottom: 12px;
+    }
+
+    .region-shikoku .region-visual::after {
+        width: 39px;
+        height: 20px;
+
+        left: -43px;
+        bottom: -9px;
+    }
+}
+
+
+/* ==========================================
+   시코쿠 모바일 대응
+========================================== */
+
+@media screen and (max-width: 700px) {
+
+    .region-page.region-shikoku .region-map {
+        height: 112px;
+        bottom: -18px;
+    }
+
+    .region-shikoku .region-title::before {
+        width: 30px;
+        height: 30px;
+
+        right: -37px;
+        top: -6px;
+    }
+
+    .region-shikoku .region-title::after {
+        width: 16px;
+        height: 16px;
+
+        right: -44px;
+        top: 22px;
+    }
+
+    .region-shikoku .region-visual::before,
+    .region-shikoku .region-visual::after {
+        display: none;
+    }
+
+    .region-page.region-shikoku::before {
+
+        background-image:
+            var(--shikoku-orange),
+            var(--shikoku-star-blue),
+            var(--shikoku-leaf),
+            var(--shikoku-bike);
+
+        background-size:
+            25px 25px,
+            17px 17px,
+            17px 17px,
+            42px 29px;
+
+        background-position:
+            1% 3%,
+            2% 26%,
+            1% 65%,
+            3% 92%;
+    }
+
+    .region-page.region-shikoku::after {
+
+        background-image:
+            var(--shikoku-orange-slice),
+            var(--shikoku-wave),
+            var(--shikoku-star-orange),
+            var(--shikoku-bridge);
+
+        background-size:
+            22px 22px,
+            45px 23px,
+            17px 17px,
+            85px 45px;
+
+        background-position:
+            97% 5%,
+            98% 30%,
+            98% 68%,
+            96% 93%;
+    }
+}
+
+
+/* ==========================================
+   시코쿠 애니메이션 최소화
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .region-page.region-shikoku::before,
+    .region-page.region-shikoku::after,
+    .region-shikoku .region-title::before,
+    .region-shikoku .region-title::after,
+    .region-shikoku .region-visual::before,
+    .region-shikoku .region-visual::after {
+        animation: none;
+    }
+}
+
+/* ==========================================
+   규슈 지방 KYUSHU
+   온천 / 수증기 / 나무 물통 / 비눗방울
+========================================== */
+
+.region-page.region-kyushu {
+
+    --region-color: #ffafc5;
+
+    position: relative;
+    isolation: isolate;
+
+    background-color: #ffffff;
+
+
+    /* 돌로 둘러싸인 노천탕 */
+
+    --kyushu-onsen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 105'%3E%3Cg fill='none' stroke='%23ed827d' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M36 45Q47 35 36 25Q27 16 36 8'/%3E%3Cpath d='M60 42Q71 31 60 20Q51 11 60 3'/%3E%3Cpath d='M84 45Q95 35 84 25Q75 16 84 8'/%3E%3C/g%3E%3Cellipse cx='60' cy='75' rx='52' ry='22' fill='%23b9a9a3'/%3E%3Cellipse cx='60' cy='70' rx='43' ry='17' fill='%238fd4e9'/%3E%3Cpath d='M32 70Q43 62 54 70T76 70T92 70' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3Cg fill='%23d0c3ba' stroke='%23a1938c' stroke-width='2'%3E%3Cellipse cx='17' cy='70' rx='12' ry='10'/%3E%3Cellipse cx='31' cy='58' rx='14' ry='9'/%3E%3Cellipse cx='89' cy='58' rx='14' ry='9'/%3E%3Cellipse cx='103' cy='70' rx='12' ry='10'/%3E%3Cellipse cx='28' cy='85' rx='16' ry='10'/%3E%3Cellipse cx='60' cy='90' rx='19' ry='10'/%3E%3Cellipse cx='92' cy='85' rx='16' ry='10'/%3E%3C/g%3E%3C/svg%3E");
+
+
+    /* 온천 기호 */
+
+    --kyushu-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23ec8193' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M28 56Q39 45 28 33Q18 22 28 12'/%3E%3Cpath d='M50 53Q61 41 50 29Q40 17 50 5'/%3E%3Cpath d='M72 56Q83 45 72 33Q62 22 72 12'/%3E%3Cpath d='M19 57Q3 62 9 76Q14 91 50 91Q86 91 91 76Q97 62 81 57'/%3E%3Cpath d='M27 73Q50 83 73 73'/%3E%3C/g%3E%3C/svg%3E");
+
+
+    /* 분홍색 수증기 */
+
+    --kyushu-steam-pink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 85'%3E%3Cg fill='none' stroke='%23f1a0b4' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M20 75Q34 59 20 44Q6 30 20 15'/%3E%3Cpath d='M45 68Q59 52 45 37Q31 22 45 6'/%3E%3Cpath d='M70 75Q84 59 70 44Q56 30 70 15'/%3E%3C/g%3E%3C/svg%3E");
+
+
+    /* 하늘색 수증기 */
+
+    --kyushu-steam-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 85'%3E%3Cg fill='none' stroke='%238bcbe6' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M20 75Q34 59 20 44Q6 30 20 15'/%3E%3Cpath d='M45 68Q59 52 45 37Q31 22 45 6'/%3E%3Cpath d='M70 75Q84 59 70 44Q56 30 70 15'/%3E%3C/g%3E%3C/svg%3E");
+
+
+    /* 온천 나무 물통 */
+
+    --kyushu-bucket: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 100'%3E%3Cpath d='M15 30L23 80Q55 98 87 80L95 30Z' fill='%23edbb79' stroke='%23bd8546' stroke-width='3'/%3E%3Cpath d='M30 37L35 84M47 40L49 89M64 40L62 89M81 37L76 84' fill='none' stroke='%23cf934d' stroke-width='2.5'/%3E%3Cellipse cx='55' cy='30' rx='40' ry='15' fill='%23ffe0ad' stroke='%23bd8546' stroke-width='3'/%3E%3Cellipse cx='55' cy='31' rx='33' ry='10' fill='%239dd9ec'/%3E%3Cpath d='M19 48Q55 63 91 48M22 69Q55 84 88 69' fill='none' stroke='%23fff1ca' stroke-width='4'/%3E%3Cpath d='M63 29L96 5' fill='none' stroke='%23b68043' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 하늘색 비눗방울 */
+
+    --kyushu-bubble-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='26' fill='%23d7f1ff' stroke='%2388cce9' stroke-width='3'/%3E%3Cpath d='M13 26Q16 13 29 12' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='41' cy='42' r='4' fill='%23ffffff'/%3E%3C/svg%3E");
+
+
+    /* 분홍색 비눗방울 */
+
+    --kyushu-bubble-pink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='26' fill='%23ffe0eb' stroke='%23ef9db8' stroke-width='3'/%3E%3Cpath d='M13 26Q16 13 29 12' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='41' cy='42' r='4' fill='%23ffffff'/%3E%3C/svg%3E");
+
+
+    /* 작은 비눗방울 묶음 */
+
+    --kyushu-bubbles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='33' cy='65' r='27' fill='%23d9f3ff' stroke='%2389d0ed' stroke-width='3'/%3E%3Ccircle cx='72' cy='32' r='20' fill='%23ffe0ec' stroke='%23f0a4ba' stroke-width='3'/%3E%3Ccircle cx='79' cy='77' r='11' fill='%23e5e4ff' stroke='%23b7b3e8' stroke-width='2.5'/%3E%3Cpath d='M17 62Q19 50 31 49M61 30Q63 22 71 21' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 분홍색 반짝임 */
+
+    --kyushu-star-pink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 1Q26 24 49 25Q26 26 25 49Q24 26 1 25Q24 24 25 1Z' fill='%23ee91b0'/%3E%3C/svg%3E");
+
+
+    /* 노란색 반짝임 */
+
+    --kyushu-star-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 1Q26 24 49 25Q26 26 25 49Q24 26 1 25Q24 24 25 1Z' fill='%23f1bf64'/%3E%3C/svg%3E");
+
+
+    /* 작은 분홍색 점 */
+
+    --kyushu-dot: radial-gradient(
+        circle,
+        #ffb3ca 52%,
+        transparent 58%
+    );
+}
+
+
+/* ==========================================
+   규슈 포인트 색상
+========================================== */
+
+.region-kyushu .region-point {
+    background-color: #ffafc5;
+}
+
+
+/* ==========================================
+   규슈 배경 공통 설정
+========================================== */
+
+.region-page.region-kyushu::before,
+.region-page.region-kyushu::after {
+
+    content: "";
+
+    display: block;
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    background-repeat: no-repeat;
+
+    opacity: 0.4;
+}
+
+
+/* ==========================================
+   규슈 왼쪽 배경
+========================================== */
+
+.region-page.region-kyushu::before {
+
+    background-image:
+        var(--kyushu-bubble-pink),
+        var(--kyushu-star-gold),
+        var(--kyushu-bubble-blue),
+        var(--kyushu-steam-pink),
+        var(--kyushu-dot),
+        var(--kyushu-bubbles),
+        var(--kyushu-star-pink),
+        var(--kyushu-bubble-blue),
+        var(--kyushu-bucket),
+        var(--kyushu-bubble-pink),
+        var(--kyushu-steam-blue),
+        var(--kyushu-star-gold);
+
+    background-size:
+        28px 28px,
+        18px 18px,
+        20px 20px,
+        35px 33px,
+        12px 12px,
+        46px 46px,
+        20px 20px,
+        26px 26px,
+        48px 44px,
+        23px 23px,
+        32px 30px,
+        17px 17px;
+
+    background-position:
+        0.8% 5%,
+        2.7% 12%,
+        1% 21%,
+        0.5% 32%,
+        2.2% 42%,
+        37% 6%,
+        0.7% 54%,
+        1.4% 65%,
+        0.5% 76%,
+        2.2% 85%,
+        5% 92%,
+        10% 95%;
+
+    animation:
+        kyushuFloatLeft 11s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   규슈 오른쪽 배경
+========================================== */
+
+.region-page.region-kyushu::after {
+
+    background-image:
+        var(--kyushu-bubbles),
+        var(--kyushu-star-pink),
+        var(--kyushu-bubble-blue),
+        var(--kyushu-steam-blue),
+        var(--kyushu-dot),
+        var(--kyushu-bubble-pink),
+        var(--kyushu-star-gold),
+        var(--kyushu-hot),
+        var(--kyushu-bubble-blue),
+        var(--kyushu-onsen),
+        var(--kyushu-bubble-pink),
+        var(--kyushu-star-pink);
+
+    background-size:
+        40px 40px,
+        20px 20px,
+        22px 22px,
+        36px 34px,
+        12px 12px,
+        30px 30px,
+        19px 19px,
+        40px 40px,
+        20px 20px,
+        70px 61px,
+        22px 22px,
+        18px 18px;
+
+    background-position:
+        98.5% 4%,
+        96% 11%,
+        99% 19%,
+        98.5% 30%,
+        97% 40%,
+        99% 51%,
+        97.5% 62%,
+        99% 72%,
+        96% 79%,
+        93% 87%,
+        98% 93%,
+        86% 95%;
+
+    animation:
+        kyushuFloatRight 13s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   규슈 제목 주변 장식
+========================================== */
+
+.region-kyushu .region-title {
+    position: relative;
+
+    width: fit-content;
+
+    overflow: visible;
+}
+
+.region-kyushu .region-title::before,
+.region-kyushu .region-title::after {
+
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    z-index: 3;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    pointer-events: none;
+
+    opacity: 0.4;
+}
+
+
+/* 제목 옆 온천 기호 */
+
+.region-kyushu .region-title::before {
+
+    width: 48px;
+    height: 48px;
+
+    right: -57px;
+    top: -12px;
+
+    background-image: var(--kyushu-hot);
+
+    animation:
+        kyushuSteamMove 7s ease-in-out infinite;
+}
+
+
+/* 제목 옆 비눗방울 */
+
+.region-kyushu .region-title::after {
+
+    width: 29px;
+    height: 29px;
+
+    right: -79px;
+    top: 30px;
+
+    background-image: var(--kyushu-bubbles);
+
+    animation:
+        kyushuBubbleMove 8s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   규슈 대표 사진 주변 장식
+========================================== */
+
+.region-kyushu .region-visual {
+    position: relative;
+    overflow: visible;
+}
+
+.region-kyushu .region-visual::before,
+.region-kyushu .region-visual::after {
+
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    z-index: 3;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    pointer-events: none;
+
+    opacity: 0.4;
+}
+
+
+/* 사진 왼쪽 노천탕 */
+
+.region-kyushu .region-visual::before {
+
+    width: 70px;
+    height: 61px;
+
+    left: -76px;
+    bottom: 2px;
+
+    background-image: var(--kyushu-onsen);
+}
+
+
+/* 사진 왼쪽 비눗방울 */
+
+.region-kyushu .region-visual::after {
+
+    width: 32px;
+    height: 32px;
+
+    left: -59px;
+    bottom: 68px;
+
+    background-image: var(--kyushu-bubbles);
+
+    animation:
+        kyushuBubbleMove 9s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   규슈 대표 사진
+========================================== */
+
+.region-kyushu .region-photo {
+    width: 89%;
+    overflow: hidden;
+}
+
+.region-kyushu .region-photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 50%;
+}
+
+
+/* ==========================================
+   규슈 지도
+
+   주변 섬을 포함한 세로형 지도
+========================================== */
+
+.region-page.region-kyushu .region-map {
+
+    width: auto;
+    height: clamp(145px, 12vw, 180px);
+
+    aspect-ratio: 276 / 362;
+
+    right: 0;
+    bottom: -28px;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    filter: drop-shadow(
+        0 4px 5px rgba(18, 44, 72, 0.20)
+    );
+}
+
+.region-page.region-kyushu .region-map svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ==========================================
+   규슈 도도부현 선택 버튼
+========================================== */
+
+.region-kyushu .region-prefecture-button:hover {
+
+    background-color: #fff3f7;
+
+    border-color: #f19ab5;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 5px 12px rgba(225, 123, 158, 0.16);
+}
+
+.region-kyushu .region-prefecture-button:focus-visible {
+
+    outline: 3px solid #ffafc5;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   규슈 선택 결과
+========================================== */
+
+.region-kyushu .region-selection {
+
+    background-color: #fff7fa;
+
+    border-color: #f8d6e1;
+    border-left-color: #ffafc5;
+
+    color: #0b193e;
+}
+
+
+/* ==========================================
+   규슈 배경 애니메이션
+========================================== */
+
+@keyframes kyushuFloatLeft {
+
+    0%, 100% {
+        transform: translate(0, -4px);
+    }
+
+    50% {
+        transform: translate(4px, 7px);
+    }
+}
+
+@keyframes kyushuFloatRight {
+
+    0%, 100% {
+        transform: translate(0, 5px);
+    }
+
+    50% {
+        transform: translate(-4px, -7px);
+    }
+}
+
+
+/* 온천 수증기 움직임 */
+
+@keyframes kyushuSteamMove {
+
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-6px) scale(1.04);
+    }
+}
+
+
+/* 비눗방울 움직임 */
+
+@keyframes kyushuBubbleMove {
+
+    0%, 100% {
+        transform: translate(0, 0) rotate(-5deg);
+    }
+
+    25% {
+        transform: translate(3px, -5px) rotate(3deg);
+    }
+
+    50% {
+        transform: translate(-2px, -10px) rotate(8deg);
+    }
+
+    75% {
+        transform: translate(-4px, -5px) rotate(2deg);
+    }
+}
+
+
+/* ==========================================
+   규슈 노트북 대응
+========================================== */
+
+@media screen and (min-width: 1001px)
+              and (max-height: 820px) {
+
+    .region-page.region-kyushu .region-map {
+        height: 145px;
+        bottom: -24px;
+    }
+
+    .region-kyushu .region-title::before {
+        width: 40px;
+        height: 40px;
+
+        right: -48px;
+        top: -10px;
+    }
+
+    .region-kyushu .region-title::after {
+        width: 24px;
+        height: 24px;
+
+        right: -66px;
+        top: 26px;
+    }
+
+    .region-kyushu .region-visual::before {
+        width: 56px;
+        height: 49px;
+
+        left: -62px;
+        bottom: 3px;
+    }
+
+    .region-kyushu .region-visual::after {
+        width: 26px;
+        height: 26px;
+
+        left: -46px;
+        bottom: 56px;
+    }
+}
+
+
+/* ==========================================
+   규슈 태블릿 대응
+========================================== */
+
+@media screen and (max-width: 1000px) {
+
+    .region-page.region-kyushu .region-map {
+        height: 135px;
+        bottom: -22px;
+    }
+
+    .region-kyushu .region-title::before {
+        width: 35px;
+        height: 35px;
+
+        right: -43px;
+        top: -8px;
+    }
+
+    .region-kyushu .region-title::after {
+        width: 21px;
+        height: 21px;
+
+        right: -57px;
+        top: 24px;
+    }
+
+    .region-kyushu .region-visual::before {
+        width: 43px;
+        height: 38px;
+
+        left: -48px;
+        bottom: 3px;
+    }
+
+    .region-kyushu .region-visual::after {
+        width: 21px;
+        height: 21px;
+
+        left: -34px;
+        bottom: 45px;
+    }
+}
+
+
+/* ==========================================
+   규슈 모바일 대응
+========================================== */
+
+@media screen and (max-width: 700px) {
+
+    .region-page.region-kyushu .region-map {
+        height: 115px;
+        bottom: -18px;
+    }
+
+    .region-kyushu .region-title::before {
+        width: 30px;
+        height: 30px;
+
+        right: -37px;
+        top: -6px;
+    }
+
+    .region-kyushu .region-title::after {
+        width: 18px;
+        height: 18px;
+
+        right: -48px;
+        top: 22px;
+    }
+
+    .region-kyushu .region-visual::before,
+    .region-kyushu .region-visual::after {
+        display: none;
+    }
+
+    .region-page.region-kyushu::before {
+
+        background-image:
+            var(--kyushu-bubble-pink),
+            var(--kyushu-star-gold),
+            var(--kyushu-steam-pink),
+            var(--kyushu-bucket);
+
+        background-size:
+            23px 23px,
+            17px 17px,
+            25px 24px,
+            36px 33px;
+
+        background-position:
+            1% 3%,
+            2% 26%,
+            1% 65%,
+            3% 92%;
+    }
+
+    .region-page.region-kyushu::after {
+
+        background-image:
+            var(--kyushu-bubbles),
+            var(--kyushu-steam-blue),
+            var(--kyushu-star-pink),
+            var(--kyushu-onsen);
+
+        background-size:
+            27px 27px,
+            25px 24px,
+            17px 17px,
+            48px 42px;
+
+        background-position:
+            97% 5%,
+            98% 30%,
+            98% 68%,
+            96% 93%;
+    }
+}
+
+
+/* ==========================================
+   규슈 애니메이션 최소화
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .region-page.region-kyushu::before,
+    .region-page.region-kyushu::after,
+    .region-kyushu .region-title::before,
+    .region-kyushu .region-title::after,
+    .region-kyushu .region-visual::before,
+    .region-kyushu .region-visual::after {
+        animation: none;
+    }
+}
+
+/* ==========================================
+   오키나와 OKINAWA
+   하이비스커스 / 야자수 / 조개
+   불가사리 / 에메랄드빛 물결
+========================================== */
+
+.region-page.region-okinawa {
+
+    --region-color: #ffc0d4;
+
+    position: relative;
+    isolation: isolate;
+
+    background-color: #ffffff;
+
+
+    /* 하이비스커스 */
+
+    --okinawa-flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 110'%3E%3Cpath d='M55 54C20 54 8 29 23 17Q37 8 48 24Q45 2 65 5Q85 8 77 32Q99 19 105 40Q110 59 82 63Q101 82 82 96Q64 107 52 80Q40 105 20 91Q5 76 28 62Q1 60 5 40Q9 23 30 34Z' fill='%23f65878'/%3E%3Cpath d='M55 54L31 26M55 54L64 15M55 54L94 41M55 54L78 87M55 54L27 82M55 54L14 45' stroke='%23ff9aad' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='55' cy='54' r='12' fill='%23e33d62'/%3E%3Cpath d='M55 54Q67 43 86 17' fill='none' stroke='%23ffcf58' stroke-width='4' stroke-linecap='round'/%3E%3Cg fill='%23ffdc72'%3E%3Ccircle cx='86' cy='17' r='4'/%3E%3Ccircle cx='79' cy='19' r='3'/%3E%3Ccircle cx='86' cy='24' r='3'/%3E%3Ccircle cx='75' cy='26' r='3'/%3E%3C/g%3E%3C/svg%3E");
+
+
+    /* 연분홍 하이비스커스 */
+
+    --okinawa-flower-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23ff9db7'%3E%3Cellipse cx='50' cy='26' rx='19' ry='23'/%3E%3Cellipse cx='74' cy='44' rx='23' ry='19'/%3E%3Cellipse cx='65' cy='73' rx='18' ry='23' transform='rotate(-35 65 73)'/%3E%3Cellipse cx='35' cy='73' rx='18' ry='23' transform='rotate(35 35 73)'/%3E%3Cellipse cx='26' cy='44' rx='23' ry='19'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='11' fill='%23f76d92'/%3E%3Cpath d='M50 50L76 20' stroke='%23ffce5d' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='76' cy='20' r='5' fill='%23ffdb70'/%3E%3C/svg%3E");
+
+
+    /* 야자수 */
+
+    --okinawa-palm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 130'%3E%3Cpath d='M41 117Q70 77 58 40L67 36Q82 81 57 117Z' fill='%23c99554'/%3E%3Cpath d='M50 105L62 108M57 91L69 94M62 76L73 78M64 61L73 59' stroke='%23a87843' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M63 40Q22 5 5 41Q25 31 42 40L35 44Q47 43 63 40Z' fill='%235fbd87'/%3E%3Cpath d='M63 40Q39 -3 17 12Q39 17 47 37Z' fill='%2382d59a'/%3E%3Cpath d='M63 40Q68 0 101 8Q78 16 72 39Z' fill='%235fbd87'/%3E%3Cpath d='M63 40Q102 11 116 45Q97 34 85 42L92 46Q77 44 63 40Z' fill='%2382d59a'/%3E%3Cpath d='M63 40Q101 37 102 72Q87 54 65 47Z' fill='%2355b786'/%3E%3Cpath d='M63 40Q24 36 18 71Q38 51 59 46Z' fill='%2364c495'/%3E%3Cg fill='%23b77a42'%3E%3Ccircle cx='56' cy='44' r='6'/%3E%3Ccircle cx='68' cy='46' r='6'/%3E%3C/g%3E%3Cpath d='M19 119Q50 105 88 119' stroke='%23e9bd70' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+
+
+    /* 분홍색 조개껍데기 */
+
+    --okinawa-shell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M42 78L8 48Q-2 27 17 24Q16 9 33 13Q45 -2 57 12Q76 4 80 23Q99 24 93 44L58 78Z' fill='%23ffb4bb' stroke='%23e68fa3' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M50 75L17 27M50 75L33 16M50 75L50 10M50 75L65 15M50 75L81 27' fill='none' stroke='%23fff0e6' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='36' y='74' width='28' height='10' rx='4' fill='%23ed9baa'/%3E%3C/svg%3E");
+
+
+    /* 노란색 조개껍데기 */
+
+    --okinawa-shell-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M42 78L8 48Q-2 27 17 24Q16 9 33 13Q45 -2 57 12Q76 4 80 23Q99 24 93 44L58 78Z' fill='%23ffda91' stroke='%23eabd72' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M50 75L17 27M50 75L33 16M50 75L50 10M50 75L65 15M50 75L81 27' fill='none' stroke='%23fff8dd' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='36' y='74' width='28' height='10' rx='4' fill='%23e9b660'/%3E%3C/svg%3E");
+
+
+    /* 불가사리 */
+
+    --okinawa-starfish: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5Q55 3 58 15L65 36L90 36Q102 39 91 48L72 62L80 86Q82 98 70 91L50 76L30 91Q18 98 20 86L28 62L9 48Q-2 39 10 36L35 36L42 15Q45 3 50 5Z' fill='%23ff976c' stroke='%23ec7f59' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cg fill='%23ffe0ad'%3E%3Ccircle cx='50' cy='50' r='5'/%3E%3Ccircle cx='50' cy='29' r='3.5'/%3E%3Ccircle cx='30' cy='44' r='3.5'/%3E%3Ccircle cx='70' cy='44' r='3.5'/%3E%3Ccircle cx='36' cy='68' r='3.5'/%3E%3Ccircle cx='64' cy='68' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+
+
+    /* 에메랄드빛 바다 물결 */
+
+    --okinawa-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cpath d='M5 12Q18 27 31 12Q44 27 57 12Q70 27 83 12Q96 27 109 12' fill='none' stroke='%233fc9c0' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M20 33Q33 48 46 33Q59 48 72 33Q85 48 98 33' fill='none' stroke='%2375dbe2' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+
+    /* 야자수 잎 */
+
+    --okinawa-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M7 72Q3 17 73 6L61 24L51 23L58 28L49 39L38 37L45 43L34 55L24 52L28 59Z' fill='%2354c69b'/%3E%3Cpath d='M5 75L68 11' stroke='%23a0e4b5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 물방울 */
+
+    --okinawa-bubbles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='33' cy='65' r='25' fill='%23d4f8f5' stroke='%2365cfc9' stroke-width='3'/%3E%3Ccircle cx='71' cy='32' r='19' fill='%23daf5ff' stroke='%237bc8e7' stroke-width='3'/%3E%3Ccircle cx='78' cy='77' r='10' fill='%23d5f6ef' stroke='%236ad2ba' stroke-width='2.5'/%3E%3Cpath d='M17 62Q19 50 31 49M61 30Q63 22 71 21' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+
+
+    /* 금빛 반짝임 */
+
+    --okinawa-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 1Q26 24 49 25Q26 26 25 49Q24 26 1 25Q24 24 25 1Z' fill='%23efbe56'/%3E%3C/svg%3E");
+
+
+    /* 작은 에메랄드색 점 */
+
+    --okinawa-dot: radial-gradient(
+        circle,
+        #6ddacb 52%,
+        transparent 58%
+    );
+}
+
+
+/* ==========================================
+   오키나와 포인트 색상
+========================================== */
+
+.region-okinawa .region-point {
+    background-color: #ffc0d4;
+}
+
+
+/* ==========================================
+   오키나와 배경 공통 설정
+========================================== */
+
+.region-page.region-okinawa::before,
+.region-page.region-okinawa::after {
+
+    content: "";
+
+    display: block;
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    background-repeat: no-repeat;
+
+    opacity: 0.4;
+}
+
+
+/* ==========================================
+   오키나와 왼쪽 배경
+========================================== */
+
+.region-page.region-okinawa::before {
+
+    background-image:
+        var(--okinawa-flower),
+        var(--okinawa-leaf),
+        var(--okinawa-star),
+        var(--okinawa-wave),
+        var(--okinawa-dot),
+        var(--okinawa-bubbles),
+        var(--okinawa-shell),
+        var(--okinawa-starfish),
+        var(--okinawa-star),
+        var(--okinawa-palm),
+        var(--okinawa-flower-light),
+        var(--okinawa-wave);
+
+    background-size:
+        34px 34px,
+        24px 24px,
+        18px 18px,
+        55px 28px,
+        12px 12px,
+        46px 46px,
+        29px 26px,
+        27px 27px,
+        18px 18px,
+        52px 56px,
+        28px 28px,
+        62px 31px;
+
+    background-position:
+        0.7% 5%,
+        2.5% 13%,
+        1% 22%,
+        0.5% 32%,
+        2% 42%,
+        37% 6%,
+        0.7% 54%,
+        1% 65%,
+        2.2% 73%,
+        0.5% 82%,
+        3% 91%,
+        8% 95%;
+
+    animation:
+        okinawaFloatLeft 12s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   오키나와 오른쪽 배경
+========================================== */
+
+.region-page.region-okinawa::after {
+
+    background-image:
+        var(--okinawa-palm),
+        var(--okinawa-star),
+        var(--okinawa-flower-light),
+        var(--okinawa-bubbles),
+        var(--okinawa-shell-gold),
+        var(--okinawa-wave),
+        var(--okinawa-dot),
+        var(--okinawa-starfish),
+        var(--okinawa-leaf),
+        var(--okinawa-flower),
+        var(--okinawa-shell),
+        var(--okinawa-star);
+
+    background-size:
+        43px 47px,
+        20px 20px,
+        28px 28px,
+        30px 30px,
+        27px 25px,
+        56px 28px,
+        13px 13px,
+        35px 35px,
+        29px 29px,
+        42px 42px,
+        25px 23px,
+        18px 18px;
+
+    background-position:
+        98.5% 4%,
+        96% 11%,
+        99% 19%,
+        98% 29%,
+        99% 40%,
+        98.5% 51%,
+        97% 61%,
+        99% 70%,
+        96% 78%,
+        93% 86%,
+        98% 92%,
+        85% 95%;
+
+    animation:
+        okinawaFloatRight 14s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   오키나와 제목 주변 장식
+========================================== */
+
+.region-okinawa .region-title {
+    position: relative;
+
+    width: fit-content;
+
+    overflow: visible;
+}
+
+.region-okinawa .region-title::before,
+.region-okinawa .region-title::after {
+
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    z-index: 3;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    pointer-events: none;
+
+    opacity: 0.4;
+}
+
+
+/* 제목 옆 하이비스커스 */
+
+.region-okinawa .region-title::before {
+
+    width: 53px;
+    height: 53px;
+
+    right: -61px;
+    top: -15px;
+
+    background-image: var(--okinawa-flower);
+
+    animation:
+        okinawaFlowerMove 8s ease-in-out infinite;
+}
+
+
+/* 제목 옆 야자수 잎 */
+
+.region-okinawa .region-title::after {
+
+    width: 30px;
+    height: 30px;
+
+    right: -84px;
+    top: 28px;
+
+    background-image: var(--okinawa-leaf);
+
+    animation:
+        okinawaLeafMove 9s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   오키나와 대표 사진 주변 장식
+========================================== */
+
+.region-okinawa .region-visual {
+    position: relative;
+    overflow: visible;
+}
+
+.region-okinawa .region-visual::before,
+.region-okinawa .region-visual::after {
+
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    z-index: 3;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    pointer-events: none;
+
+    opacity: 0.4;
+}
+
+
+/* 사진 왼쪽 야자수 */
+
+.region-okinawa .region-visual::before {
+
+    width: 65px;
+    height: 71px;
+
+    left: -73px;
+    bottom: 12px;
+
+    background-image: var(--okinawa-palm);
+
+    transform-origin: center bottom;
+
+    animation:
+        okinawaPalmMove 9s ease-in-out infinite;
+}
+
+
+/* 사진 왼쪽 에메랄드빛 물결 */
+
+.region-okinawa .region-visual::after {
+
+    width: 68px;
+    height: 34px;
+
+    left: -73px;
+    bottom: -20px;
+
+    background-image: var(--okinawa-wave);
+
+    animation:
+        okinawaWaveMove 7s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   오키나와 대표 사진
+========================================== */
+
+.region-okinawa .region-photo {
+    width: 89%;
+    overflow: hidden;
+}
+
+.region-okinawa .region-photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 50%;
+}
+
+
+/* ==========================================
+   오키나와 지도
+
+   가로로 길게 퍼져있는 섬과 시사 포함
+========================================== */
+
+.region-page.region-okinawa .region-map {
+
+    width: clamp(155px, 14vw, 205px);
+    height: auto;
+
+    aspect-ratio: 254 / 183;
+
+    right: 0;
+    bottom: -26px;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    filter: drop-shadow(
+        0 4px 5px rgba(18, 44, 72, 0.20)
+    );
+}
+
+.region-page.region-okinawa .region-map svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ==========================================
+   오키나와 주요 도시 선택 버튼
+========================================== */
+
+.region-okinawa .region-prefecture-button:hover {
+
+    background-color: #fff3f8;
+
+    border-color: #f6a4c0;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 5px 12px rgba(226, 129, 166, 0.16);
+}
+
+.region-okinawa .region-prefecture-button:focus-visible {
+
+    outline: 3px solid #ffc0d4;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   오키나와 선택 결과
+========================================== */
+
+.region-okinawa .region-selection {
+
+    background-color: #fff7fa;
+
+    border-color: #f8d9e5;
+    border-left-color: #ffc0d4;
+
+    color: #0b193e;
+}
+
+
+/* ==========================================
+   오키나와 배경 애니메이션
+========================================== */
+
+@keyframes okinawaFloatLeft {
+
+    0%, 100% {
+        transform: translate(0, -4px);
+    }
+
+    50% {
+        transform: translate(4px, 7px);
+    }
+}
+
+@keyframes okinawaFloatRight {
+
+    0%, 100% {
+        transform: translate(0, 5px);
+    }
+
+    50% {
+        transform: translate(-4px, -7px);
+    }
+}
+
+
+/* 하이비스커스 움직임 */
+
+@keyframes okinawaFlowerMove {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(15deg);
+    }
+}
+
+
+/* 야자수 잎 움직임 */
+
+@keyframes okinawaLeafMove {
+
+    0%, 100% {
+        transform: rotate(-15deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(12deg);
+    }
+}
+
+
+/* 야자수 움직임 */
+
+@keyframes okinawaPalmMove {
+
+    0%, 100% {
+        transform: rotate(-4deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+
+/* 에메랄드빛 물결 움직임 */
+
+@keyframes okinawaWaveMove {
+
+    0%, 100% {
+        transform: translateX(-4px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+}
+
+
+/* ==========================================
+   오키나와 노트북 대응
+========================================== */
+
+@media screen and (min-width: 1001px)
+              and (max-height: 820px) {
+
+    .region-page.region-okinawa .region-map {
+        width: 165px;
+        bottom: -22px;
+    }
+
+    .region-okinawa .region-title::before {
+        width: 43px;
+        height: 43px;
+
+        right: -51px;
+        top: -11px;
+    }
+
+    .region-okinawa .region-title::after {
+        width: 24px;
+        height: 24px;
+
+        right: -68px;
+        top: 24px;
+    }
+
+    .region-okinawa .region-visual::before {
+        width: 52px;
+        height: 57px;
+
+        left: -58px;
+        bottom: 11px;
+    }
+
+    .region-okinawa .region-visual::after {
+        width: 54px;
+        height: 27px;
+
+        left: -59px;
+        bottom: -15px;
+    }
+}
+
+
+/* ==========================================
+   오키나와 태블릿 대응
+========================================== */
+
+@media screen and (max-width: 1000px) {
+
+    .region-page.region-okinawa .region-map {
+        width: 145px;
+        bottom: -22px;
+    }
+
+    .region-okinawa .region-title::before {
+        width: 37px;
+        height: 37px;
+
+        right: -44px;
+        top: -8px;
+    }
+
+    .region-okinawa .region-title::after {
+        width: 21px;
+        height: 21px;
+
+        right: -59px;
+        top: 22px;
+    }
+
+    .region-okinawa .region-visual::before {
+        width: 40px;
+        height: 44px;
+
+        left: -45px;
+        bottom: 10px;
+    }
+
+    .region-okinawa .region-visual::after {
+        width: 42px;
+        height: 21px;
+
+        left: -46px;
+        bottom: -10px;
+    }
+}
+
+
+/* ==========================================
+   오키나와 모바일 대응
+========================================== */
+
+@media screen and (max-width: 700px) {
+
+    .region-page.region-okinawa .region-map {
+        width: 130px;
+        bottom: -17px;
+    }
+
+    .region-okinawa .region-title::before {
+        width: 32px;
+        height: 32px;
+
+        right: -39px;
+        top: -7px;
+    }
+
+    .region-okinawa .region-title::after {
+        width: 18px;
+        height: 18px;
+
+        right: -49px;
+        top: 21px;
+    }
+
+    .region-okinawa .region-visual::before,
+    .region-okinawa .region-visual::after {
+        display: none;
+    }
+
+    .region-page.region-okinawa::before {
+
+        background-image:
+            var(--okinawa-flower),
+            var(--okinawa-star),
+            var(--okinawa-shell),
+            var(--okinawa-palm);
+
+        background-size:
+            25px 25px,
+            17px 17px,
+            22px 20px,
+            37px 40px;
+
+        background-position:
+            1% 3%,
+            2% 26%,
+            1% 65%,
+            3% 92%;
+    }
+
+    .region-page.region-okinawa::after {
+
+        background-image:
+            var(--okinawa-starfish),
+            var(--okinawa-wave),
+            var(--okinawa-bubbles),
+            var(--okinawa-flower-light);
+
+        background-size:
+            24px 24px,
+            45px 23px,
+            24px 24px,
+            33px 33px;
+
+        background-position:
+            97% 5%,
+            98% 30%,
+            98% 68%,
+            96% 93%;
+    }
+}
+
+
+/* ==========================================
+   오키나와 애니메이션 최소화
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .region-page.region-okinawa::before,
+    .region-page.region-okinawa::after,
+    .region-okinawa .region-title::before,
+    .region-okinawa .region-title::after,
+    .region-okinawa .region-visual::before,
+    .region-okinawa .region-visual::after {
+        animation: none;
+    }
+}
