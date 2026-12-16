@@ -2,6 +2,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <c:url var="footerAction" value="/index" />
+<c:url var="footerLogoImage" value="/images/nhtk_index_design.png" />
 <c:set var="adminEmail" value="" />
 
 <footer class="common-footer" aria-label="サイトフッター">
@@ -9,14 +10,26 @@
 
         <div class="footer-main">
 
+            <!-- 왼쪽 로고와 슬로건 -->
             <div class="footer-brand">
                 <form method="post" action="${footerAction}">
-                    <button class="footer-logo"
+                    <button class="footer-brand-button"
                             type="submit"
                             name="menu"
                             value="home"
                             aria-label="NHTK ホーム">
-                        NHTK <span aria-hidden="true">✈</span>
+
+                        <svg class="footer-brand-image"
+                             viewBox="68 10 282 54"
+                             aria-hidden="true"
+                             focusable="false">
+                            <image href="${footerLogoImage}"
+                                   x="0"
+                                   y="0"
+                                   width="1592"
+                                   height="988" />
+                        </svg>
+
                     </button>
                 </form>
 
@@ -25,6 +38,7 @@
                 </p>
             </div>
 
+            <!-- 운영팀, 연락처, 주소 -->
             <dl class="footer-info">
                 <dt>運営チーム</dt>
                 <dd>NHTK</dd>
