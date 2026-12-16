@@ -53,7 +53,7 @@
            value="${localRegionName}"/>
 
 
-    <main class="ng">
+    <main class="ng" data-region="${regionKey}">
 
 
         <%-- =====================================

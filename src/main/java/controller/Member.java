@@ -186,11 +186,26 @@ public class Member extends HttpServlet {
 
             execute.execute(request);
 
+            boolean result = Boolean.TRUE.equals(
+                request.getAttribute("t_result")
+            );
+
             setMessage(request);
 
-            response.sendRedirect(
-                request.getContextPath() + "/Member"
-            );
+            if (result) {
+
+                // 회원가입 성공 후 로그인 화면 이동
+                response.sendRedirect(
+                    request.getContextPath() + "/login"
+                );
+
+            } else {
+
+                // 회원가입 실패 후 회원가입 화면 이동
+                response.sendRedirect(
+                    request.getContextPath() + "/Member"
+                );
+            }
 
             return;
         }
