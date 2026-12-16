@@ -1,0 +1,202 @@
+@charset "UTF-8";
+
+* {
+    box-sizing: border-box;
+}
+
+.member-view-page {
+    width: 100%;
+    min-height: 750px;
+    padding: 70px 20px 90px;
+    background: #f7fbff;
+    font-family: "Zen Maru Gothic", sans-serif;
+    color: #263b55;
+}
+
+.member-view-container {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.member-view-heading {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.member-view-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #82b8d8;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.member-view-heading h1 {
+    margin: 0 0 12px;
+    color: #263b55;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.member-view-heading p {
+    margin: 0;
+    color: #8493a5;
+    font-size: 14px;
+}
+
+.member-view-card {
+    padding: 38px 42px;
+    border: 1px solid #e3edf5;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 8px 28px rgba(48, 83, 112, 0.07);
+}
+
+.member-view-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.member-view-card-title h2 {
+    margin: 0 0 7px;
+    color: #263b55;
+    font-size: 20px;
+}
+
+.member-view-card-title p {
+    margin: 0;
+    color: #9aa8b7;
+    font-size: 13px;
+}
+
+.member-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #e7f3fb;
+    color: #5d9fc5;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.member-info-list {
+    padding: 10px 0;
+}
+
+.member-info-row {
+    display: flex;
+    align-items: center;
+    min-height: 62px;
+    border-bottom: 1px solid #f0f3f6;
+}
+
+.member-info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    width: 180px;
+    flex-shrink: 0;
+    color: #8192a5;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.info-value {
+    color: #344b65;
+    font-size: 14px;
+    font-weight: 500;
+    word-break: break-all;
+}
+
+.member-view-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+.member-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 190px;
+    height: 48px;
+    padding: 0 25px;
+    border: none;
+    border-radius: 10px;
+    font-family: "Zen Maru Gothic", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.home-button {
+    background: #8fc4e2;
+    color: #ffffff;
+}
+
+.home-button:hover {
+    background: #70afd4;
+}
+
+.member-view-empty {
+    padding: 65px 25px;
+    border: 1px solid #e3edf5;
+    border-radius: 20px;
+    background: #ffffff;
+    text-align: center;
+    box-shadow: 0 8px 28px rgba(48, 83, 112, 0.07);
+}
+
+.member-view-empty p {
+    margin: 0 0 25px;
+    color: #687d93;
+    font-size: 15px;
+}
+
+@media screen and (max-width: 600px) {
+
+    .member-view-page {
+        min-height: 650px;
+        padding: 45px 15px 60px;
+    }
+
+    .member-view-heading h1 {
+        font-size: 25px;
+    }
+
+    .member-view-card {
+        padding: 28px 20px;
+    }
+
+    .member-info-row {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 0;
+    }
+
+    .info-label {
+        width: 100%;
+        font-size: 12px;
+    }
+
+    .info-value {
+        font-size: 14px;
+    }
+
+    .member-button {
+        width: 100%;
+    }
+}
