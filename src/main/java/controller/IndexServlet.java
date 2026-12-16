@@ -67,7 +67,7 @@ public class IndexServlet extends HttpServlet {
                 break;
 
             case "cost":
-                page = "/cost.jsp";
+                page = "/CostServlet";
                 break;
 
             case "checklist":
