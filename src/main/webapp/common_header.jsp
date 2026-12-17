@@ -4,7 +4,7 @@
 <%-- Servlet 경로 설정 --%>
 
 <c:url var="headerAction" value="/Index" />
-<c:url var="headerCost" value="/Cost" />
+<c:url var="headerCost" value="/CostServlet" />
 <c:url var="headerCommunity" value="/Community" />
 <c:url var="headerLogin" value="/Member" />
 
