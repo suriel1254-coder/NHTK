@@ -19,7 +19,8 @@
     margin: 0 auto;
     padding: clamp(8px, 1.3vh, 14px) 2%;
 
-    border-bottom: 2px solid #b7dff8;
+    position: relative;
+	border-bottom: 2px solid transparent;
     background: #fff;
     color: #142338;
     font-family: "Hiragino Maru Gothic ProN", "Yu Gothic",
@@ -109,4 +110,20 @@
     .site-header .login-link {
         padding-left: 12px;
     }
+}
+/* 헤더 하단 구분선 전체 너비 */
+.site-header::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 2px;
+    background-color: #b7dff8;
+    pointer-events: none;
+}
+
+body {
+    overflow-x: hidden;
 }
