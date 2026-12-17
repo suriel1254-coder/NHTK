@@ -16,6 +16,7 @@ public class CMemberIdCheck implements CommonExecute {
         if (id.isEmpty()) {
             request.setAttribute("t_result", false);
             request.setAttribute("t_msg", "IDを入力してください。");
+            request.setAttribute("t_code", "EMPTY");
             return;
         }
 
@@ -23,6 +24,7 @@ public class CMemberIdCheck implements CommonExecute {
         if (id.length() < 5) {
             request.setAttribute("t_result", false);
             request.setAttribute("t_msg", "IDは5文字以上で入力してください。");
+            request.setAttribute("t_code", "SHORT");
             return;
         }
 
@@ -34,9 +36,11 @@ public class CMemberIdCheck implements CommonExecute {
         if (idCheck) {
             request.setAttribute("t_result", false);
             request.setAttribute("t_msg", "このIDはすでに使用されています。");
+            request.setAttribute("t_code", "DUPLICATE");
         } else {
             request.setAttribute("t_result", true);
             request.setAttribute("t_msg", "使用可能なIDです。");
+            request.setAttribute("t_code", "AVAILABLE");
         }
     }
 
