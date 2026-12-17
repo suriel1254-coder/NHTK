@@ -584,15 +584,284 @@ body {
     font-family: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
 }
 
-/* 가이드 페이지 고정 배경 */
-body {
-    background-color: #ffffff;
-    background-image: url('../images/guide/guide_bg.png');
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: 100% 100%;
-    background-attachment: fixed;
-}
+
 .ng {
     padding-bottom: 60px;
+}
+/* 지역별 고정 배경: 콘텐츠와 공통 헤더/푸터 뒤에 배치 */
+body:has(.ng[data-region]) { isolation: isolate; }
+.ng[data-region] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2026C9%203%204%2029%2023%2032C1%2045%2024%2061%2032%2040C40%2061%2063%2045%2041%2032C60%2029%2055%203%2032%2026ZM32%2026C18%205%2046%205%2032%2026Z%22%20fill%3D%22none%22%20stroke%3D%22%23d99cb7%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M12%209Q32%203%2052%209V47Q32%2055%2012%2047ZM17%2015H47V32H17ZM20%2041h2M42%2041h2M21%2051L14%2060M43%2051L50%2060%22%20fill%3D%22none%22%20stroke%3D%22%2387b6cc%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+.ng[data-region]::before,
+.ng[data-region]::after {
+    content: "";
+    position: fixed;
+    top: 80px;
+    bottom: 110px;
+    width: min(8vw, max(0px, calc((100vw - 1440px) / 2 - 12px)));
+    z-index: -1;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    opacity: .38;
+    animation: ng-float 6s ease-in-out infinite;
+}
+.ng[data-region]::before {
+    left: 0;
+    background-image: var(--motif-a), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2215%22%20fill%3D%22%23e6f7fc%22%20stroke%3D%22%2391cddd%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M10%2018Q11%2010%2019%209%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20d%3D%22M20%202Q22%2017%2038%2020Q22%2023%2020%2038Q17%2023%202%2020Q17%2017%2020%202Z%22%20fill%3D%22%23edca83%22%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2215%22%20fill%3D%22%23fce9f1%22%20stroke%3D%22%23e6b3cc%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M10%2018Q11%2010%2019%209%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"), var(--motif-b), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2215%22%20fill%3D%22%23e6f7fc%22%20stroke%3D%22%2391cddd%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M10%2018Q11%2010%2019%209%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20d%3D%22M20%202Q22%2017%2038%2020Q22%2023%2020%2038Q17%2023%202%2020Q17%2017%2020%202Z%22%20fill%3D%22%23edca83%22%2F%3E%3C%2Fsvg%3E");
+    background-size: 44px 44px, 16px 16px, 12px 12px, 11px 11px, 34px 34px, 21px 21px, 10px 10px;
+    background-position: 35% 12%, 78% 25%, 20% 38%, 65% 49%, 42% 63%, 18% 78%, 70% 91%;
+}
+.ng[data-region]::after {
+    right: 0;
+    background-image: var(--motif-b), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2215%22%20fill%3D%22%23e6f7fc%22%20stroke%3D%22%2391cddd%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M10%2018Q11%2010%2019%209%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20d%3D%22M20%202Q22%2017%2038%2020Q22%2023%2020%2038Q17%2023%202%2020Q17%2017%2020%202Z%22%20fill%3D%22%23edca83%22%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2215%22%20fill%3D%22%23fce9f1%22%20stroke%3D%22%23e6b3cc%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M10%2018Q11%2010%2019%209%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"), var(--motif-b), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2215%22%20fill%3D%22%23e6f7fc%22%20stroke%3D%22%2391cddd%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M10%2018Q11%2010%2019%209%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20d%3D%22M20%202Q22%2017%2038%2020Q22%2023%2020%2038Q17%2023%202%2020Q17%2017%2020%202Z%22%20fill%3D%22%23edca83%22%2F%3E%3C%2Fsvg%3E");
+    background-size: 44px 44px, 16px 16px, 12px 12px, 11px 11px, 34px 34px, 21px 21px, 10px 10px;
+    background-position: 65% 17%, 22% 29%, 80% 41%, 35% 53%, 58% 68%, 82% 81%, 30% 92%;
+    animation-delay: -3s;
+}
+@keyframes ng-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+@media (max-width: 1530px) {
+    .ng[data-region]::before, .ng[data-region]::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ng[data-region]::before, .ng[data-region]::after { animation: none; }
+}
+
+.ng[data-region="hokkaido"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%205V59M9%2018L55%2046M9%2046L55%2018M24%2010L32%2018L40%2010M24%2054L32%2046L40%2054M10%2027L20%2025L18%2015M46%2049L44%2039L54%2037M10%2037L20%2039L18%2049M46%2015L44%2025L54%2027%22%20fill%3D%22none%22%20stroke%3D%22%2383b9d9%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M4%2054L30%2010L60%2054ZM20%2027L30%2034L38%2025%22%20fill%3D%22none%22%20stroke%3D%22%238ab9c8%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="aomori"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2023C8%207%203%2035%2015%2051Q23%2063%2032%2055Q42%2063%2050%2051C62%2030%2052%2010%2032%2023ZM32%2023Q28%2012%2035%206M34%2015Q44%203%2054%209Q47%2019%2034%2015%22%20fill%3D%22none%22%20stroke%3D%22%23df8e9d%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%205V59M9%2018L55%2046M9%2046L55%2018M24%2010L32%2018L40%2010M24%2054L32%2046L40%2054M10%2027L20%2025L18%2015M46%2049L44%2039L54%2037M10%2037L20%2039L18%2049M46%2015L44%2025L54%2027%22%20fill%3D%22none%22%20stroke%3D%22%2383b9d9%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="iwate"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M4%2054L30%2010L60%2054ZM20%2027L30%2034L38%2025%22%20fill%3D%22none%22%20stroke%3D%22%238ab9c8%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M16%2057Q34%2032%2042%207M28%2040Q8%2038%2012%2023Q28%2025%2028%2040ZM35%2028Q18%2023%2022%2010Q36%2013%2035%2028ZM32%2038Q51%2040%2055%2024Q40%2023%2032%2038ZM40%2020Q55%2019%2055%206Q43%207%2040%2020%22%20fill%3D%22none%22%20stroke%3D%22%23c9b477%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="miyagi"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M10%2054Q6%209%2055%207Q57%2051%2010%2054ZM10%2054L45%2018M24%2039L23%2024M34%2029L47%2031%22%20fill%3D%22none%22%20stroke%3D%22%239bbd91%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M7%2032Q28%208%2046%2032Q28%2056%207%2032ZM46%2032L59%2020V44ZM19%2029h1%22%20fill%3D%22none%22%20stroke%3D%22%2385b9d1%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="akita"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M16%2057Q34%2032%2042%207M28%2040Q8%2038%2012%2023Q28%2025%2028%2040ZM35%2028Q18%2023%2022%2010Q36%2013%2035%2028ZM32%2038Q51%2040%2055%2024Q40%2023%2032%2038ZM40%2020Q55%2019%2055%206Q43%207%2040%2020%22%20fill%3D%22none%22%20stroke%3D%22%23c9b477%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%205V59M9%2018L55%2046M9%2046L55%2018M24%2010L32%2018L40%2010M24%2054L32%2046L40%2054M10%2027L20%2025L18%2015M46%2049L44%2039L54%2037M10%2037L20%2039L18%2049M46%2015L44%2025L54%2027%22%20fill%3D%22none%22%20stroke%3D%22%2383b9d9%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="yamagata"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M18%2035a12%2012%200%201%200%201%200M46%2039a12%2012%200%201%200%201%200M18%2035Q35%2024%2032%207Q43%2022%2046%2039M32%207Q46%202%2053%2012%22%20fill%3D%22none%22%20stroke%3D%22%23dc8fa2%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M4%2054L30%2010L60%2054ZM20%2027L30%2034L38%2025%22%20fill%3D%22none%22%20stroke%3D%22%238ab9c8%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="fukushima"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2020C7%203%200%2035%2017%2050L32%2059L47%2050C64%2035%2057%203%2032%2020ZM32%2020Q24%2036%2032%2049M32%2017Q36%203%2053%207Q47%2018%2032%2017%22%20fill%3D%22none%22%20stroke%3D%22%23e6a0a8%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M4%2054L30%2010L60%2054ZM20%2027L30%2034L38%2025%22%20fill%3D%22none%22%20stroke%3D%22%238ab9c8%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="ibaraki"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2026C12%204%202%2027%2022%2032C3%2045%2023%2060%2032%2041C41%2060%2061%2045%2042%2032C62%2027%2052%204%2032%2026ZM32%2026C20%204%2044%204%2032%2026ZM32%2030v6%22%20fill%3D%22none%22%20stroke%3D%22%23c99cc9%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M10%2054Q6%209%2055%207Q57%2051%2010%2054ZM10%2054L45%2018M24%2039L23%2024M34%2029L47%2031%22%20fill%3D%22none%22%20stroke%3D%22%239bbd91%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="tochigi"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2019C4%207%203%2032%2016%2046L32%2059L48%2046C61%2032%2060%207%2032%2019ZM32%2019L21%207L32%2011L43%207L38%2019M20%2031h1M40%2031h1M30%2043h1%22%20fill%3D%22none%22%20stroke%3D%22%23df8e9d%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M5%2010Q32%2017%2059%2010M9%2019H55M19%2013L15%2058M45%2013L49%2058M12%2032H52M32%2019V32%22%20fill%3D%22none%22%20stroke%3D%22%23df9999%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="gunma"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2039Q32%2029%2056%2039Q62%2052%2032%2055Q2%2052%208%2039ZM22%2029Q12%2020%2022%2010M32%2029Q22%2020%2032%206M42%2029Q32%2020%2042%2010%22%20fill%3D%22none%22%20stroke%3D%22%23d9a1ad%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M4%2054L30%2010L60%2054ZM20%2027L30%2034L38%2025%22%20fill%3D%22none%22%20stroke%3D%22%238ab9c8%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="saitama"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M10%2054Q6%209%2055%207Q57%2051%2010%2054ZM10%2054L45%2018M24%2039L23%2024M34%2029L47%2031%22%20fill%3D%22none%22%20stroke%3D%22%239bbd91%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M12%209Q32%203%2052%209V47Q32%2055%2012%2047ZM17%2015H47V32H17ZM20%2041h2M42%2041h2M21%2051L14%2060M43%2051L50%2060%22%20fill%3D%22none%22%20stroke%3D%22%2387b6cc%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="chiba"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M20%209C2%2020%2019%2029%2015%2039C3%2061%2036%2065%2043%2049C49%2036%2037%2030%2047%2019C59%202%2031%200%2020%209ZM24%2017L35%2024M21%2032L36%2041M22%2048L34%2052%22%20fill%3D%22none%22%20stroke%3D%22%23d2b58b%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M3%2024Q12%2038%2021%2024Q30%2038%2039%2024Q48%2038%2057%2024M9%2040Q18%2054%2027%2040Q36%2054%2045%2040Q54%2054%2062%2040%22%20fill%3D%22none%22%20stroke%3D%22%238bc6dd%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="tokyo"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%204L12%2057H52ZM32%204V57M22%2031H42M18%2043H46M22%2031L46%2043M42%2031L18%2043%22%20fill%3D%22none%22%20stroke%3D%22%23df9297%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M12%209Q32%203%2052%209V47Q32%2055%2012%2047ZM17%2015H47V32H17ZM20%2041h2M42%2041h2M21%2051L14%2060M43%2051L50%2060%22%20fill%3D%22none%22%20stroke%3D%22%2387b6cc%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="kanagawa"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2043H56L46%2055H18ZM32%206V42M32%208L12%2035H32M36%2015L52%2035H36%22%20fill%3D%22none%22%20stroke%3D%22%238fb7d0%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M3%2024Q12%2038%2021%2024Q30%2038%2039%2024Q48%2038%2057%2024M9%2040Q18%2054%2027%2040Q36%2054%2045%2040Q54%2054%2062%2040%22%20fill%3D%22none%22%20stroke%3D%22%238bc6dd%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="niigata"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M16%2057Q34%2032%2042%207M28%2040Q8%2038%2012%2023Q28%2025%2028%2040ZM35%2028Q18%2023%2022%2010Q36%2013%2035%2028ZM32%2038Q51%2040%2055%2024Q40%2023%2032%2038ZM40%2020Q55%2019%2055%206Q43%207%2040%2020%22%20fill%3D%22none%22%20stroke%3D%22%23c9b477%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%205V59M9%2018L55%2046M9%2046L55%2018M24%2010L32%2018L40%2010M24%2054L32%2046L40%2054M10%2027L20%2025L18%2015M46%2049L44%2039L54%2037M10%2037L20%2039L18%2049M46%2015L44%2025L54%2027%22%20fill%3D%22none%22%20stroke%3D%22%2383b9d9%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="toyama"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M4%2054L30%2010L60%2054ZM20%2027L30%2034L38%2025%22%20fill%3D%22none%22%20stroke%3D%22%238ab9c8%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M7%2032Q28%208%2046%2032Q28%2056%207%2032ZM46%2032L59%2020V44ZM19%2029h1%22%20fill%3D%22none%22%20stroke%3D%22%2385b9d1%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="ishikawa"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2026C9%203%204%2029%2023%2032C1%2045%2024%2061%2032%2040C40%2061%2063%2045%2041%2032C60%2029%2055%203%2032%2026ZM32%2026C18%205%2046%205%2032%2026Z%22%20fill%3D%22none%22%20stroke%3D%22%23d99cb7%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M23%206H41M23%206V18Q4%2024%2012%2047Q18%2058%2032%2058Q46%2058%2052%2047Q60%2024%2041%2018V6M14%2032H50M12%2042H52%22%20fill%3D%22none%22%20stroke%3D%22%23a8b8cf%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="fukui"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M7%2046Q22%2043%2025%2029L30%2014Q35%205%2048%2012L57%2020L46%2027H38L39%2043L48%2056H37L31%2046L25%2056H15L22%2044Q13%2053%207%2046ZM44%2017h1%22%20fill%3D%22none%22%20stroke%3D%22%239bbd9d%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M3%2024Q12%2038%2021%2024Q30%2038%2039%2024Q48%2038%2057%2024M9%2040Q18%2054%2027%2040Q36%2054%2045%2040Q54%2054%2062%2040%22%20fill%3D%22none%22%20stroke%3D%22%238bc6dd%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="yamanashi"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2013Q33%204%2045%205M32%2013L21%206M22%2017a9%209%200%201%200%201%200M41%2017a9%209%200%201%200%201%200M13%2033a9%209%200%201%200%201%200M32%2033a9%209%200%201%200%201%200M51%2033a9%209%200%201%200%201%200M23%2049a9%209%200%201%200%201%200M42%2049a9%209%200%201%200%201%200%22%20fill%3D%22none%22%20stroke%3D%22%23b5a0cf%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M4%2054L30%2010L60%2054ZM20%2027L30%2034L38%2025%22%20fill%3D%22none%22%20stroke%3D%22%238ab9c8%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="nagano"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M4%2054L30%2010L60%2054ZM20%2027L30%2034L38%2025%22%20fill%3D%22none%22%20stroke%3D%22%238ab9c8%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2023C8%207%203%2035%2015%2051Q23%2063%2032%2055Q42%2063%2050%2051C62%2030%2052%2010%2032%2023ZM32%2023Q28%2012%2035%206M34%2015Q44%203%2054%209Q47%2019%2034%2015%22%20fill%3D%22none%22%20stroke%3D%22%23df8e9d%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="gifu"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M5%2030L32%205L59%2030ZM12%2030V56H52V30M27%2056V40H37V56M17%2024L32%2012L47%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d1ad8b%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M4%2054L30%2010L60%2054ZM20%2027L30%2034L38%2025%22%20fill%3D%22none%22%20stroke%3D%22%238ab9c8%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="shizuoka"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2027H49V39Q49%2055%2028%2055Q8%2055%208%2039ZM49%2030Q64%2027%2059%2040Q55%2046%2049%2044M22%2020Q13%2012%2022%205M35%2020Q26%2012%2035%205%22%20fill%3D%22none%22%20stroke%3D%22%239cbd95%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M4%2054L30%2010L60%2054ZM20%2027L30%2034L38%2025%22%20fill%3D%22none%22%20stroke%3D%22%238ab9c8%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="aichi"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2056H56M15%2056V43H49V56M9%2043L32%2030L55%2043ZM21%2036V25H43V36M16%2025L32%2012L48%2025ZM32%2012V5M28%2049H36V56%22%20fill%3D%22none%22%20stroke%3D%22%23a0aec8%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M7%2032L15%2016H49L57%2032V49H7ZM7%2032H57M18%2016L14%2032M46%2016L50%2032M16%2040h3M45%2040h3M15%2049V55M49%2049V55%22%20fill%3D%22none%22%20stroke%3D%22%239cb9d2%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="mie"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M5%2028Q32%203%2059%2028L51%2048Q32%2063%2013%2048ZM5%2028L32%2053L59%2028M17%2020L32%2053L47%2020M32%2015V29M32%2030a9%209%200%201%200%201%200%22%20fill%3D%22none%22%20stroke%3D%22%23b5b2d2%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M5%2010Q32%2017%2059%2010M9%2019H55M19%2013L15%2058M45%2013L49%2058M12%2032H52M32%2019V32%22%20fill%3D%22none%22%20stroke%3D%22%23df9999%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="shiga"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2043H56L46%2055H18ZM32%206V42M32%208L12%2035H32M36%2015L52%2035H36%22%20fill%3D%22none%22%20stroke%3D%22%238fb7d0%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M10%2054Q6%209%2055%207Q57%2051%2010%2054ZM10%2054L45%2018M24%2039L23%2024M34%2029L47%2031%22%20fill%3D%22none%22%20stroke%3D%22%239bbd91%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="kyoto"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M5%2010Q32%2017%2059%2010M9%2019H55M19%2013L15%2058M45%2013L49%2058M12%2032H52M32%2019V32%22%20fill%3D%22none%22%20stroke%3D%22%23df9999%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2027H49V39Q49%2055%2028%2055Q8%2055%208%2039ZM49%2030Q64%2027%2059%2040Q55%2046%2049%2044M22%2020Q13%2012%2022%205M35%2020Q26%2012%2035%205%22%20fill%3D%22none%22%20stroke%3D%22%239cbd95%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="osaka"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M17%2037C5%208%2059%208%2047%2037Q60%2045%2054%2053Q47%2057%2043%2044Q45%2060%2036%2057L32%2044Q28%2060%2021%2057L21%2044Q13%2058%207%2051Q3%2044%2017%2037ZM25%2027h1M39%2027h1%22%20fill%3D%22none%22%20stroke%3D%22%23dc9aa6%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2056H56M15%2056V43H49V56M9%2043L32%2030L55%2043ZM21%2036V25H43V36M16%2025L32%2012L48%2025ZM32%2012V5M28%2049H36V56%22%20fill%3D%22none%22%20stroke%3D%22%23a0aec8%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="hyogo"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M4%2048H60M15%2048V10M49%2048V10M4%2033Q15%2015%2032%2035Q49%2015%2060%2033M22%2029V48M32%2035V48M42%2029V48%22%20fill%3D%22none%22%20stroke%3D%22%23a0b7ce%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2043H56L46%2055H18ZM32%206V42M32%208L12%2035H32M36%2015L52%2035H36%22%20fill%3D%22none%22%20stroke%3D%22%238fb7d0%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="nara"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M20%2026Q32%2017%2044%2026L42%2047Q32%2060%2022%2047ZM20%2026L8%2017L11%2032L20%2036M44%2026L56%2017L53%2032L44%2036M25%2023L18%205M21%2013L9%207M39%2023L46%205M43%2013L55%207M27%2035h1M37%2035h1M29%2046H35%22%20fill%3D%22none%22%20stroke%3D%22%23c4a98e%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2057V38L9%2042L17%2030L5%2020L22%2022L20%208L32%2019L44%208L42%2022L59%2020L47%2030L55%2042L32%2038%22%20fill%3D%22none%22%20stroke%3D%22%23dca18e%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="wakayama"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2017C2%2017%201%2057%2032%2058C63%2057%2062%2017%2032%2017ZM32%2017Q31%205%2039%204M33%2013Q47%203%2055%2012Q45%2020%2033%2013%22%20fill%3D%22none%22%20stroke%3D%22%23e4b27d%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M10%2054Q6%209%2055%207Q57%2051%2010%2054ZM10%2054L45%2018M24%2039L23%2024M34%2029L47%2031%22%20fill%3D%22none%22%20stroke%3D%22%239bbd91%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="tottori"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M3%2044Q17%2015%2032%2038Q47%208%2061%2044M3%2053Q17%2035%2032%2049Q47%2031%2061%2053%22%20fill%3D%22none%22%20stroke%3D%22%23d5bd94%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2015Q23%2014%2021%2028Q4%2037%2013%2051Q32%2065%2051%2051Q60%2037%2043%2028Q41%2014%2032%2015ZM32%2015Q30%205%2039%204%22%20fill%3D%22none%22%20stroke%3D%22%23b7c58d%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="shimane"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M5%2010Q32%2017%2059%2010M9%2019H55M19%2013L15%2058M45%2013L49%2058M12%2032H52M32%2019V32%22%20fill%3D%22none%22%20stroke%3D%22%23df9999%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M3%2024Q12%2038%2021%2024Q30%2038%2039%2024Q48%2038%2057%2024M9%2040Q18%2054%2027%2040Q36%2054%2045%2040Q54%2054%2062%2040%22%20fill%3D%22none%22%20stroke%3D%22%238bc6dd%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="okayama"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2020C7%203%200%2035%2017%2050L32%2059L47%2050C64%2035%2057%203%2032%2020ZM32%2020Q24%2036%2032%2049M32%2017Q36%203%2053%207Q47%2018%2032%2017%22%20fill%3D%22none%22%20stroke%3D%22%23e6a0a8%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2013Q33%204%2045%205M32%2013L21%206M22%2017a9%209%200%201%200%201%200M41%2017a9%209%200%201%200%201%200M13%2033a9%209%200%201%200%201%200M32%2033a9%209%200%201%200%201%200M51%2033a9%209%200%201%200%201%200M23%2049a9%209%200%201%200%201%200M42%2049a9%209%200%201%200%201%200%22%20fill%3D%22none%22%20stroke%3D%22%23b5a0cf%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="hiroshima"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M5%2010Q32%2017%2059%2010M9%2019H55M19%2013L15%2058M45%2013L49%2058M12%2032H52M32%2019V32%22%20fill%3D%22none%22%20stroke%3D%22%23df9999%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2057V38L9%2042L17%2030L5%2020L22%2022L20%208L32%2019L44%208L42%2022L59%2020L47%2030L55%2042L32%2038%22%20fill%3D%22none%22%20stroke%3D%22%23dca18e%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="yamaguchi"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M7%2032Q28%208%2046%2032Q28%2056%207%2032ZM46%2032L59%2020V44ZM19%2029h1%22%20fill%3D%22none%22%20stroke%3D%22%2385b9d1%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M4%2048H60M15%2048V10M49%2048V10M4%2033Q15%2015%2032%2035Q49%2015%2060%2033M22%2029V48M32%2035V48M42%2029V48%22%20fill%3D%22none%22%20stroke%3D%22%23a0b7ce%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="tokushima"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M3%2024Q12%2038%2021%2024Q30%2038%2039%2024Q48%2038%2057%2024M9%2040Q18%2054%2027%2040Q36%2054%2045%2040Q54%2054%2062%2040%22%20fill%3D%22none%22%20stroke%3D%22%238bc6dd%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M10%2054Q6%209%2055%207Q57%2051%2010%2054ZM10%2054L45%2018M24%2039L23%2024M34%2029L47%2031%22%20fill%3D%22none%22%20stroke%3D%22%239bbd91%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="kagawa"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M5%2030H59Q55%2056%2032%2056Q9%2056%205%2030ZM12%2030Q10%2012%2022%2017Q32%2023%2040%2014M25%2030Q23%2014%2035%2020M37%2030Q35%2020%2048%2019M28%208L59%203M30%2013L60%208%22%20fill%3D%22none%22%20stroke%3D%22%23d7b18d%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M10%2054Q6%209%2055%207Q57%2051%2010%2054ZM10%2054L45%2018M24%2039L23%2024M34%2029L47%2031%22%20fill%3D%22none%22%20stroke%3D%22%239bbd91%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="ehime"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2017C2%2017%201%2057%2032%2058C63%2057%2062%2017%2032%2017ZM32%2017Q31%205%2039%204M33%2013Q47%203%2055%2012Q45%2020%2033%2013%22%20fill%3D%22none%22%20stroke%3D%22%23e4b27d%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2039Q32%2029%2056%2039Q62%2052%2032%2055Q2%2052%208%2039ZM22%2029Q12%2020%2022%2010M32%2029Q22%2020%2032%206M42%2029Q32%2020%2042%2010%22%20fill%3D%22none%22%20stroke%3D%22%23d9a1ad%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="kochi"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M7%2032Q28%208%2046%2032Q28%2056%207%2032ZM46%2032L59%2020V44ZM19%2029h1%22%20fill%3D%22none%22%20stroke%3D%22%2385b9d1%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M3%2024Q12%2038%2021%2024Q30%2038%2039%2024Q48%2038%2057%2024M9%2040Q18%2054%2027%2040Q36%2054%2045%2040Q54%2054%2062%2040%22%20fill%3D%22none%22%20stroke%3D%22%238bc6dd%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="fukuoka"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M5%2030H59Q55%2056%2032%2056Q9%2056%205%2030ZM12%2030Q10%2012%2022%2017Q32%2023%2040%2014M25%2030Q23%2014%2035%2020M37%2030Q35%2020%2048%2019M28%208L59%203M30%2013L60%208%22%20fill%3D%22none%22%20stroke%3D%22%23d7b18d%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M24%207H40V13H24ZM24%2051H40V57H24ZM24%2013Q5%2018%2012%2042Q16%2051%2024%2051H40Q59%2046%2052%2022Q48%2013%2040%2013ZM13%2024H51M12%2035H52M16%2044H48%22%20fill%3D%22none%22%20stroke%3D%22%23dc9da4%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="saga"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M23%206H41M23%206V18Q4%2024%2012%2047Q18%2058%2032%2058Q46%2058%2052%2047Q60%2024%2041%2018V6M14%2032H50M12%2042H52%22%20fill%3D%22none%22%20stroke%3D%22%23a8b8cf%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M10%2054Q6%209%2055%207Q57%2051%2010%2054ZM10%2054L45%2018M24%2039L23%2024M34%2029L47%2031%22%20fill%3D%22none%22%20stroke%3D%22%239bbd91%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="nagasaki"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M24%207H40V13H24ZM24%2051H40V57H24ZM24%2013Q5%2018%2012%2042Q16%2051%2024%2051H40Q59%2046%2052%2022Q48%2013%2040%2013ZM13%2024H51M12%2035H52M16%2044H48%22%20fill%3D%22none%22%20stroke%3D%22%23dc9da4%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2043H56L46%2055H18ZM32%206V42M32%208L12%2035H32M36%2015L52%2035H36%22%20fill%3D%22none%22%20stroke%3D%22%238fb7d0%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="kumamoto"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M15%2020C0%206%2021%200%2025%2014Q32%2010%2039%2014C43%200%2064%206%2049%2020Q62%2052%2032%2057Q2%2052%2015%2020ZM23%2031h1M41%2031h1M27%2043Q32%2036%2037%2043Q32%2050%2027%2043%22%20fill%3D%22none%22%20stroke%3D%22%23b8a6a0%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M3%2055L23%2022H41L61%2055ZM26%2015Q16%208%2028%203M38%2015Q48%208%2036%203M23%2022L32%2034L41%2022%22%20fill%3D%22none%22%20stroke%3D%22%23c3a8ad%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="oita"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2039Q32%2029%2056%2039Q62%2052%2032%2055Q2%2052%208%2039ZM22%2029Q12%2020%2022%2010M32%2029Q22%2020%2032%206M42%2029Q32%2020%2042%2010%22%20fill%3D%22none%22%20stroke%3D%22%23d9a1ad%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M10%2054Q6%209%2055%207Q57%2051%2010%2054ZM10%2054L45%2018M24%2039L23%2024M34%2029L47%2031%22%20fill%3D%22none%22%20stroke%3D%22%239bbd91%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="miyazaki"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M30%2058Q40%2034%2032%2017M32%2017Q7%201%203%2023Q19%2013%2032%2017Q46%201%2061%2018Q44%2013%2032%2017Q16%2017%2013%2039Q26%2024%2032%2017Q48%2020%2053%2039Q41%2024%2032%2017%22%20fill%3D%22none%22%20stroke%3D%22%23a4c3a0%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2017C2%2017%201%2057%2032%2058C63%2057%2062%2017%2032%2017ZM32%2017Q31%205%2039%204M33%2013Q47%203%2055%2012Q45%2020%2033%2013%22%20fill%3D%22none%22%20stroke%3D%22%23e4b27d%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="kagoshima"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M3%2055L23%2022H41L61%2055ZM26%2015Q16%208%2028%203M38%2015Q48%208%2036%203M23%2022L32%2034L41%2022%22%20fill%3D%22none%22%20stroke%3D%22%23c3a8ad%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2027H49V39Q49%2055%2028%2055Q8%2055%208%2039ZM49%2030Q64%2027%2059%2040Q55%2046%2049%2044M22%2020Q13%2012%2022%205M35%2020Q26%2012%2035%205%22%20fill%3D%22none%22%20stroke%3D%22%239cbd95%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.ng[data-region="okinawa"] {
+    --motif-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2026C9%203%204%2029%2023%2032C1%2045%2024%2061%2032%2040C40%2061%2063%2045%2041%2032C60%2029%2055%203%2032%2026ZM32%2026C18%205%2046%205%2032%2026Z%22%20fill%3D%22none%22%20stroke%3D%22%23d99cb7%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --motif-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2056L7%2036Q0%2010%2022%2010Q32%201%2042%2010Q64%2010%2057%2036ZM32%2056L16%2018M32%2056V10M32%2056L48%2018%22%20fill%3D%22none%22%20stroke%3D%22%23d9b1c7%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
 }
