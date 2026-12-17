@@ -3,6 +3,7 @@
 
 <%-- Servlet 경로 설정 --%>
 <c:url var="headerAction" value="/Index" />
+<c:url var="headerRegionList" value="/RegionList" />
 <c:url var="headerCost" value="/CostServlet" />
 <c:url var="headerCommunity" value="/community" />
 <c:url var="headerLogin" value="/Member" />
@@ -69,7 +70,7 @@
             <%-- 지역 가이드 --%>
             <button class="header-button"
                     type="submit"
-                    formaction="${headerAction}#region-map">
+                    formaction="${headerRegionList}">
                 地域ガイド
             </button>
 

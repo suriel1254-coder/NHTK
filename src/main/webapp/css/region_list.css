@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+
+/* 지역 선택 페이지 전용: 공통 헤더/푸터 및 다른 페이지에는 영향 없음 */
+.rl-page {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: #293d55;
+    font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+}
+.rl-main, .rl-main * { box-sizing: border-box; }
+.rl-main {
+    flex: 1 0 auto;
+    background: linear-gradient(180deg, #f0f8ff 0, #f9fcff 300px, #f5faff 100%);
+    padding: 22px 0 64px;
+}
+.rl-container { width: min(94%, 1240px); margin: 0 auto; }
+.rl-breadcrumb { display: flex; gap: 11px; align-items: center; color: #70879b; font-size: 13px; }
+.rl-main form { margin: 0; }
+.rl-main button { font-family: inherit; cursor: pointer; }
+.rl-breadcrumb button {
+    border: 0; background: transparent; padding: 0; font-size: inherit;
+    color: #547994; text-decoration: underline; text-underline-offset: 3px;
+}
+.rl-intro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 24px 14px 35px;
+    text-align: center;
+}
+.rl-intro h1 {
+    margin: 0 0 16px;
+    font: 800 clamp(29px, 3.4vw, 44px)/1.35 "M PLUS Rounded 1c", "Yu Gothic", Meiryo, sans-serif;
+    color: #254d70;
+    letter-spacing: .05em;
+}
+.rl-intro h1::after {
+    content: "";
+    display: block;
+    width: 68px;
+    height: 5px;
+    margin: 10px auto 0;
+    background: #a8d9ef;
+    border-radius: 10px;
+}
+.rl-intro p { margin: 0; color: #60798e; font-size: clamp(13px, 1.35vw, 16px); line-height: 1.8; }
+/* 양쪽에 작은 비눗방울 느낌의 장식 */
+.rl-intro::before, .rl-intro::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 2px solid #cde7f5;
+    border-radius: 50%;
+    width: 34px; height: 34px;
+    background: #ffffff65;
+}
+.rl-intro::before { left: 9%; top: 26%; box-shadow: 43px 38px 0 -11px #dceef9; }
+.rl-intro::after { right: 9%; top: 20%; box-shadow: -45px 39px 0 -10px #dceef9; }
+.rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+.rl-card {
+    --rl-tint: #edf6ff;
+    --rl-border: #dcebf7;
+    --rl-ink: #426b90;
+    overflow: hidden;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(120px, 31%) minmax(0, 1fr);
+    background: #fff;
+    border: 1px solid var(--rl-border);
+    border-radius: 21px;
+    box-shadow: 0 5px 16px #3659770a;
+}
+.rl-hokkaido { --rl-tint: #e8f5ff; --rl-border: #d4e8f6; --rl-ink: #406f92; }
+.rl-tohoku { --rl-tint: #f0effe; --rl-border: #e5e0f6; --rl-ink: #726495; }
+.rl-kanto { --rl-tint: #fff0f3; --rl-border: #f2dce3; --rl-ink: #9d5d73; }
+.rl-chubu { --rl-tint: #eaf6ed; --rl-border: #d9eadd; --rl-ink: #4e7a62; }
+.rl-tokai { --rl-tint: #fff5e6; --rl-border: #f4e5ca; --rl-ink: #906b38; }
+.rl-kansai { --rl-tint: #fff0e8; --rl-border: #f4dfd2; --rl-ink: #976c54; }
+.rl-chugoku { --rl-tint: #fdf1e4; --rl-border: #f1e1ce; --rl-ink: #8b6a43; }
+.rl-shikoku { --rl-tint: #f1f6e8; --rl-border: #e4ecd7; --rl-ink: #697c49; }
+.rl-kyushu { --rl-tint: #fceef3; --rl-border: #f1dfe6; --rl-ink: #94627a; }
+.rl-okinawa { --rl-tint: #e7f7f6; --rl-border: #d4eeec; --rl-ink: #467c7b; }
+.rl-photo { position: relative; min-height: 186px; background: var(--rl-tint); }
+.rl-photo img { position: absolute; display: block; width: 100%; height: 100%; object-fit: cover; }
+.rl-content { padding: 20px 17px 19px; min-width: 0; }
+.rl-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.rl-card h2 {
+    margin: 0;
+    color: var(--rl-ink);
+    font: 800 23px/1.35 "M PLUS Rounded 1c", "Yu Gothic", Meiryo, sans-serif;
+}
+.rl-region-link { border: 0; background: transparent; color: var(--rl-ink); font-size: 12px; padding: 4px 0; font-weight: 600; white-space: nowrap; }
+.rl-region-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rl-region-link span { font-size: 16px; vertical-align: -1px; }
+.rl-prefectures { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
+.rl-prefectures button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+    min-height: 38px;
+    padding: 7px 10px;
+    border: 1px solid var(--rl-border);
+    border-radius: 10px;
+    background: var(--rl-tint);
+    color: #394c5e;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    transition: transform .18s, background .18s, box-shadow .18s;
+}
+.rl-prefectures button span { color: var(--rl-ink); font-size: 17px; line-height: 1; }
+.rl-prefectures button:hover {
+    transform: translateY(-2px);
+    background: #fff;
+    box-shadow: 0 3px 9px #325a761a;
+}
+.rl-main button:focus-visible { outline: 3px solid #4c9ccc; outline-offset: 2px; }
+
+@media (max-width: 900px) {
+    .rl-grid { grid-template-columns: 1fr; }
+    .rl-container { width: min(92%, 660px); }
+    .rl-photo { min-height: 170px; }
+}
+@media (max-width: 480px) {
+    .rl-main { padding-bottom: 40px; }
+    .rl-intro::before, .rl-intro::after { opacity: .5; }
+    .rl-intro { padding-inline: 20px; }
+    .rl-card { grid-template-columns: 1fr; border-radius: 18px; }
+    .rl-photo { min-height: 115px; }
+    .rl-content { padding: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rl-prefectures button { transition: none; }
+    .rl-prefectures button:hover { transform: none; }
+}
+
+/* =====================================================
+   지역 가이드 — 일본풍 플로팅 오브젝트
+   기존 정착가이드의 파스텔 일러스트를 재사용.
+   JSP/JS 및 다른 CSS 수정 불필요.
+===================================================== */
+.rl-main {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    --rl-side: clamp(68px, 7vw, 108px);
+    --rl-gutter: max(var(--rl-side), calc((100% - 1240px) / 2));
+    background:
+        radial-gradient(ellipse at 0% 12%, #e8f6fa 0, transparent 37%),
+        radial-gradient(ellipse at 100% 58%, #fbeef2 0, transparent 38%),
+        linear-gradient(180deg, #f4faff 0%, #fff 35%, #f5faff 100%);
+    --rl-icon-sakura: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2026C9%203%204%2029%2023%2032C1%2045%2024%2061%2032%2040C40%2061%2063%2045%2041%2032C60%2029%2055%203%2032%2026ZM32%2026C18%205%2046%205%2032%2026Z%22%20fill%3D%22none%22%20stroke%3D%22%23d99cb7%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --rl-icon-train: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M12%209Q32%203%2052%209V47Q32%2055%2012%2047ZM17%2015H47V32H17ZM20%2041h2M42%2041h2M21%2051L14%2060M43%2051L50%2060%22%20fill%3D%22none%22%20stroke%3D%22%2387b6cc%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --rl-icon-torii: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M5%2010Q32%2017%2059%2010M9%2019H55M19%2013L15%2058M45%2013L49%2058M12%2032H52M32%2019V32%22%20fill%3D%22none%22%20stroke%3D%22%23df9999%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --rl-icon-tea: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2027H49V39Q49%2055%2028%2055Q8%2055%208%2039ZM49%2030Q64%2027%2059%2040Q55%2046%2049%2044M22%2020Q13%2012%2022%205M35%2020Q26%2012%2035%205%22%20fill%3D%22none%22%20stroke%3D%22%239cbd95%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --rl-icon-castle: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2056H56M15%2056V43H49V56M9%2043L32%2030L55%2043ZM21%2036V25H43V36M16%2025L32%2012L48%2025ZM32%2012V5M28%2049H36V56%22%20fill%3D%22none%22%20stroke%3D%22%23a0aec8%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --rl-icon-tower: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%204L12%2057H52ZM32%204V57M22%2031H42M18%2043H46M22%2031L46%2043M42%2031L18%2043%22%20fill%3D%22none%22%20stroke%3D%22%23df9297%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --rl-icon-lantern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M24%207H40V13H24ZM24%2051H40V57H24ZM24%2013Q5%2018%2012%2042Q16%2051%2024%2051H40Q59%2046%2052%2022Q48%2013%2040%2013ZM13%2024H51M12%2035H52M16%2044H48%22%20fill%3D%22none%22%20stroke%3D%22%23dc9da4%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --rl-icon-deer: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M20%2026Q32%2017%2044%2026L42%2047Q32%2060%2022%2047ZM20%2026L8%2017L11%2032L20%2036M44%2026L56%2017L53%2032L44%2036M25%2023L18%205M21%2013L9%207M39%2023L46%205M43%2013L55%207M27%2035h1M37%2035h1M29%2046H35%22%20fill%3D%22none%22%20stroke%3D%22%23c4a98e%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --rl-icon-maple: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2057V38L9%2042L17%2030L5%2020L22%2022L20%208L32%2019L44%208L42%2022L59%2020L47%2030L55%2042L32%2038%22%20fill%3D%22none%22%20stroke%3D%22%23dca18e%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --rl-icon-onsen: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2039Q32%2029%2056%2039Q62%2052%2032%2055Q2%2052%208%2039ZM22%2029Q12%2020%2022%2010M32%2029Q22%2020%2032%206M42%2029Q32%2020%2042%2010%22%20fill%3D%22none%22%20stroke%3D%22%23d9a1ad%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --rl-icon-wave: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M3%2024Q12%2038%2021%2024Q30%2038%2039%2024Q48%2038%2057%2024M9%2040Q18%2054%2027%2040Q36%2054%2045%2040Q54%2054%2062%2040%22%20fill%3D%22none%22%20stroke%3D%22%238bc6dd%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --rl-icon-bubble: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2215%22%20fill%3D%22%23e6f7fc%22%20stroke%3D%22%2391cddd%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M10%2018Q11%2010%2019%209%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --rl-icon-sparkle: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20d%3D%22M20%202Q22%2017%2038%2020Q22%2023%2020%2038Q17%2023%202%2020Q17%2017%2020%202Z%22%20fill%3D%22%23edca83%22%2F%3E%3C%2Fsvg%3E");
+    --rl-icon-pink: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2215%22%20fill%3D%22%23fce9f1%22%20stroke%3D%22%23e6b3cc%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M10%2018Q11%2010%2019%209%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* 좌우 오브젝트가 들어갈 실제 공간을 확보 */
+.rl-container {
+    position: relative;
+    z-index: 1;
+    width: min(calc(100% - var(--rl-side) * 2), 1240px);
+}
+
+/* 장식은 메인 영역 안에서만 보이고 클릭을 방해하지 않음 */
+.rl-main::before,
+.rl-main::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    bottom: 25px;
+    width: var(--rl-gutter);
+    z-index: 0;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    opacity: .67;
+    animation: rl-float-left 7.4s ease-in-out infinite;
+}
+.rl-main::before {
+    left: 0;
+    background-image:
+        var(--rl-icon-sakura), var(--rl-icon-torii),
+        var(--rl-icon-train), var(--rl-icon-tea),
+        var(--rl-icon-maple), var(--rl-icon-wave),
+        var(--rl-icon-bubble), var(--rl-icon-sparkle),
+        var(--rl-icon-pink), var(--rl-icon-sparkle);
+    background-size:
+        47px 47px, 60px 60px,
+        51px 51px, 42px 42px,
+        49px 49px, 39px 39px,
+        17px 17px, 12px 12px,
+        14px 14px, 11px 11px;
+    background-position:
+        65% 5%, 32% 23%,
+        73% 41%, 34% 60%,
+        70% 78%, 30% 95%,
+        20% 13%, 82% 32%,
+        20% 69%, 84% 88%;
+}
+.rl-main::after {
+    right: 0;
+    background-image:
+        var(--rl-icon-tower), var(--rl-icon-lantern),
+        var(--rl-icon-deer), var(--rl-icon-castle),
+        var(--rl-icon-onsen), var(--rl-icon-sakura),
+        var(--rl-icon-pink), var(--rl-icon-sparkle),
+        var(--rl-icon-bubble), var(--rl-icon-sparkle);
+    background-size:
+        54px 54px, 43px 43px,
+        50px 50px, 58px 58px,
+        44px 44px, 38px 38px,
+        16px 16px, 11px 11px,
+        17px 17px, 13px 13px;
+    background-position:
+        34% 8%, 70% 25%,
+        29% 44%, 74% 64%,
+        36% 81%, 70% 96%,
+        81% 16%, 20% 34%,
+        80% 54%, 22% 89%;
+    animation: rl-float-right 8.8s ease-in-out -3s infinite;
+}
+@keyframes rl-float-left {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(3px, -9px, 0); }
+}
+@keyframes rl-float-right {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(-3px, 9px, 0); }
+}
+
+/* 타이틀 주변의 작은 장식도 느린 속도로 움직임 */
+.rl-intro::before {
+    border: 0;
+    width: 34px;
+    height: 34px;
+    background: var(--rl-icon-sakura) center / contain no-repeat;
+    box-shadow: none;
+    opacity: .64;
+    animation: rl-float-left 6.8s ease-in-out -2s infinite;
+}
+.rl-intro::after {
+    border: 0;
+    width: 30px;
+    height: 30px;
+    background: var(--rl-icon-bubble) center / contain no-repeat;
+    box-shadow: none;
+    opacity: .68;
+    animation: rl-float-right 7.8s ease-in-out -1s infinite;
+}
+
+@media (max-width: 1020px) {
+    .rl-main { --rl-side: 66px; --rl-gutter: max(66px, calc((100% - 660px) / 2)); }
+    .rl-container { width: min(calc(100% - 132px), 660px); }
+    .rl-grid { grid-template-columns: 1fr; }
+    .rl-main::before, .rl-main::after { opacity: .52; }
+}
+@media (max-width: 650px) {
+    .rl-container { width: min(92%, 660px); }
+    .rl-main::before, .rl-main::after { display: none; }
+    .rl-intro::before { left: 2%; top: 12%; width: 24px; height: 24px; }
+    .rl-intro::after { right: 2%; top: 15%; width: 22px; height: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rl-main::before, .rl-main::after,
+    .rl-intro::before, .rl-intro::after { animation: none; }
+}
