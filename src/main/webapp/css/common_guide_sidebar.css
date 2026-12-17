@@ -2,10 +2,10 @@
 /* ========================================
    1. 사이드바 기본 설정
 ======================================== */
-
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Nunito:wght@700;800;900&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
 .nd-side {
     color: #142338;
-    font-family: "Yu Gothic", Meiryo, sans-serif;
+    font-family: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
     box-sizing: border-box;
 }
 
@@ -264,4 +264,16 @@
 .nd-side h3 {
     border-top: 0;
     margin-top: .3em;
+}
+
+/* 사이드바 일반 메뉴 */
+.nd-side {
+    font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* 사이드바 제목 및 상위 메뉴 */
+.nd-side h2,
+.nd-side h3,
+.nd-side .side-parent {
+    font-family: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
 }

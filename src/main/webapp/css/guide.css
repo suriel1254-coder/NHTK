@@ -1,7 +1,7 @@
 /* ========================================
    1. 기본 설정
 ======================================== */
-
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Nunito:wght@700;800;900&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
 * {
     box-sizing: border-box;
 }
@@ -29,6 +29,7 @@ body {
 ======================================== */
 
 .ng {
+    font-family: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
     width: min(96%, 1440px);
 
     margin: 0 auto;
@@ -567,4 +568,18 @@ body {
         height: 4em;
     }
 
+}
+
+/* 본문 */
+.ng {
+    font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* 제목 및 카드 제목 */
+.ng h1,
+.ng h2,
+.ng h3,
+.ng-card strong,
+.ng-tabs {
+    font-family: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
 }

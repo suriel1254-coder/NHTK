@@ -1,4 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Nunito:wght@700;800;900&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
 .nd {
+    font-family: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
     width: min(97.5%,1440px);
 }
 .nd .ng-crumb {
@@ -502,3 +504,15 @@
 .local-guide .nd-source {margin-top:1.5em;}.local-guide .nd-source a {display:block;margin:.55em 0;overflow-wrap:anywhere;}.local-emergency {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:1em;}.local-emergency>div {background:#fcf0db;border-radius:14px;padding:1em;text-align:center;}.local-emergency strong {display:block;font-size:2em;color:#8c603b;}
 @media(max-width:600px){.local-guide .local-cover {grid-template-columns:1fr;}.local-tabs {grid-template-columns:repeat(2,minmax(0,1fr));}.local-cover img {height:150px;}}
 @media(prefers-reduced-motion:reduce){.local-tabs button {transition:none;}}
+/* 본문 */
+.nd {
+    font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* 제목 */
+.nd h1,
+.nd h2,
+.nd h3,
+.nd h4 {
+    font-family: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
+}
