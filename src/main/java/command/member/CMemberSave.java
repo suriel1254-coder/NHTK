@@ -21,9 +21,7 @@ public class CMemberSave implements CommonExecute {
         String jpArea = trim(request.getParameter("t_prefecture"));
 
         if (isEmpty(id) || isEmpty(password) || isEmpty(name)
-                || isEmpty(email) || isEmpty(phone)
-                || isEmpty(phoneCountryCode) || isEmpty(area) || isEmpty(jpArea)) {
-
+                || isEmpty(email) || isEmpty(area) || isEmpty(jpArea)) {
             setResult(request, false, "必須項目をすべて入力してください。");
             return;
         }
@@ -38,7 +36,7 @@ public class CMemberSave implements CommonExecute {
             return;
         }
 
-        String specialPattern = "[!@#$%^&*...]";
+        String specialPattern = "[!@#$%^&*(),.?\":{}|<>_\\-+=\\[\\]/\\\\;'`~]";
 
         if (!password.matches(".*" + specialPattern + ".*")) {
             setResult(request, false, "パスワードには特殊文字を含めてください。");
@@ -47,9 +45,13 @@ public class CMemberSave implements CommonExecute {
 
         phone = phone.replaceAll("[\\s\\-().]", "");
 
-        if (!phone.matches("[0-9]{5,15}")) {
+        if (!phone.isEmpty() && !phone.matches("[0-9]{5,15}")) {
             setResult(request, false, "電話番号を正しく入力してください。");
             return;
+        }
+
+        if (isEmpty(phoneCountryCode)) {
+            phoneCountryCode = "+81";
         }
 
         MemberDao dao = MemberDao.getDao();

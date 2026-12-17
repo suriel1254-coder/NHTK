@@ -194,13 +194,18 @@ public class Member extends HttpServlet {
 
         if ("idCheck".equals(t_gubun)) {
 
+            // 아이디 중복확인 결과를 문자열로 반환
+            response.setContentType("text/plain; charset=UTF-8");
+
             execute = new CMemberIdCheck();
 
             execute.execute(request);
 
-            request.getRequestDispatcher(
-                "/member/member_write.jsp"
-            ).forward(request, response);
+            String code = (String) request.getAttribute("t_code");
+
+            response.getWriter().write(
+                code == null ? "ERROR" : code
+            );
 
             return;
         }

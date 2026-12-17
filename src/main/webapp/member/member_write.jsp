@@ -15,7 +15,6 @@
 
 <main class="member-write-page">
     <div class="member-write-background"></div>
-
     <section class="member-write-container">
         <div class="member-write-card">
             <div class="member-brand">NHTK</div>
@@ -72,10 +71,9 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="t_phone_country_code">電話番号</label>
-
+                    <label for="t_phone_country_code">電話番号（任意）</label>
                     <div class="phone-input-row">
-                        <select id="t_phone_country_code" name="t_phone_country_code" required>
+                        <select id="t_phone_country_code" name="t_phone_country_code">
                             <option value="+81" selected>日本 (+81)</option>
                             <option value="+82">韓国 (+82)</option>
                             <option value="+1">アメリカ・カナダ (+1)</option>
@@ -92,40 +90,34 @@
                             <option value="+91">インド (+91)</option>
                             <option value="+7">ロシア (+7)</option>
                         </select>
-
                         <input type="tel" id="t_phone" name="t_phone"
                                placeholder="電話番号を入力してください"
-                               inputmode="tel" autocomplete="tel-national" required>
+                               inputmode="tel" autocomplete="tel-national">
                     </div>
+                    <p class="input-message">電話番号の入力と認証は任意です。</p>
 
-                    <p class="input-message">
-                        国番号を選択し、電話番号を入力してください。国番号は電話番号に含めないでください。
-                    </p>
-
+                    <%--
+                    電話番号認証機能（一時停止中）
                     <div class="phone-verification-send">
                         <button type="button" id="sendVerificationButton"
                                 class="phone-verification-button"
                                 onclick="sendVerificationCode()">認証番号発送</button>
                     </div>
-
                     <div id="verificationArea" class="phone-verification-area" hidden>
                         <label for="t_phone_verification">認証番号</label>
-
                         <div class="phone-verification-row">
                             <input type="text" id="t_phone_verification"
                                    placeholder="認証番号を入力してください"
                                    inputmode="numeric" maxlength="6"
                                    autocomplete="one-time-code">
-
                             <button type="button" class="phone-verification-button"
                                     onclick="confirmVerificationCode()">確認</button>
                         </div>
-
                         <p id="verificationMessage" class="input-message"></p>
                         <p id="demoCodeMessage" class="input-message"></p>
                     </div>
-
                     <p id="phoneMessage" class="input-message">電話番号の認証を行ってください。</p>
+                    --%>
                 </div>
 
                 <div class="form-group">
@@ -150,40 +142,17 @@
                     </select>
                 </div>
 
-			    <button type="submit"
-			            class="member-submit">
-			
-			        新規会員登録
-			
-			    </button>
-			
-			</form>
-			
-			
-			<%-- 로그인 화면 이동 --%>
-			
-			<form action="${pageContext.request.contextPath}/Member"
-			      method="post"
-			      class="member-login-form">
-			
-			    <input type="hidden"
-			           name="t_gubun"
-			           value="loginPage">
-			
-			    <p class="member-login-text">
-			
-			        すでにアカウントをお持ちですか？
-			
-			        <button type="submit"
-			                class="member-login-button">
-			
-			            ログイン
-			
-			        </button>
-			
-			    </p>
-			
-			</form>
+                <button type="submit" class="member-submit">新規会員登録</button>
+            </form>
+
+            <form action="${pageContext.request.contextPath}/Member"
+                  method="post" class="member-login-form">
+                <input type="hidden" name="t_gubun" value="loginPage">
+                <p class="member-login-text">
+                    すでにアカウントをお持ちですか？
+                    <button type="submit" class="member-login-button">ログイン</button>
+                </p>
+            </form>
         </div>
     </section>
 </main>
@@ -196,16 +165,9 @@ const passwordCheckInput = document.getElementById("t_password_check");
 const passwordRule = document.getElementById("passwordRule");
 const passwordMessage = document.getElementById("passwordMessage");
 const idInput = document.getElementById("t_id");
-const phoneInput = document.getElementById("t_phone");
-const phoneCountryCode = document.getElementById("t_phone_country_code");
-const phoneMessage = document.getElementById("phoneMessage");
-const verificationInput = document.getElementById("t_phone_verification");
 
 let idChecked = false;
-let phoneVerified = false;
-let generatedVerificationCode = "";
-let verificationPhone = "";
-let verificationCountryCode = "";
+let checkedId = "";
 
 const prefectureData = {
     "北海道地方": ["北海道"],
@@ -243,32 +205,77 @@ document.getElementById("t_region").addEventListener("change", function() {
 
 idInput.addEventListener("input", function() {
     idChecked = false;
+    checkedId = "";
 
     const idMessage = document.getElementById("idMessage");
     idMessage.textContent = "";
     idMessage.className = "input-message";
 });
 
-function checkId() {
+async function checkId() {
     const id = idInput.value.trim();
     const idMessage = document.getElementById("idMessage");
+    const button = document.querySelector(".id-check-button");
 
     if (id.length < 5) {
         idMessage.textContent = "IDは5文字以上で入力してください。";
         idMessage.style.color = "#d66b75";
         idChecked = false;
+        checkedId = "";
         return;
     }
 
-    idMessage.textContent = "ID重複確認機能は現在準備中です。";
-    idMessage.style.color = "#d66b75";
-    idChecked = false;
+    button.disabled = true;
+    idMessage.textContent = "確認中です...";
+
+    try {
+        const response = await fetch("${pageContext.request.contextPath}/Member", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+            },
+            body: new URLSearchParams({
+                t_gubun: "idCheck",
+                t_id: id
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("서버 응답 오류");
+        }
+
+        const result = (await response.text()).trim();
+
+        if (result === "AVAILABLE") {
+            idChecked = true;
+            checkedId = id;
+            idMessage.textContent = "このIDは使用できます。";
+            idMessage.style.color = "#35a66f";
+        } else if (result === "DUPLICATE") {
+            idChecked = false;
+            checkedId = "";
+            idMessage.textContent = "このIDは既に使用されています。";
+            idMessage.style.color = "#d66b75";
+        } else {
+            idChecked = false;
+            checkedId = "";
+            idMessage.textContent = "確認に失敗しました。もう一度お試しください。";
+            idMessage.style.color = "#d66b75";
+        }
+    } catch (error) {
+        idChecked = false;
+        checkedId = "";
+        idMessage.textContent = "サーバーに接続できませんでした。";
+        idMessage.style.color = "#d66b75";
+    } finally {
+        button.disabled = false;
+    }
 }
 
 function checkPasswordRule() {
     const password = passwordInput.value;
     const lengthCheck = password.length >= 8;
-    const specialCheck = /[!@#$%^&*(),.?":{}|<>_\-+=\[\]\/\\;'\`~]/.test(password);
+    const specialCheck = /[!@#$%^&*(),.?":{}|<>_\-+=\[\]\/\\;'`~]/.test(password);
     const isValid = lengthCheck && specialCheck;
 
     passwordInput.classList.remove("password-invalid", "password-valid");
@@ -285,7 +292,6 @@ function checkPasswordRule() {
         passwordRule.classList.add("password-invalid");
 
         let message = [];
-
         if (!lengthCheck) message.push("8文字以上");
         if (!specialCheck) message.push("記号を1つ以上");
 
@@ -325,114 +331,6 @@ function checkPassword() {
     return true;
 }
 
-function normalizePhone(value) {
-    return value.replace(/[\s\-().]/g, "");
-}
-
-function resetPhoneVerification() {
-    phoneVerified = false;
-    generatedVerificationCode = "";
-    verificationPhone = "";
-    verificationCountryCode = "";
-
-    document.getElementById("verificationArea").hidden = true;
-    verificationInput.value = "";
-    verificationInput.classList.remove("password-invalid", "password-valid");
-
-    document.getElementById("verificationMessage").textContent = "";
-    document.getElementById("verificationMessage").className = "input-message";
-    document.getElementById("demoCodeMessage").textContent = "";
-
-    phoneInput.classList.remove("password-invalid", "password-valid");
-    phoneMessage.className = "input-message";
-    phoneMessage.textContent = "電話番号の認証を行ってください。";
-
-    document.getElementById("sendVerificationButton").disabled = false;
-    document.getElementById("sendVerificationButton").textContent = "認証番号発送";
-}
-
-function sendVerificationCode() {
-    const phone = normalizePhone(phoneInput.value);
-
-    if (!/^\d{5,15}$/.test(phone)) {
-        phoneInput.classList.add("password-invalid");
-        phoneMessage.className = "input-message password-invalid";
-        phoneMessage.textContent = "電話番号は数字5～15桁で入力してください。";
-        return;
-    }
-
-    resetPhoneVerification();
-
-    generatedVerificationCode = String(Math.floor(100000 + Math.random() * 900000));
-    verificationPhone = phone;
-    verificationCountryCode = phoneCountryCode.value;
-
-    document.getElementById("verificationArea").hidden = false;
-    document.getElementById("demoCodeMessage").textContent =
-        "デモ用認証番号：" + generatedVerificationCode + "（実際のSMSは送信されません）";
-
-    phoneMessage.className = "input-message";
-    phoneMessage.textContent = "認証番号を発行しました。番号を入力してください。";
-    verificationInput.focus();
-}
-
-function confirmVerificationCode() {
-    const enteredCode = verificationInput.value.trim();
-    const verificationMessage = document.getElementById("verificationMessage");
-
-    if (!generatedVerificationCode) {
-        verificationMessage.className = "input-message password-invalid";
-        verificationMessage.textContent = "先に認証番号を発行してください。";
-        return;
-    }
-
-    if (normalizePhone(phoneInput.value) !== verificationPhone ||
-        phoneCountryCode.value !== verificationCountryCode) {
-
-        resetPhoneVerification();
-        phoneMessage.className = "input-message password-invalid";
-        phoneMessage.textContent = "電話番号が変更されました。もう一度認証番号を発行してください。";
-        return;
-    }
-
-    if (!/^\d{6}$/.test(enteredCode)) {
-        verificationInput.classList.add("password-invalid");
-        verificationMessage.className = "input-message password-invalid";
-        verificationMessage.textContent = "認証番号を6桁で入力してください。";
-        return;
-    }
-
-    if (enteredCode === generatedVerificationCode) {
-        phoneVerified = true;
-
-        verificationInput.classList.remove("password-invalid");
-        verificationInput.classList.add("password-valid");
-
-        verificationMessage.className = "input-message password-valid";
-        verificationMessage.textContent = "認証完了";
-
-        phoneInput.classList.remove("password-invalid");
-        phoneInput.classList.add("password-valid");
-
-        phoneMessage.className = "input-message password-valid";
-        phoneMessage.textContent = "電話番号の認証が完了しました。";
-
-        document.getElementById("demoCodeMessage").textContent = "";
-        document.getElementById("sendVerificationButton").disabled = true;
-        document.getElementById("sendVerificationButton").textContent = "認証完了";
-    } else {
-        phoneVerified = false;
-
-        verificationInput.classList.remove("password-valid");
-        verificationInput.classList.add("password-invalid");
-
-        verificationMessage.className = "input-message password-invalid";
-        verificationMessage.textContent = "認証番号が一致しません。もう一度確認してください。";
-    }
-}
-
-phoneInput.addEventListener("input", resetPhoneVerification);
-phoneCountryCode.addEventListener("change", resetPhoneVerification);
 passwordInput.addEventListener("input", checkPasswordRule);
 passwordCheckInput.addEventListener("input", checkPassword);
 
@@ -441,6 +339,12 @@ function checkForm() {
 
     if (id.length < 5) {
         alert("IDは5文字以上で入力してください。");
+        idInput.focus();
+        return false;
+    }
+
+    if (!idChecked || checkedId !== id) {
+        alert("IDの重複確認を行ってください。");
         idInput.focus();
         return false;
     }
@@ -457,25 +361,11 @@ function checkForm() {
         return false;
     }
 
-    if (!phoneVerified ||
-        normalizePhone(phoneInput.value) !== verificationPhone ||
-        phoneCountryCode.value !== verificationCountryCode) {
+    const phoneInput = document.getElementById("t_phone");
+    phoneInput.value = phoneInput.value.replace(/[\s\-().]/g, "");
 
-        alert("電話番号の認証を完了してください。");
-        phoneInput.focus();
-        return false;
-    }
-
-    if (!idChecked) {
-        alert("IDの重複確認を行ってください。");
-        idInput.focus();
-        return false;
-    }
-
-    phoneInput.value = normalizePhone(phoneInput.value);
     return true;
 }
 </script>
-
 </body>
 </html>

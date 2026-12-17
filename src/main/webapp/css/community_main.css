@@ -1,0 +1,504 @@
+.community-page {
+    box-sizing: border-box;
+    width: min(100%, 820px);
+    margin: 0 auto;
+    padding: 24px clamp(16px, 3vw, 32px) 32px;
+    color: #17243c;
+    font: 15px/1.5 "Yu Gothic", Meiryo, sans-serif;
+}
+
+.community-page * {
+    box-sizing: border-box;
+}
+
+.community-page :is(button, input, select) {
+    font: inherit;
+    color: inherit;
+}
+
+.community-page button {
+    cursor: pointer;
+}
+
+.community-page .icon-definitions {
+    position: absolute;
+    overflow: hidden;
+}
+
+.community-page .icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.community-page .breadcrumb {
+    margin: 0 0 34px;
+    color: #53606d;
+    font-size: 13px;
+}
+
+.community-page .breadcrumb span {
+    margin: 0 8px;
+}
+
+.community-page .page-intro h1 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.3;
+}
+
+.community-page .page-intro p {
+    margin: 8px 0 24px;
+    color: #424954;
+    line-height: 1.65;
+}
+
+.community-page .board-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+}
+
+.community-page .board-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+.community-page .notice-tab {
+    background: #bfe1f5;
+    border-color: #bbdff3;
+}
+
+.community-page .review-tab {
+    background: #fbedf1;
+    border-color: #f0d9e1;
+}
+
+.community-page .free-tab {
+    background: #ebf5eb;
+    border-color: #d5e7d8;
+}
+
+.community-page .guide-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 24px 0;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: #eaf5fc;
+}
+
+.community-page .info-icon {
+    width: 24px;
+    height: 24px;
+    color: #26719b;
+}
+
+.community-page .guide-note p {
+    margin: 3px 0 0;
+    color: #414b56;
+    font-size: 12px;
+}
+
+.community-page .filter-form {
+    display: grid;
+    grid-template-columns: 1fr .9fr 1.25fr auto;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.community-page .field {
+    display: grid;
+    min-width: 0;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.community-page select,
+.community-page .search-input {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #cbd6de;
+    border-radius: 6px;
+    background: #fff;
+    font-weight: 400;
+}
+
+.community-page .search-input {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.community-page .search-input .icon {
+    width: 16px;
+    height: 16px;
+    color: #74808b;
+}
+
+.community-page .search-input input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.community-page .search-button {
+    height: 38px;
+    padding: 0 18px;
+    border: 1px solid #469ccc;
+    border-radius: 6px;
+    background: #f6fbff;
+    color: #28698d;
+    font-weight: 700;
+}
+
+.community-page .post-row {
+    display: grid;
+    grid-template-columns: 126px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 10px;
+    border-bottom: 1px solid #e1e7ec;
+}
+
+.community-page .post-tags {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    padding-right: 16px;
+    border-right: 1px solid #cbd5de;
+}
+
+.community-page .tag {
+    padding: 2px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.community-page .review-tag { background: #dceefa; }
+.community-page .region-tag { background: #fff5d8; }
+.community-page .free-tag   { background: #eee6fb; }
+.community-page .kansai-tag { background: #e7f3e8; }
+
+.community-page .post-text h2 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.45;
+}
+
+.community-page .post-text p {
+    margin: 5px 0 0;
+    color: #58616c;
+    font-size: 12px;
+}
+
+.community-page .comment-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #515c68;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.community-page .comment-count .icon {
+    width: 16px;
+    height: 16px;
+}
+
+.community-page .compose {
+    margin-top: 22px;
+    padding: 15px 18px;
+    border: 1px solid #d8cdee;
+    border-radius: 9px;
+    background: #f6f2fc;
+}
+
+.community-page .compose h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 17px;
+}
+
+.community-page .compose-options,
+.community-page .compose-bottom {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 12px 0 0 24px;
+}
+
+.community-page .compose-options label,
+.community-page .region-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.community-page .compose-options input {
+    margin: 0;
+    accent-color: #408fbd;
+}
+
+.community-page .compose-bottom {
+    justify-content: space-between;
+}
+
+.community-page .region-choice {
+    gap: 18px;
+}
+
+.community-page .region-choice select {
+    width: clamp(150px, 23vw, 245px);
+}
+
+.community-page .post-button {
+    min-height: 38px;
+    padding: 6px 26px;
+    border: 0;
+    border-radius: 7px;
+    background: #357fa8;
+    color: #fff;
+    font-weight: 700;
+}
+
+/* 모바일 화면 */
+@media (max-width: 620px) {
+
+    .community-page .filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .community-page .post-row {
+        grid-template-columns: 88px minmax(0, 1fr);
+        gap: 5px 12px;
+    }
+
+    .community-page .post-tags {
+        grid-row: span 2;
+        padding-right: 8px;
+    }
+
+    .community-page .comment-count {
+        grid-column: 2;
+    }
+
+    .community-page .board-tab {
+        gap: 4px;
+        font-size: 13px;
+    }
+
+    .community-page .compose-options,
+    .community-page .compose-bottom {
+        flex-wrap: wrap;
+        margin-left: 0;
+    }
+
+} /* 모바일 전용 CSS 끝 */
+
+
+/* 게시글 링크 기본 스타일 제거 */
+.community-page a.post-row,
+.community-page a.post-row:visited {
+    color: #17243c;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* 게시글 제목 */
+.community-page .post-text h2 {
+    color: #17243c;
+}
+
+/* 게시글에 마우스를 올렸을 때 */
+.community-page a.post-row:hover {
+    background-color: #f1f8fd;
+}
+
+/* 마우스를 올렸을 때 제목 색상 */
+.community-page a.post-row:hover .post-text h2 {
+    color: #287ba8;
+}
+
+/* 게시글을 클릭하는 순간 */
+.community-page a.post-row:active {
+    background-color: #e0f1fc;
+}
+
+/* 공지사항 태그 */
+.community-page .notice-tag {
+    background-color: #d8edff;
+    color: #214b70;
+}
+
+/* 중요 공지 태그 */
+.community-page .important-tag {
+    background-color: #ffe0e5;
+    color: #b74358;
+}
+
+/* 상단 게시판 이동 버튼 */
+.community-page a.board-tab,
+.community-page a.board-tab:visited {
+    color: #17243c;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* 상단 버튼 마우스 효과 */
+.community-page a.board-tab:hover {
+    filter: brightness(0.96);
+}
+
+/* 글쓰기 영역 정렬 */
+
+.community-page .compose-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 12px;
+}
+
+.community-page .compose-bottom .compose-options {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.community-page .compose-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.community-page .compose-options input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #398ac3;
+    cursor: pointer;
+}
+
+.community-page .compose-bottom .post-button {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+
+    .community-page .compose-bottom {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .community-page .compose-bottom .compose-options {
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .community-page .compose-bottom .post-button {
+        width: 100%;
+    }
+}
+/* ====================================
+   게시글 조회수 및 댓글 수
+==================================== */
+
+.community-page .post-stats {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    white-space: nowrap;
+}
+
+.community-page .post-stats .comment-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 400;
+}
+
+.community-page .post-stats .icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 모바일 화면 */
+
+@media (max-width: 768px) {
+
+    .community-page .post-stats {
+        grid-column: 2;
+        justify-content: flex-start;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .community-page .post-stats .comment-count {
+        font-size: 12px;
+    }
+}
+
+.board-tab {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.board-tab:hover {
+    transform: translateY(-2px);
+}
+
+.board-tab.selected-tab {
+    font-weight: 700;
+}
+
+.notice-tab.selected-tab {
+    background-color: #bce4f8;
+    box-shadow: inset 0 0 0 2px #62b4df;
+}
+
+.review-tab.selected-tab {
+    background-color: #f9dce7;
+    box-shadow: inset 0 0 0 2px #e79bb8;
+}
+
+.free-tab.selected-tab {
+    background-color: #d7efdd;
+    box-shadow: inset 0 0 0 2px #8bc6a0;
+}
+

@@ -1,0 +1,712 @@
+@charset "UTF-8";
+
+/* ========================================
+   거주 후기 상세페이지 전체
+======================================== */
+
+.review-view {
+    box-sizing: border-box;
+    width: min(100%, 820px);
+    min-height: 80vh;
+    margin: 0 auto;
+    padding: 28px clamp(16px, 3vw, 32px) 80px;
+
+    background-color: #ffffff;
+    color: #17243c;
+
+    font-family: "Yu Gothic", Meiryo, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.review-view * {
+    box-sizing: border-box;
+}
+
+.review-view button,
+.review-view input {
+    font: inherit;
+}
+
+.review-view button {
+    cursor: pointer;
+}
+
+
+/* ========================================
+   SVG 아이콘
+======================================== */
+
+.review-view .icon-definitions {
+    position: absolute;
+    overflow: hidden;
+}
+
+.review-view .icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ========================================
+   목록으로 돌아가기
+======================================== */
+
+.review-view .back-area {
+    margin-bottom: 36px;
+}
+
+.review-view .back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #17243c;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.review-view .back-button .icon {
+    width: 22px;
+    height: 22px;
+}
+
+.review-view .back-button:hover {
+    color: #3489bb;
+}
+
+
+/* ========================================
+   게시글 상단
+======================================== */
+
+.review-view .review-heading {
+    padding-bottom: 23px;
+    border-bottom: 1px solid #dce3eb;
+}
+
+
+/* 거주 후기 / 지역 뱃지 */
+
+.review-view .badge-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.review-view .review-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 7px 18px;
+
+    background-color: #fbe1ed;
+    color: #17243c;
+
+    border-radius: 7px;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.review-view .review-badge .icon {
+    width: 22px;
+    height: 22px;
+}
+
+.review-view .region-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 20px;
+
+    background-color: #fff2d7;
+    color: #17243c;
+
+    border-radius: 7px;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* 게시글 제목 */
+
+.review-view .review-title {
+    margin: 18px 0 15px;
+
+    color: #101e38;
+
+    font-size: clamp(25px, 3vw, 32px);
+    font-weight: 700;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   작성자 / 작성일 / 조회수
+======================================== */
+
+.review-view .review-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    color: #35445b;
+    font-size: 14px;
+}
+
+.review-view .review-writer {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    font-weight: 600;
+}
+
+.review-view .review-writer .icon {
+    width: 19px;
+    height: 19px;
+}
+
+.review-view .review-hit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.review-view .review-hit .icon {
+    width: 21px;
+    height: 21px;
+}
+
+.review-view .meta-dot {
+    color: #718096;
+}
+
+
+/* ========================================
+   분홍색 거주 정보 박스
+======================================== */
+
+.review-view .review-info {
+    margin: 22px 0;
+    padding: 6px 0;
+
+    background-color: #fdf0f5;
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+.review-view .info-top {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+
+    min-height: 58px;
+
+    border-bottom: 1px solid #eadde4;
+}
+
+.review-view .info-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+
+    min-height: 58px;
+}
+
+.review-view .info-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 4px 12px;
+
+    color: #17243c;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.review-view .info-top .info-item:not(:last-child) {
+    border-right: 1px solid #dfd2da;
+}
+
+.review-view .info-bottom .info-item {
+    border-right: 1px solid #dfd2da;
+}
+
+.review-view .info-item .icon {
+    width: 21px;
+    height: 21px;
+}
+
+
+/* ========================================
+   별점
+======================================== */
+
+.review-view .rating-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.review-view .stars {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.review-view .star {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.2;
+}
+
+.review-view .star.filled {
+    fill: #ffb800;
+    stroke: #ffb800;
+}
+
+.review-view .star.empty {
+    fill: transparent;
+    stroke: #aeb5c1;
+}
+
+.review-view .rating-score {
+    color: #17243c;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   첨부 사진
+======================================== */
+
+.review-view .review-image {
+    width: 100%;
+    margin: 24px 0 16px;
+
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.review-view .review-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2.2 / 1;
+
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+/* ========================================
+   후기 본문
+======================================== */
+
+.review-view .review-content {
+    margin-top: 18px;
+
+    color: #1d2b42;
+    font-size: 16px;
+    line-height: 1.95;
+
+    overflow-wrap: anywhere;
+}
+
+.review-view .review-content p {
+    margin: 0;
+}
+
+
+/* ========================================
+   좋아요 / 저장 버튼
+======================================== */
+
+.review-view .review-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    margin: 22px 0 28px;
+}
+
+.review-view .like-button,
+.review-view .bookmark-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-width: 135px;
+    height: 43px;
+    padding: 0 22px;
+
+    background-color: #ffffff;
+    color: #17243c;
+
+    border: 1px solid #cbd4df;
+    border-radius: 7px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.review-view .like-button:hover {
+    background-color: #fff1f5;
+    border-color: #edb8cd;
+}
+
+.review-view .like-button:hover .icon {
+    color: #dc7098;
+}
+
+.review-view .bookmark-button:hover {
+    background-color: #edf6ff;
+    border-color: #a9cfe9;
+}
+
+.review-view .bookmark-button:hover .icon {
+    color: #3585b8;
+}
+
+
+/* ========================================
+   댓글 영역
+======================================== */
+
+.review-view .comment-section {
+    padding-top: 22px;
+    border-top: 1px solid #dce3eb;
+}
+
+.review-view .comment-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 0 0 16px;
+
+    color: #17243c;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.review-view .comment-title .icon {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* 댓글 목록 */
+
+.review-view .comment-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    padding: 12px 4px 18px;
+    border-bottom: 1px solid #e5e9ef;
+}
+
+.review-view .comment-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    background-color: #f2f4f7;
+    border-radius: 50%;
+}
+
+.review-view .comment-profile .icon {
+    width: 22px;
+    height: 22px;
+}
+
+.review-view .comment-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.review-view .comment-writer {
+    color: #17243c;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.review-view .comment-text {
+    margin: 4px 0;
+
+    color: #25334a;
+    font-size: 15px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.review-view .comment-date {
+    color: #7a8495;
+    font-size: 13px;
+}
+
+
+/* ========================================
+   댓글 작성
+======================================== */
+
+.review-view .comment-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.review-view .comment-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+
+    padding: 0 16px;
+
+    border: 1px solid #cbd4df;
+    border-radius: 8px;
+
+    background-color: #ffffff;
+}
+
+.review-view .comment-input:focus-within {
+    border-color: #59a9d5;
+}
+
+.review-view .comment-input .icon {
+    width: 19px;
+    height: 19px;
+}
+
+.review-view .comment-input input {
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    background-color: transparent;
+    color: #17243c;
+
+    font-size: 15px;
+}
+
+.review-view .comment-input input::placeholder {
+    color: #929bab;
+}
+
+.review-view .comment-submit {
+    width: 95px;
+    height: 46px;
+
+    background-color: #f5fbff;
+    color: #2177ab;
+
+    border: 1px solid #429fd5;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: background-color 0.2s ease;
+}
+
+.review-view .comment-submit:hover {
+    background-color: #dcefff;
+}
+
+
+/* ========================================
+   모바일 화면
+======================================== */
+
+@media (max-width: 620px) {
+
+    .review-view {
+        padding: 20px 18px 50px;
+    }
+
+    .review-view .back-area {
+        margin-bottom: 26px;
+    }
+
+    .review-view .back-button {
+        font-size: 14px;
+    }
+
+    .review-view .review-title {
+        font-size: 23px;
+    }
+
+    .review-view .review-badge,
+    .review-view .region-badge {
+        padding: 6px 13px;
+        font-size: 14px;
+    }
+
+    .review-view .review-meta {
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .review-view .info-item {
+        gap: 5px;
+        padding: 4px;
+        font-size: 13px;
+    }
+
+    .review-view .info-item .icon {
+        width: 17px;
+        height: 17px;
+    }
+
+    .review-view .rating-area {
+        gap: 5px;
+    }
+
+    .review-view .stars {
+        gap: 1px;
+    }
+
+    .review-view .star {
+        width: 16px;
+        height: 16px;
+    }
+
+    .review-view .rating-score {
+        font-size: 13px;
+    }
+
+    .review-view .review-content {
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .review-view .review-actions {
+        gap: 10px;
+    }
+
+    .review-view .like-button,
+    .review-view .bookmark-button {
+        min-width: 0;
+        flex: 1;
+        padding: 0 10px;
+    }
+
+    .review-view .comment-submit {
+        width: 70px;
+    }
+
+}
+/* ====================================
+   작성자 수정 및 삭제 버튼
+==================================== */
+
+.writer-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #dce7ef;
+}
+
+.writer-buttons button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 95px;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.writer-buttons .icon {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 수정 버튼 */
+
+.writer-buttons .edit-button {
+    background-color: #eaf5fc;
+    border: 1px solid #b9dcef;
+    color: #287ca5;
+}
+
+.writer-buttons .edit-button:hover {
+    background-color: #d5edfa;
+}
+
+/* 삭제 버튼 */
+
+.writer-buttons .delete-button {
+    background-color: #fdf0f3;
+    border: 1px solid #efcbd5;
+    color: #bc526d;
+}
+
+.writer-buttons .delete-button:hover {
+    background-color: #f9dfe6;
+}
+
+.writer-buttons button:disabled {
+    cursor: default;
+}
+.writer-buttons form {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
