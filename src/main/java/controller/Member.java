@@ -1,5 +1,4 @@
 package controller;
-
 import java.io.IOException;
 
 import javax.servlet.ServletException;
@@ -147,6 +146,15 @@ public class Member extends HttpServlet {
                 request.getAttribute("t_result")
             );
 
+            // 로그인 성공 메시지
+            if (result) {
+
+                request.setAttribute(
+                    "t_msg",
+                    "ログインしました。"
+                );
+            }
+
             setMessage(request);
 
             if (result) {
@@ -265,7 +273,39 @@ public class Member extends HttpServlet {
 
 
         // =====================================
-        // 9. 잘못된 요청
+        // 9. 로그아웃 처리
+        // =====================================
+
+        if ("logout".equals(t_gubun)) {
+
+            // 현재 로그인 세션 종료
+            HttpSession session = request.getSession(false);
+
+            if (session != null) {
+
+                session.invalidate();
+
+            }
+
+            // 로그아웃 메시지 저장
+            HttpSession newSession = request.getSession(true);
+
+            newSession.setAttribute(
+                "memberMessage",
+                "ログアウトしました。"
+            );
+
+            // 로그아웃 후 메인 화면 이동
+            response.sendRedirect(
+                request.getContextPath() + "/Index"
+            );
+
+            return;
+        }
+
+
+        // =====================================
+        // 10. 잘못된 요청
         // =====================================
 
         response.sendRedirect(
