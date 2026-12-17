@@ -428,3 +428,38 @@ summary:focus-visible {
         transition: none;
     }
 }
+
+/* 9. 인덱스 손그림 장식 (JSP 변경 없음) */
+.intro { position: relative; }
+.intro h1 { position: relative; text-decoration: none; width: fit-content; max-width: 100%; }
+.intro h1::after {
+    content: "";
+    position: absolute;
+    left: -2%;
+    width: 80%;
+    bottom: -0.32em;
+    height: 0.65em;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%2025%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23a5dcf4%22%20d%3D%22M3%2011%20Q55%200%20130%203%20Q157%204%20165%207%20Q147%2012%20118%2013%20Q215%208%20397%2012%20Q270%2015%20155%2017%20Q110%2017%20130%2013%20Q55%2015%204%2022%20Q-2%2021%203%2017%20Q38%2011%2080%208%20Q35%2010%203%2014%20Z%22%2F%3E%3Cpath%20fill%3D%22%23bce7f8%22%20d%3D%22M4%2020%20Q65%2011%20130%2010%20Q145%2010%20151%2012%20Q78%2015%205%2024%20Z%22%2F%3E%3C%2Fsvg%3E") left center / 100% 100% no-repeat;
+    pointer-events: none;
+}
+.map-heading::before {
+    content: ""; position: absolute; left: -26%; width: 152%; bottom: -1.05em; height: 3em;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20340%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2379cce9%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M70%2091%20Q125%2065%20200%2076%20T280%2059%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M8%2035%20l10%202%20M13%2052%20l8%20-6%20M24%2060%20l4%20-8%20M314%2018%20l9%20-7%20M320%2032%20l12%20-2%20M317%2046%20l9%205%22%20stroke-width%3D%223.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat; pointer-events: none;
+}
+.map-heading::after {
+    content: ""; position: absolute; top: calc(100% + 1.15em); left: 45%;
+    width: 3.5em; aspect-ratio: 120 / 105;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20105%22%3E%3Cpath%20d%3D%22M12%205%20C5%2042%2045%2065%2065%2048%20C88%2024%2046%2018%2047%2048%20C48%2070%2076%2086%20105%2091%22%20fill%3D%22none%22%20stroke%3D%22%23164d70%22%20stroke-width%3D%222.8%22%20stroke-dasharray%3D%226%205%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M91%2077%20L112%2093%20L88%2099%20Z%22%20fill%3D%22%23164d70%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; pointer-events: none;
+}
+.map-section::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2060%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2365c3e5%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5%2020%20Q20%2037%2035%2020%20Q50%2037%2065%2020%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2060%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2365c3e5%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5%2020%20Q20%2037%2035%2020%20Q50%2037%2065%2020%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2060%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2365c3e5%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5%2020%20Q20%2037%2035%2020%20Q50%2037%2065%2020%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-size: 9% auto, 9% auto, 9% auto;
+    background-position: 5% 57%, 96% 61%, 44% 93%;
+    opacity: 0.8;
+}
+@media (max-width: 760px) {
+    .map-heading::after { width: 2.3em; }
+    .map-section::before { background-size: 8% auto, 8% auto, 8% auto; }
+}
