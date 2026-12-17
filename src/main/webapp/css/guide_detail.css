@@ -515,4 +515,10 @@
 .nd h3,
 .nd h4 {
     font-family: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
+}body {
+    background: #fff;
+}
+
+body::before {
+    content: none;
 }

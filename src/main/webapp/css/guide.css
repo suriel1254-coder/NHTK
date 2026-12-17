@@ -583,3 +583,16 @@ body {
 .ng-tabs {
     font-family: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
 }
+
+/* 가이드 페이지 고정 배경 */
+body {
+    background-color: #ffffff;
+    background-image: url('../images/guide/guide_bg.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 100% 100%;
+    background-attachment: fixed;
+}
+.ng {
+    padding-bottom: 60px;
+}
