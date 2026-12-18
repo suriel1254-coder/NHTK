@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="<c:url value='/css/common_header.css' />">
     <link rel="stylesheet" href="<c:url value='/css/common_footer.css' />">
     <link rel="stylesheet" href="<c:url value='/css/admin_community.css' />">
+	<link rel="stylesheet"
+      	  href="${pageContext.request.contextPath}/css/community_font.css">
 </head>
 <body>
     <jsp:include page="/common_header.jsp" />

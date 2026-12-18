@@ -22,7 +22,8 @@
     <link rel="stylesheet"
           href="<c:url value='/css/community_main.css' />">
 
-
+	<link rel="stylesheet"
+      href="${pageContext.request.contextPath}/css/community_font.css">
 
 </head>
 
@@ -604,7 +605,8 @@
     <%-- ======================================
          글쓰기 영역
     ====================================== --%>
-
+	<c:if test="${not empty sessionScope.sessionId}">
+    
     <form class="compose"
           id="post-form"
           method="get">
@@ -678,7 +680,7 @@
         </div>
 
     </form>
-
+</c:if>
 </main>
 
 
@@ -693,8 +695,8 @@
 
 <script>
 
-    document.getElementById("post-form")
-        .addEventListener("submit", function(event) {
+			document.getElementById("post-form")
+			?.addEventListener("submit", function(event) {
 
             event.preventDefault();
 

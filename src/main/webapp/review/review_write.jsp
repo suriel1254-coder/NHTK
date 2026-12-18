@@ -19,6 +19,8 @@
           href="${pageContext.request.contextPath}/css/review_write.css">
 	
 	<script src="${pageContext.request.contextPath}/js/community.js" defer></script>
+	<link rel="stylesheet"
+      href="${pageContext.request.contextPath}/css/community_font.css">
 </head>
 
 <body>

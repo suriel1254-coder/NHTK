@@ -30,7 +30,8 @@
 
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/free_write.css">
-
+	<link rel="stylesheet"
+      href="${pageContext.request.contextPath}/css/community_font.css">
 </head>
 
 <body>

@@ -14,8 +14,7 @@ body {
     flex-direction: column;
     color: #142338;
     background: #fff;
-    font-family: "Hiragino Maru Gothic ProN", "Yu Gothic",
-                 Meiryo, sans-serif;
+    font-family: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
 }
 
 a {
@@ -88,8 +87,7 @@ summary:focus-visible {
 
 .intro-text {
     margin: clamp(12px, 2.4vh, 24px) 0;
-    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN",
-                 "Yu Gothic", Meiryo, sans-serif;
+    font-family: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
     font-size: clamp(13px, 3.85cqw, 20px);
     font-weight: 500;
     line-height: 1.6;
