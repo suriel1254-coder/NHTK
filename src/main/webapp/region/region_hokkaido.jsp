@@ -6,32 +6,27 @@
 
 
 <%-- Servlet 경로 --%>
-
 <c:url var="indexUrl" value="/Index" />
-
 <c:url var="regionUrl" value="/Region" />
+<c:url var="guideUrl" value="/Guide" />
 
 
 <%-- 홋카이도 대표 사진 --%>
-
 <c:url var="photoUrl"
        value="/images/region_hokkaido.jpg" />
 
 
 <%-- 홋카이도 지도 --%>
-
 <c:url var="mapUrl"
        value="/images/北海道.png" />
 
 
 <%-- 홋카이도 주요 도시 목록 --%>
-
 <c:set var="cityList"
        value="札幌,函館,旭川,小樽,帯広,釧路" />
 
 
 <!DOCTYPE html>
-
 <html lang="ja">
 
 <head>
@@ -45,7 +40,6 @@
 
 
     <%-- CSS --%>
-
     <link rel="stylesheet"
           href="<c:url value='/css/index.css' />">
 
@@ -65,7 +59,6 @@
 
 
     <%-- 공통 헤더 --%>
-
     <jsp:include page="/common_header.jsp" />
 
 
@@ -86,12 +79,10 @@
 
 
                 <%-- 왼쪽 지역 설명 --%>
-
                 <div class="region-info">
 
 
                     <%-- 현재 위치 --%>
-
                     <div class="region-breadcrumb">
 
                         <form action="${indexUrl}"
@@ -122,16 +113,12 @@
 
 
                     <%-- 지역 제목 --%>
-
                     <h1 class="region-title">
-
                         北海道
-
                     </h1>
 
 
                     <%-- 영문 지역명 --%>
-
                     <div class="region-english">
 
                         <span class="region-point"></span>
@@ -143,8 +130,7 @@
                     </div>
 
 
-                    <%-- 홋카이도 주요 도시 --%>
-
+                    <%-- 홋카이도 주요 도시 소개 --%>
                     <p class="region-description">
 
                         <c:forTokens var="city"
@@ -165,7 +151,6 @@
 
 
                     <%-- 홋카이도 대표 사진 --%>
-
                     <div class="region-photo">
 
                         <img src="${photoUrl}"
@@ -175,7 +160,6 @@
 
 
                     <%-- 홋카이도 지도 --%>
-
                     <div class="region-map">
 
                         <svg viewBox="935 15 484 354"
@@ -227,7 +211,6 @@
 
 
                         <%-- 집 아이콘 --%>
-
                         <span class="region-card-icon">
 
                             <svg viewBox="0 0 100 100"
@@ -267,9 +250,7 @@
                         <span class="region-card-content">
 
                             <span class="region-card-title">
-
                                 家賃相場
-
                             </span>
 
                             <span class="region-detail">
@@ -309,7 +290,6 @@
 
 
                         <%-- 카드 아이콘 --%>
-
                         <span class="region-card-icon">
 
                             <svg viewBox="0 0 100 100"
@@ -344,9 +324,7 @@
                         <span class="region-card-content">
 
                             <span class="region-card-title">
-
                                 平均生活費
-
                             </span>
 
                             <span class="region-detail">
@@ -386,7 +364,6 @@
 
 
                         <%-- 전철 아이콘 --%>
-
                         <span class="region-card-icon">
 
                             <svg viewBox="0 0 100 100"
@@ -434,9 +411,7 @@
                         <span class="region-card-content">
 
                             <span class="region-card-title">
-
                                 交通アクセス
-
                             </span>
 
                             <span class="region-detail">
@@ -456,98 +431,84 @@
             </section>
 
 
-			<%-- =====================================
-			     홋카이도 주요 도시 선택
-			     Guide Servlet 이동
-			====================================== --%>
-			
-			<c:url var="guideUrl" value="/Guide" />
-			
-			<section class="region-prefecture">
-			
-			    <h2 class="region-section-title">
-			
-			        <span class="region-point"></span>
-			
-			        市町村から探す
-			
-			    </h2>
-			
-			
-			    <div class="region-prefecture-list">
-			
-			        <c:forTokens var="city"
-			                     items="${cityList}"
-			                     delims=",">
-			
-			            <form action="${guideUrl}"
-			                  method="post"
-			                  accept-charset="UTF-8">
-			
-			                <%-- 홋카이도 지역 전달 --%>
-			
-			                <input type="hidden"
-			                       name="prefecture"
-			                       value="北海道">
-			
-			                <%-- 선택한 도시 전달 --%>
-			
-			                <input type="hidden"
-			                       name="city"
-			                       value="${city}市">
-			
-			                <button type="submit"
-			                        class="region-prefecture-button">
-			
-			                    <c:out value="${city}" />市
-			
-			                    <span class="region-arrow"></span>
-			
-			                </button>
-			
-			            </form>
-			
-			        </c:forTokens>
-			
-			    </div>
-			
-			</section>
+            <%-- =====================================
+                 홋카이도 공통 생활 가이드
+                 Guide Servlet 이동
+            ====================================== --%>
+
+            <section class="region-prefecture">
+
+
+                <h2 class="region-section-title">
+
+                    <span class="region-point"></span>
+
+                    北海道の生活ガイド
+
+                </h2>
+
+
+                <div class="region-prefecture-list">
+
+                    <c:forEach var="prefecture"
+                               items="${prefectureList}">
+
+                        <form action="${guideUrl}"
+                              method="post"
+                              accept-charset="UTF-8">
+
+
+                            <%-- 도도부현 이름 전달 --%>
+                            <input type="hidden"
+                                   name="prefecture"
+                                   value="${prefecture}">
+
+
+                            <%-- 지역 코드 전달 --%>
+                            <input type="hidden"
+                                   name="region"
+                                   value="${regionCode}">
+
+
+                            <button type="submit"
+                                    class="region-prefecture-button">
+
+                                <c:out value="${prefecture}" />
+
+                                <span class="region-arrow"></span>
+
+                            </button>
+
+                        </form>
+
+                    </c:forEach>
+
+                </div>
+
+            </section>
 
 
             <%-- =====================================
-                 선택한 항목 표시
+                 선택한 생활 정보 항목 표시
             ====================================== --%>
 
-            <c:if test="${not empty param.category
-                       or not empty param.city}">
+            <c:if test="${not empty param.category}">
 
                 <section class="region-selection">
 
                     <c:choose>
 
                         <c:when test="${param.category eq 'rent'}">
-
                             家賃相場
-
                         </c:when>
 
                         <c:when test="${param.category eq 'cost'}">
-
                             平均生活費
-
                         </c:when>
 
                         <c:when test="${param.category eq 'traffic'}">
-
                             交通アクセス
-
                         </c:when>
-
-                        <c:otherwise>
-
-                            <c:out value="${param.city}" />
-
-                        </c:otherwise>
 
                     </c:choose>
 
@@ -562,7 +523,6 @@
 
 
         <%-- 하단 풍경 배경 --%>
-
         <div class="region-scenery">
 
             <jsp:include page="/home_scenery.jsp" />
@@ -574,10 +534,8 @@
 
 
     <%-- 공통 푸터 --%>
-
     <jsp:include page="/common_footer.jsp" />
 
 
 </body>
-
 </html>
