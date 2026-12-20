@@ -4,7 +4,7 @@
     margin: 0 auto;
     padding: 24px clamp(16px, 3vw, 32px) 32px;
     color: #17243c;
-    font: 15px/1.5 "Yu Gothic", Meiryo, sans-serif;
+    font: 15px/1.5 'Nunito', 'M PLUS Rounded 1c', sans-serif
 }
 
 .admin-page * {

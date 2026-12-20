@@ -17,6 +17,8 @@
 
     <link rel="stylesheet"
           href="<c:url value='/css/free_view.css' />">
+     <link rel="stylesheet"
+      href="${pageContext.request.contextPath}/css/community_font.css">     
 </head>
 
 <body>
@@ -553,5 +555,6 @@ async function toggleLike(button) {
 }
 
 </script>
+
 </body>
 </html>

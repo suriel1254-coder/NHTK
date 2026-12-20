@@ -23,8 +23,7 @@
 	border-bottom: 2px solid transparent;
     background: #fff;
     color: #142338;
-    font-family: "Hiragino Maru Gothic ProN", "Yu Gothic",
-                 Meiryo, sans-serif;
+   font-family: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
 }
 
 .site-header form {

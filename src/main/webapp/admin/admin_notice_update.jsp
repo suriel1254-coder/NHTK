@@ -23,7 +23,8 @@
 
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/admin_notice_write.css">
-
+	<link rel="stylesheet"
+      	  href="${pageContext.request.contextPath}/css/community_font.css">
 </head>
 
 <body>

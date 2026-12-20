@@ -4,7 +4,7 @@
     margin: 0 auto;
     padding: 24px clamp(16px, 3vw, 32px) 32px;
     color: #17243c;
-    font: 15px/1.5 "Yu Gothic", Meiryo, sans-serif;
+    font: 15px/1.5 'Nunito', 'M PLUS Rounded 1c', sans-serif;
 }
 
 .community-page * {
@@ -195,9 +195,8 @@
     white-space: nowrap;
 }
 
-.community-page .review-tag { background: #dceefa; }
-.community-page .region-tag { background: #fff5d8; }
-.community-page .free-tag   { background: #eee6fb; }
+.community-page .review-tag { background: #fbedf1; }.community-page .region-tag { background: #fff5d8; }
+.community-page .free-tag { background: #ebf5eb; }
 .community-page .kansai-tag { background: #e7f3e8; }
 
 .community-page .post-text h2 {
@@ -351,7 +350,7 @@
 
 /* 공지사항 태그 */
 .community-page .notice-tag {
-    background-color: #d8edff;
+    background-color: #bfe1f5;
     color: #214b70;
 }
 
@@ -502,3 +501,42 @@
     box-shadow: inset 0 0 0 2px #8bc6a0;
 }
 
+/* 커뮤니티 메인 전체 글씨 굵기 */
+.community-page {
+    font-weight: 500;
+}
+
+/* 메인 제목 */
+.community-page h1 {
+    font-weight: 900;
+}
+
+/* 안내 문구 및 본문 */
+.community-page p {
+    font-weight: 500;
+}
+
+/* 게시판 탭 및 버튼 */
+.community-page button,
+.community-page .board-tab {
+    font-weight: 800;
+}
+
+/* 검색 영역 */
+.community-page label,
+.community-page select,
+.community-page input {
+    font-weight: 700;
+}
+
+/* 게시글 목록 */
+.community-page .post-stats,
+.community-page .comment-count,
+.community-page .breadcrumb {
+    font-weight: 500;
+}
+/* 게시글 제목 굵기 조절 */
+.community-page .post-text h2 {
+    font-weight: 400 !important;
+    font-synthesis: none;
+}
