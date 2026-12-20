@@ -1,0 +1,1706 @@
+/* ========================================
+   1. 기본 설정
+======================================== */
+
+.checklist-body {
+    margin: 0;
+
+    background: #ffffff;
+    color: #20394f;
+
+    font-family:
+        "Zen Maru Gothic",
+        "Yu Gothic",
+        Meiryo,
+        sans-serif;
+}
+
+.check-page,
+.check-page * {
+    box-sizing: border-box;
+}
+
+.check-page {
+    width: min(92%, 1480px);
+
+    margin: 0 auto;
+
+    padding: 30px 0 80px;
+
+    font-size: clamp(14px, 1.1vw, 18px);
+}
+
+.check-page h1,
+.check-page h2,
+.check-page h3,
+.check-page p {
+    margin: 0;
+}
+
+.check-page a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.check-page button {
+    font-family: inherit;
+
+    cursor: pointer;
+}
+
+.check-page form {
+    margin: 0;
+}
+
+
+/* ========================================
+   2. 현재 위치
+======================================== */
+
+.check-breadcrumb {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 32px;
+
+    color: #627381;
+
+    font-weight: 700;
+}
+
+.check-breadcrumb button {
+    border: none;
+
+    background: transparent;
+
+    padding: 0;
+
+    font: inherit;
+    color: inherit;
+}
+
+.check-breadcrumb button:hover {
+    color: #57a5cb;
+}
+
+
+/* ========================================
+   3. 상단 소개
+======================================== */
+
+.check-hero {
+    display: flex;
+
+    align-items: center;
+
+    gap: 28px;
+
+    margin-bottom: 45px;
+}
+
+.check-hero-icon {
+    display: grid;
+    place-items: center;
+
+    width: 112px;
+    height: 112px;
+
+    flex-shrink: 0;
+
+    border: 1px solid #d6e4ca;
+    border-radius: 28px;
+
+    background: #e7f0dd;
+
+    color: #6b995b;
+}
+
+.check-hero-icon svg {
+    width: 70%;
+    height: 70%;
+
+    transform: rotate(-6deg);
+}
+
+.check-hero h1 {
+    font-size: 2.4em;
+
+    font-weight: 900;
+
+    color: #20394f;
+
+    line-height: 1.4;
+}
+
+.check-hero p {
+    margin-top: 10px;
+
+    color: #536574;
+
+    font-size: 1.08em;
+
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   4. 전체 레이아웃
+======================================== */
+
+.check-layout {
+    display: grid;
+
+    grid-template-columns: 23% minmax(0, 1fr);
+
+    gap: 30px;
+
+    align-items: start;
+}
+
+.check-content {
+    min-width: 0;
+}
+
+
+/* ========================================
+   5. 사이드바
+======================================== */
+
+.check-sidebar {
+    position: sticky;
+
+    top: 20px;
+
+    border: 1px solid #dce3e7;
+    border-radius: 22px;
+
+    padding: 20px 16px;
+
+    background: #ffffff;
+}
+
+.check-route {
+    padding: 10px 12px 23px;
+
+    border-bottom: 1px solid #e2e8eb;
+}
+
+.check-route small {
+    display: block;
+
+    color: #768895;
+
+    margin-bottom: 10px;
+}
+
+.check-route strong {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    font-size: 1.35em;
+}
+
+.check-route strong span {
+    color: #61b8e5;
+}
+
+.check-side-group {
+    padding: 20px 0;
+
+    border-bottom: 1px solid #e2e8eb;
+}
+
+.check-side-group h3,
+.check-side-guide h3 {
+    font-size: 1.15em;
+
+    font-weight: 900;
+
+    margin: 0 8px 14px;
+
+    padding-left: 12px;
+
+    border-left: 6px solid #8dc9e7;
+}
+
+.check-side-link {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px 8px;
+
+    border-radius: 12px;
+
+    font-weight: 700;
+}
+
+.check-side-link:hover {
+    background: #f0f6ea;
+}
+
+.side-number {
+    display: grid;
+
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    font-size: 0.85em;
+
+    border-radius: 50%;
+}
+
+.side-count {
+    margin-left: auto;
+
+    color: #728795;
+
+    font-size: 0.8em;
+}
+
+.check-side-guide {
+    padding-top: 22px;
+}
+
+.check-side-guide button {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    width: 100%;
+
+    padding: 14px;
+
+    background: #e8f1de;
+
+    border: 1px solid #d8e7cd;
+    border-radius: 12px;
+
+    color: #20394f;
+
+    font-size: 1em;
+    font-weight: 700;
+}
+
+.check-side-guide button:hover {
+    background: #dcebcf;
+}
+
+
+/* ========================================
+   6. 전체 진행률
+======================================== */
+
+.check-progress {
+    padding: 28px 30px;
+
+    border: 1px solid #dce8d1;
+    border-radius: 22px;
+
+    background: linear-gradient(
+        115deg,
+        #f2f7ea,
+        #edf5e5
+    );
+
+    scroll-margin-top: 20px;
+}
+
+.progress-heading {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+.progress-heading h2 {
+    font-size: 1.8em;
+
+    font-weight: 900;
+
+    color: #29465a;
+}
+
+.progress-heading p {
+    margin-top: 8px;
+
+    color: #687c6b;
+}
+
+.progress-heading strong {
+    color: #638b52;
+
+    font-size: 2.5em;
+    font-weight: 900;
+}
+
+.progress-track {
+    width: 100%;
+    height: 14px;
+
+    margin-top: 20px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border-radius: 30px;
+}
+
+.progress-fill {
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #a8d18f,
+        #76af66
+    );
+
+    border-radius: 30px;
+}
+
+.check-message,
+.check-celebration {
+    padding: 15px 20px;
+
+    margin-top: 15px;
+
+    border-radius: 14px;
+
+    background: #edf7fc;
+
+    color: #427d9c;
+
+    font-weight: 700;
+}
+
+.check-celebration {
+    background: #e4f2d9;
+
+    color: #507a43;
+}
+
+
+/* ========================================
+   7. 준비 과정
+======================================== */
+
+.check-journey {
+    margin-top: 22px;
+
+    padding: 24px;
+
+    border: 1px solid #dce6eb;
+    border-radius: 22px;
+
+    background: #ffffff;
+}
+
+.journey-heading {
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #557f96;
+
+    font-size: 0.9em;
+    font-weight: 900;
+}
+
+.journey-heading span:first-child::after {
+    content: "  ✈";
+
+    color: #80bddc;
+
+    font-size: 1.4em;
+}
+
+.journey-heading span:last-child::after {
+    content: "  ⚑";
+
+    color: #83ad6e;
+
+    font-size: 1.4em;
+}
+
+.journey-list {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+
+    margin: 28px 0;
+}
+
+.journey-list::before {
+    content: "";
+
+    position: absolute;
+
+    top: 24px;
+
+    left: 5%;
+    right: 5%;
+
+    border-top: 3px dashed #9ec4d8;
+}
+
+.journey-step {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+
+    text-align: center;
+}
+
+.journey-circle {
+    display: grid;
+
+    place-items: center;
+
+    width: 50px;
+    height: 50px;
+
+    border: 2px solid #9dbdcd;
+
+    border-radius: 50%;
+
+    color: #55788b;
+
+    font-weight: 900;
+
+    transition: transform 0.2s ease;
+}
+
+.journey-step:hover .journey-circle {
+    transform: translateY(-4px);
+}
+
+.journey-circle.done {
+    background: #8fc17b;
+
+    border-color: #73a960;
+
+    color: #ffffff;
+}
+
+.journey-step small {
+    font-size: 0.78em;
+
+    font-weight: 700;
+
+    color: #526f7e;
+}
+
+.journey-notice {
+    color: #70828c;
+
+    font-size: 0.85em;
+
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   8. 체크리스트 배치
+======================================== */
+
+.check-form {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+
+    align-items: stretch;
+}
+
+.check-section-heading {
+    grid-column: 1 / -1;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 12px;
+
+    margin-top: 40px;
+
+    margin-bottom: 4px;
+}
+
+.check-section-heading small {
+    color: #6ea8c7;
+
+    font-size: 0.78em;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+}
+
+.check-section-heading h2 {
+    font-size: 1.75em;
+
+    font-weight: 900;
+
+    margin-top: 5px;
+
+    padding-left: 14px;
+
+    border-left: 7px solid #90c8e6;
+
+    line-height: 1.4;
+}
+
+.arrival-heading h2 {
+    border-left-color: #a8ca8d;
+}
+
+.arrival-heading small {
+    color: #779f62;
+}
+
+.check-section-heading > span {
+    color: #61786e;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   9. 파스텔 색상
+======================================== */
+
+.check-page .pink {
+    background: #f9e4ec;
+
+    border-color: #eed3df;
+}
+
+.check-page .yellow {
+    background: #fcf1d5;
+
+    border-color: #efe2c0;
+}
+
+.check-page .blue {
+    background: #e1f0fa;
+
+    border-color: #cfe3f0;
+}
+
+.check-page .green {
+    background: #e6f0db;
+
+    border-color: #d7e5c9;
+}
+
+.check-page .purple {
+    background: #eee6f8;
+
+    border-color: #dfd4ed;
+}
+
+
+/* ========================================
+   10. 체크리스트 카드
+======================================== */
+
+.check-card {
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 18px;
+
+    border: 1px solid;
+
+    border-radius: 20px;
+
+    scroll-margin-top: 25px;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.check-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 6px 16px rgba(53, 77, 94, 0.08);
+}
+
+.check-card:target {
+    outline: 3px solid #91c6df;
+
+    outline-offset: 4px;
+}
+
+.check-card-top {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 15px;
+}
+
+.check-card-icon {
+    display: grid;
+
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    background: rgba(255, 255, 255, 0.78);
+
+    color: #537c91;
+
+    border-radius: 13px;
+}
+
+.check-card-icon svg {
+    display: block;
+
+    width: 27px;
+    height: 27px;
+}
+
+.check-card-count {
+    background: rgba(255, 255, 255, 0.64);
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    color: #59747e;
+
+    font-size: 0.82em;
+
+    font-weight: 700;
+}
+
+.check-card h3 {
+    color: #29465a;
+
+    font-size: 1.1em;
+
+    font-weight: 900;
+
+    line-height: 1.5;
+
+    margin-bottom: 14px;
+}
+
+
+/* ========================================
+   11. 개별 체크박스
+======================================== */
+
+.check-items {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 13px;
+
+    flex: 1;
+}
+
+.check-item {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 9px;
+
+    cursor: pointer;
+
+    line-height: 1.6;
+
+    font-size: 0.89em;
+
+    color: #3d596a;
+}
+
+.check-item input {
+    width: 19px;
+    height: 19px;
+
+    margin: 3px 0 0;
+
+    flex-shrink: 0;
+
+    accent-color: #78aa65;
+
+    cursor: pointer;
+}
+
+.check-item input:checked + span {
+    color: #637e5d;
+
+    text-decoration: line-through;
+
+    text-decoration-thickness: 1px;
+}
+
+.check-item:hover {
+    color: #1d4058;
+}
+
+
+/* ========================================
+   12. 상세 설명
+======================================== */
+
+.check-detail {
+    margin-top: 20px;
+
+    padding-top: 13px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.95);
+}
+
+.check-detail summary {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    cursor: pointer;
+
+    list-style: none;
+
+    color: #42677d;
+
+    font-size: 0.86em;
+
+    font-weight: 700;
+}
+
+.check-detail summary::-webkit-details-marker {
+    display: none;
+}
+
+.check-detail summary::after {
+    content: "›";
+
+    font-size: 1.35em;
+
+    transition: transform 0.2s ease;
+}
+
+.check-detail[open] summary::after {
+    transform: rotate(90deg);
+}
+
+.check-detail p {
+    margin-top: 12px;
+
+    padding: 12px;
+
+    background: rgba(255, 255, 255, 0.6);
+
+    border-radius: 12px;
+
+    color: #496474;
+
+    font-size: 0.84em;
+
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   13. 저장 영역
+======================================== */
+
+.check-actions {
+    grid-column: 1 / -1;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 20px 24px;
+
+    margin-top: 22px;
+
+    background: #f1f7ec;
+
+    border: 1px solid #dce8d3;
+
+    border-radius: 18px;
+}
+
+.check-actions p {
+    color: #61795c;
+
+    font-size: 0.95em;
+}
+
+.check-save {
+    padding: 15px 35px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #719e60;
+
+    color: #ffffff;
+
+    font-size: 1em;
+
+    font-weight: 700;
+
+    transition: background 0.2s ease;
+}
+
+.check-save:hover {
+    background: #5c874c;
+}
+
+
+/* ========================================
+   14. 초기화
+======================================== */
+
+.check-reset-area {
+    margin-top: 18px;
+
+    text-align: right;
+
+    color: #71818a;
+
+    font-size: 0.9em;
+}
+
+.check-reset-area summary {
+    cursor: pointer;
+}
+
+.check-reset-area p {
+    margin-top: 12px;
+}
+
+.check-reset {
+    margin-top: 10px;
+
+    padding: 9px 18px;
+
+    border: 1px solid #e7b7bd;
+
+    border-radius: 12px;
+
+    background: #fff1f3;
+
+    color: #ac5360;
+
+    font-size: 1em;
+}
+
+
+/* ========================================
+   15. 안내사항
+======================================== */
+
+.check-notice {
+    margin-top: 35px;
+
+    padding: 24px;
+
+    border-radius: 18px;
+
+    background: #f5f9fc;
+
+    border: 1px solid #e2edf4;
+
+    color: #5c7483;
+}
+
+.check-notice h3 {
+    margin-bottom: 12px;
+
+    font-size: 1.1em;
+
+    font-weight: 900;
+}
+
+.check-notice p {
+    font-size: 0.88em;
+
+    line-height: 1.9;
+}
+
+
+/* ========================================
+   16. 키보드 접근성
+======================================== */
+
+.check-page button:focus-visible,
+.check-page a:focus-visible,
+.check-page summary:focus-visible,
+.check-page input:focus-visible {
+    outline: 3px solid #539ac6;
+
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   17. 노트북 화면
+======================================== */
+
+@media screen and (max-width: 1250px) {
+
+    .check-layout {
+        grid-template-columns: 24% minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+    .check-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .check-card {
+        padding: 20px;
+    }
+
+}
+
+
+/* ========================================
+   18. 태블릿
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    .check-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .check-sidebar {
+        position: static;
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 15px;
+    }
+
+    .check-route,
+    .check-side-guide {
+        grid-column: 1 / -1;
+    }
+
+    .check-hero-icon {
+        width: 90px;
+        height: 90px;
+    }
+
+    .check-hero h1 {
+        font-size: 2em;
+    }
+
+    .journey-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        gap: 20px 5px;
+    }
+
+    .journey-list::before {
+        display: none;
+    }
+
+}
+
+
+/* ========================================
+   19. 모바일
+======================================== */
+
+@media screen and (max-width: 550px) {
+
+    .check-page {
+        width: 92%;
+
+        padding-top: 18px;
+    }
+
+    .check-hero {
+        gap: 14px;
+
+        margin-bottom: 25px;
+    }
+
+    .check-hero-icon {
+        width: 65px;
+        height: 65px;
+
+        border-radius: 18px;
+    }
+
+    .check-hero h1 {
+        font-size: 1.55em;
+    }
+
+    .check-hero p {
+        font-size: 0.9em;
+    }
+
+    .check-sidebar {
+        display: block;
+    }
+
+    .check-progress {
+        padding: 20px 15px;
+    }
+
+    .progress-heading h2 {
+        font-size: 1.2em;
+    }
+
+    .progress-heading strong {
+        font-size: 1.7em;
+    }
+
+    .check-form {
+        grid-template-columns: 1fr;
+    }
+
+    .check-section-heading h2 {
+        font-size: 1.3em;
+    }
+
+    .check-section-heading > span {
+        font-size: 0.85em;
+    }
+
+    .journey-circle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .check-journey {
+        padding: 16px;
+    }
+
+    .check-actions {
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+    .check-save {
+        width: 100%;
+    }
+
+    .check-card:hover {
+        transform: none;
+    }
+
+}
+
+/* ========================================
+   20. 사이드바 회원정보
+======================================== */
+
+.check-user-box {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    margin-top: 18px;
+
+    padding: 18px;
+
+    background: #f0f6eb;
+
+    border: 1px solid #dce9d2;
+
+    border-radius: 16px;
+}
+
+.check-user-box small {
+    color: #78916e;
+
+    font-size: 0.82em;
+
+    font-weight: 700;
+}
+
+.check-user-box strong {
+    color: #29465a;
+
+    font-size: 1.15em;
+
+    font-weight: 900;
+
+    overflow-wrap: anywhere;
+}
+
+.check-user-box p {
+    color: #65875a;
+
+    font-size: 0.86em;
+}
+
+
+/* ========================================
+   21. 로그인 회원 저장 안내
+======================================== */
+
+.check-account-notice {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 20px 26px;
+
+    margin-bottom: 20px;
+
+    background: #f0f7fc;
+
+    border: 1px solid #d4e8f5;
+
+    border-radius: 18px;
+}
+
+.check-account-notice strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #294c64;
+
+    font-size: 1.12em;
+
+    font-weight: 900;
+}
+
+.check-account-notice p {
+    color: #59798c;
+
+    font-size: 0.9em;
+
+    line-height: 1.6;
+}
+
+.check-account-badge {
+    flex-shrink: 0;
+
+    padding: 9px 18px;
+
+    background: #ffffff;
+
+    border: 1px solid #c6e0ed;
+
+    border-radius: 30px;
+
+    color: #4788a9;
+
+    font-size: 0.85em;
+
+    font-weight: 700;
+}
+
+
+/* ========================================
+   22. 비회원 로그인 안내
+======================================== */
+
+.check-guest-notice {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 20px 26px;
+
+    margin-bottom: 20px;
+
+    background: #fff8e9;
+
+    border: 1px solid #f0e2bd;
+
+    border-radius: 18px;
+}
+
+.check-guest-notice strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #72572e;
+
+    font-size: 1.12em;
+
+    font-weight: 900;
+}
+
+.check-guest-notice p {
+    color: #816d4d;
+
+    font-size: 0.9em;
+
+    line-height: 1.6;
+}
+
+.check-login-button {
+    min-width: 120px;
+
+    padding: 11px 22px;
+
+    background: #ffffff;
+
+    border: 1px solid #e6c88a;
+
+    border-radius: 25px;
+
+    color: #997233;
+
+    font-size: 1em;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    transition: background-color 0.2s ease;
+}
+
+.check-login-button:hover {
+    background: #f9eccf;
+}
+
+
+/* ========================================
+   23. 데이터베이스 오류 메시지
+======================================== */
+
+.check-error {
+    padding: 18px 22px;
+
+    margin-bottom: 20px;
+
+    background: #fff0f1;
+
+    border: 1px solid #efc9ce;
+
+    border-radius: 16px;
+
+    color: #b34f5e;
+
+    line-height: 1.7;
+
+    font-weight: 700;
+}
+
+
+/* ========================================
+   24. 회원 영역 반응형
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    .check-user-box {
+        grid-column: 1 / -1;
+
+        margin-top: 0;
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    .check-account-notice,
+    .check-guest-notice {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 18px;
+
+        gap: 15px;
+    }
+
+    .check-guest-notice form {
+        width: 100%;
+    }
+
+    .check-login-button {
+        width: 100%;
+    }
+
+}
+
+/* ========================================
+   25. 실시간 진행률 애니메이션
+======================================== */
+
+.check-page .progress-fill {
+    transition: width 0.4s ease;
+
+    background: linear-gradient(
+        90deg,
+        #b3d9a0,
+        #94c87d,
+        #76af66
+    );
+}
+
+.check-page .progress-heading strong {
+    font-variant-numeric: tabular-nums;
+
+    transition: color 0.3s ease;
+}
+
+
+/* ========================================
+   26. 체크박스 선택 효과
+======================================== */
+
+.check-page .check-item {
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.check-page .check-item input {
+    accent-color: #76aa63;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease;
+}
+
+.check-page .check-item input:hover {
+    transform: scale(1.12);
+}
+
+.check-page .check-item input:checked + span {
+    color: #608653;
+
+    text-decoration: line-through;
+
+    text-decoration-color: #87b476;
+
+    text-decoration-thickness: 1.5px;
+}
+
+
+/* ========================================
+   27. 상단 준비 과정 완료 효과
+======================================== */
+
+.check-page .journey-circle {
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.check-page .journey-circle.done {
+    background: #8cbc77;
+
+    border-color: #75a861;
+
+    color: #ffffff;
+
+    box-shadow: 0 3px 8px rgba(
+        107, 155, 86, 0.2
+    );
+
+    font-size: 1.15em;
+
+    font-weight: 900;
+}
+
+
+/* ========================================
+   28. 자동 저장 상태 영역
+======================================== */
+
+.check-page .check-actions {
+    background: #f1f7ec;
+
+    border: 1px solid #dce8d3;
+}
+
+.check-page .check-save {
+    min-width: 160px;
+
+    text-align: center;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.check-page .check-save:disabled {
+    background: #dcebd3;
+
+    color: #527745;
+
+    border: 1px solid #c7dfba;
+
+    cursor: default;
+
+    opacity: 1;
+}
+
+.check-page .check-save:enabled {
+    background: #719e60;
+
+    color: #ffffff;
+
+    cursor: pointer;
+}
+
+.check-page .check-save:enabled:hover {
+    background: #5e884d;
+}
+
+
+/* ========================================
+   29. 자동 저장 메시지
+======================================== */
+
+.check-page .check-message {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 14px;
+
+    padding: 13px 20px;
+
+    background: #f3f8ef;
+
+    border: 1px solid #dfebd8;
+
+    border-radius: 14px;
+
+    color: #628653;
+
+    font-size: 0.92em;
+
+    font-weight: 700;
+}
+
+.check-page .check-message::before {
+    content: "";
+
+    display: block;
+
+    width: 9px;
+    height: 9px;
+
+    flex-shrink: 0;
+
+    background: #86b872;
+
+    border-radius: 50%;
+}
+
+
+/* ========================================
+   30. 자동 저장 실패
+======================================== */
+
+.check-page .check-message.save-error {
+    background: #fff0f2;
+
+    border-color: #efd0d6;
+
+    color: #b44d60;
+}
+
+.check-page .check-message.save-error::before {
+    background: #db8291;
+}
+
+.check-page .check-actions p.save-error {
+    color: #b44d60;
+}
+
+
+/* ========================================
+   31. 전체 완료 축하 메시지
+======================================== */
+
+.check-page .check-celebration {
+    padding: 22px;
+
+    margin-top: 18px;
+
+    background: linear-gradient(
+        110deg,
+        #e3f2d9,
+        #f2f8e9
+    );
+
+    border: 1px solid #cce4bc;
+
+    border-radius: 18px;
+
+    color: #527d42;
+
+    font-size: 1.08em;
+
+    font-weight: 900;
+
+    text-align: center;
+
+    line-height: 1.8;
+}
+
+.check-page .check-celebration[hidden] {
+    display: none;
+}
+
+.check-page .check-celebration:not([hidden]) {
+    animation: checklistComplete 0.5s ease;
+}
+
+.check-page .check-celebration::before {
+    content: "✦";
+
+    margin-right: 10px;
+
+    color: #8bb86e;
+}
+
+.check-page .check-celebration::after {
+    content: "✦";
+
+    margin-left: 10px;
+
+    color: #8bb86e;
+}
+
+@keyframes checklistComplete {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   32. 사이드바 완료 개수
+======================================== */
+
+.check-page .side-count {
+    font-variant-numeric: tabular-nums;
+
+    transition: color 0.2s ease;
+}
+
+.check-page .check-card-count {
+    font-variant-numeric: tabular-nums;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+
+/* ========================================
+   33. 모바일
+======================================== */
+
+@media screen and (max-width: 550px) {
+
+    .check-page .check-save {
+        width: 100%;
+
+        min-width: 0;
+    }
+
+    .check-page .check-message {
+        padding: 12px 15px;
+
+        font-size: 0.87em;
+    }
+
+    .check-page .check-celebration {
+        padding: 16px;
+
+        font-size: 0.95em;
+    }
+
+}
+
+
+/* ========================================
+   34. 애니메이션 최소화 설정
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .check-page .progress-fill,
+    .check-page .journey-circle,
+    .check-page .check-item input {
+        transition: none;
+    }
+
+    .check-page .check-celebration:not([hidden]) {
+        animation: none;
+    }
+
+}

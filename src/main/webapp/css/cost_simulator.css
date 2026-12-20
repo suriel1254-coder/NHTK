@@ -1,0 +1,915 @@
+/* ========================================
+   1. 기본 설정
+======================================== */
+
+.sim-body {
+    margin: 0;
+
+    background: #fff;
+
+    color: #20394f;
+
+    font-family:
+        "Zen Maru Gothic",
+        "Yu Gothic",
+        Meiryo,
+        sans-serif;
+}
+
+.sim-page,
+.sim-page * {
+    box-sizing: border-box;
+}
+
+.sim-page {
+    width: min(92%, 1480px);
+
+    margin: 0 auto;
+
+    padding: 30px 0 80px;
+
+    font-size: clamp(14px, 1.1vw, 18px);
+}
+
+.sim-page h1,
+.sim-page h2,
+.sim-page h3,
+.sim-page p,
+.sim-page form {
+    margin: 0;
+}
+
+.sim-page button,
+.sim-page input {
+    font-family: inherit;
+}
+
+.sim-page button {
+    cursor: pointer;
+}
+
+
+/* ========================================
+   2. 현재 위치
+======================================== */
+
+.sim-breadcrumb {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 30px;
+
+    color: #637482;
+
+    font-weight: 700;
+}
+
+.sim-breadcrumb button {
+    border: none;
+
+    background: transparent;
+
+    padding: 0;
+
+    color: inherit;
+
+    font: inherit;
+}
+
+.sim-breadcrumb button:hover {
+    color: #57a5cb;
+}
+
+
+/* ========================================
+   3. 상단 타이틀
+======================================== */
+
+.sim-hero {
+    display: flex;
+
+    align-items: center;
+
+    gap: 28px;
+
+    margin-bottom: 35px;
+}
+
+.sim-hero-icon {
+    display: grid;
+
+    place-items: center;
+
+    width: 112px;
+    height: 112px;
+
+    flex-shrink: 0;
+
+    background: #fff3d8;
+
+    border: 1px solid #f0dfb9;
+
+    border-radius: 28px;
+
+    color: #b48a42;
+}
+
+.sim-hero-icon svg {
+    width: 75%;
+    height: 75%;
+
+    transform: rotate(-5deg);
+}
+
+.sim-hero h1 {
+    font-size: 2.4em;
+
+    font-weight: 900;
+
+    line-height: 1.4;
+}
+
+.sim-hero p {
+    margin-top: 10px;
+
+    color: #607381;
+
+    line-height: 1.8;
+
+    font-size: 1.05em;
+}
+
+
+/* ========================================
+   4. 회원 안내
+======================================== */
+
+.sim-user {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+
+    padding: 20px 25px;
+
+    border: 1px solid #d7e9f5;
+
+    border-radius: 18px;
+
+    background: #f0f8fd;
+}
+
+.sim-user strong {
+    font-size: 1.1em;
+
+    font-weight: 900;
+}
+
+.sim-user p {
+    color: #61798a;
+
+    font-size: 0.9em;
+
+    margin-top: 5px;
+}
+
+.sim-user > span {
+    color: #527b95;
+
+    font-size: 0.9em;
+}
+
+.sim-user.guest {
+    background: #fff9ec;
+
+    border-color: #f0e3c5;
+}
+
+.sim-user button,
+.sim-error button {
+    padding: 10px 25px;
+
+    background: white;
+
+    border: 1px solid #e6ca8c;
+
+    border-radius: 25px;
+
+    color: #926c2f;
+
+    font-size: 1em;
+
+    font-weight: 700;
+}
+
+
+/* ========================================
+   5. 전체 레이아웃
+======================================== */
+
+.sim-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.92fr)
+        minmax(0, 1.48fr);
+
+    align-items: start;
+
+    gap: 26px;
+}
+
+.sim-form,
+.sim-result {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   6. 공통 패널
+======================================== */
+
+.sim-panel {
+    padding: 25px;
+
+    border: 1px solid #dce5eb;
+
+    border-radius: 22px;
+
+    background: #ffffff;
+}
+
+.sim-panel h2 {
+    margin-bottom: 20px;
+
+    padding-left: 13px;
+
+    border-left: 7px solid #efc46f;
+
+    font-size: 1.4em;
+
+    font-weight: 900;
+
+    line-height: 1.4;
+}
+
+
+/* ========================================
+   7. 금액 입력 영역
+======================================== */
+
+.sim-input-row {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    min-height: 58px;
+
+    border-bottom: 1px solid #edf0f3;
+
+    font-weight: 700;
+}
+
+.sim-input-row:last-child {
+    border-bottom: none;
+}
+
+.sim-input-label {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.sim-input-label i {
+    width: 12px;
+    height: 12px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+}
+
+.sim-input-box {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    width: 48%;
+
+    padding: 8px 12px;
+
+    background: #f7f9fb;
+
+    border: 1px solid #e0e7ed;
+
+    border-radius: 12px;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.sim-input-box:focus-within {
+    border-color: #e4b85f;
+
+    background: #fffcf3;
+}
+
+.sim-input-box input {
+    width: 100%;
+
+    min-width: 0;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    font-size: 1em;
+
+    font-weight: 700;
+
+    text-align: right;
+
+    color: #20394f;
+}
+
+.sim-input-box span {
+    color: #768695;
+
+    font-size: 0.9em;
+}
+
+.sim-input-box input::-webkit-inner-spin-button,
+.sim-input-box input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+
+    margin: 0;
+}
+
+
+/* ========================================
+   8. 월간 생활비 요약
+======================================== */
+
+.sim-summary {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 30px;
+
+    border: 1px solid #f0dfb7;
+
+    border-radius: 22px;
+
+    background: linear-gradient(
+        115deg,
+        #fff9eb,
+        #fff0cb
+    );
+}
+
+.sim-summary small {
+    color: #ad843d;
+
+    font-size: 0.8em;
+
+    font-weight: 900;
+
+    letter-spacing: 1.5px;
+}
+
+.sim-summary h2 {
+    margin-top: 7px;
+
+    font-size: 1.5em;
+
+    font-weight: 900;
+}
+
+.sim-summary > div:first-child > strong {
+    display: block;
+
+    margin-top: 10px;
+
+    color: #a77b31;
+
+    font-size: clamp(25px, 3vw, 46px);
+
+    font-weight: 900;
+}
+
+.sim-ratio {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 18px 23px;
+
+    background: rgba(255, 255, 255, 0.7);
+
+    border-radius: 18px;
+}
+
+.sim-ratio span {
+    color: #927544;
+
+    font-size: 0.9em;
+}
+
+.sim-ratio strong {
+    color: #a47a35;
+
+    font-size: 1.7em;
+
+    font-weight: 900;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   9. 계산 결과 카드
+======================================== */
+
+.sim-result-cards {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.sim-mini {
+    padding: 22px 16px;
+
+    border: 1px solid;
+
+    border-radius: 19px;
+}
+
+.sim-mini h3 {
+    font-size: 0.95em;
+
+    color: #526878;
+
+    font-weight: 700;
+}
+
+.sim-mini strong {
+    display: block;
+
+    margin-top: 12px;
+
+    font-size: clamp(17px, 1.6vw, 26px);
+
+    font-weight: 900;
+
+    overflow-wrap: anywhere;
+}
+
+.sim-mini.blue {
+    background: #e7f3fc;
+
+    border-color: #d1e7f7;
+}
+
+.sim-mini.green {
+    background: #edf5e5;
+
+    border-color: #dae9cf;
+}
+
+.sim-mini.purple {
+    background: #f2edfa;
+
+    border-color: #e4dbf3;
+}
+
+
+/* ========================================
+   10. 실시간 도넛 그래프
+======================================== */
+
+.sim-chart-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.1fr);
+
+    gap: 30px;
+
+    align-items: center;
+}
+
+.sim-ring {
+    display: grid;
+
+    place-items: center;
+
+    width: min(100%, 290px);
+
+    aspect-ratio: 1 / 1;
+
+    margin: 0 auto;
+
+    background: #edf3f7;
+
+    border-radius: 50%;
+}
+
+.sim-ring-center {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 65%;
+    height: 65%;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: #526e80;
+}
+
+.sim-ring-center span {
+    font-size: 0.95em;
+}
+
+.sim-ring-center strong {
+    margin-top: 3px;
+
+    font-size: 1.65em;
+
+    font-weight: 900;
+}
+
+
+/* ========================================
+   11. 항목별 지출 비율
+======================================== */
+
+.sim-lines {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.sim-line-title {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin-bottom: 6px;
+
+    font-size: 0.88em;
+}
+
+.sim-line-title b {
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.sim-bar {
+    height: 9px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: #f0f3f6;
+}
+
+.sim-bar i {
+    display: block;
+
+    width: 0;
+    height: 100%;
+
+    border-radius: 20px;
+
+    transition: width 0.35s ease;
+}
+
+
+/* ========================================
+   12. 저장 및 복원 버튼
+======================================== */
+
+.sim-buttons {
+    display: flex;
+
+    gap: 12px;
+}
+
+.sim-buttons button {
+    flex: 1;
+
+    min-height: 52px;
+
+    padding: 12px;
+
+    border-radius: 15px;
+
+    font-size: 1em;
+
+    font-weight: 900;
+
+    transition: background-color 0.2s ease;
+}
+
+.sim-reset {
+    background: #ffffff;
+
+    border: 1px solid #d5e0e8;
+
+    color: #607789;
+}
+
+.sim-reset:hover {
+    background: #f0f6fa;
+}
+
+.sim-save {
+    background: #f4ce84;
+
+    border: 1px solid #e9bd69;
+
+    color: #624815;
+}
+
+.sim-save:hover {
+    background: #edbe66;
+}
+
+.sim-edit-state {
+    color: #8e7547;
+
+    font-size: 0.85em;
+
+    text-align: center;
+}
+
+
+/* ========================================
+   13. 실시간 분석 결과
+======================================== */
+
+.sim-status {
+    padding: 22px;
+
+    background: #edf6e7;
+
+    border: 1px solid #d5e8c8;
+
+    border-radius: 17px;
+
+    color: #52794a;
+
+    font-size: 1.05em;
+
+    font-weight: 700;
+
+    line-height: 1.7;
+}
+
+.sim-status.warn {
+    background: #fff0f3;
+
+    border-color: #f1d3dc;
+
+    color: #b45670;
+}
+
+
+/* ========================================
+   14. 안내사항
+======================================== */
+
+.sim-notice {
+    padding: 22px;
+
+    background: #f5f9fc;
+
+    border: 1px solid #e0edf5;
+
+    border-radius: 17px;
+
+    color: #5e7586;
+}
+
+.sim-notice h3 {
+    margin-bottom: 10px;
+
+    font-size: 1em;
+}
+
+.sim-notice p {
+    font-size: 0.87em;
+
+    line-height: 1.9;
+}
+
+
+/* ========================================
+   15. 저장 결과
+======================================== */
+
+.sim-message,
+.sim-error {
+    padding: 18px 22px;
+
+    margin-bottom: 22px;
+
+    border-radius: 15px;
+
+    font-weight: 700;
+}
+
+.sim-message {
+    background: #edf7e6;
+
+    color: #537e46;
+
+    border: 1px solid #d6e8cc;
+}
+
+.sim-error {
+    background: #fff0f2;
+
+    color: #b45164;
+
+    border: 1px solid #f0cdd5;
+}
+
+.sim-error form {
+    margin-top: 12px;
+}
+
+
+/* ========================================
+   16. 반응형
+======================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .sim-layout {
+        grid-template-columns: 1fr 1.2fr;
+
+        gap: 18px;
+    }
+
+    .sim-chart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sim-ring {
+        max-width: 230px;
+    }
+
+    .sim-panel {
+        padding: 18px;
+    }
+
+}
+
+@media screen and (max-width: 850px) {
+
+    .sim-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sim-hero h1 {
+        font-size: 1.9em;
+    }
+
+    .sim-hero-icon {
+        width: 85px;
+        height: 85px;
+    }
+
+    .sim-chart-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .sim-user {
+        flex-wrap: wrap;
+    }
+
+}
+
+@media screen and (max-width: 550px) {
+
+    .sim-page {
+        width: 92%;
+
+        padding-top: 18px;
+    }
+
+    .sim-hero {
+        gap: 14px;
+    }
+
+    .sim-hero h1 {
+        font-size: 1.45em;
+    }
+
+    .sim-hero-icon {
+        width: 62px;
+        height: 62px;
+
+        border-radius: 16px;
+    }
+
+    .sim-hero p {
+        font-size: 0.9em;
+    }
+
+    .sim-summary {
+        padding: 18px;
+
+        flex-wrap: wrap;
+    }
+
+    .sim-ratio {
+        padding: 12px;
+    }
+
+    .sim-result-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .sim-mini {
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 10px;
+
+        padding: 18px;
+    }
+
+    .sim-mini strong {
+        margin-top: 0;
+    }
+
+    .sim-chart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sim-input-box {
+        width: 50%;
+    }
+
+    .sim-user {
+        padding: 16px;
+    }
+
+}

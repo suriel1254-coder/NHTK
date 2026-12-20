@@ -11,7 +11,7 @@
 
 <c:url var="regionUrl" value="/Region" />
 
-<c:url var="costUrl" value="/Cost" />
+<c:url var="costUrl" value="/CostSimulator" />
 
 <c:url var="checklistUrl" value="/Checklist" />
 
