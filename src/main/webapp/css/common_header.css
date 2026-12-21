@@ -126,3 +126,64 @@
 body {
     overflow-x: hidden;
 }
+
+
+/* ========================================
+   인덱스 시안의 네이비 아이콘 (CSS 내장 이미지)
+   JSP 수정 및 추가 이미지 파일 불필요
+======================================== */
+
+/* 기존 Index 지도 링크 및 새 RegionList 경로를 모두 지원 */
+.site-header .header-menu > .header-button:is(
+    [formaction*="/RegionList"],
+    [formaction*="#region-map"],
+    [formaction*="/CostServlet"],
+    [formaction*="/community" i]
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .38em;
+}
+
+.site-header .header-menu > .header-button:is(
+    [formaction*="/RegionList"],
+    [formaction*="#region-map"],
+    [formaction*="/CostServlet"],
+    [formaction*="/community" i]
+)::before {
+    content: "";
+    display: block;
+    flex: 0 0 auto;
+    height: 1.36em;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+}
+
+/* 地域ガイド — 지도 위치 핀 */
+.site-header .header-menu > .header-button:is(
+    [formaction*="/RegionList"],
+    [formaction*="#region-map"]
+)::before {
+    width: 1.14em;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB0AAAAjCAYAAABo4wHSAAAEPklEQVR42u2Xf4gVVRTHP73nK4ZSd1JGsxRxh9W8xYabBSuGS8VIlBQpRrRgEv0uS2gjMfzjGRIS6RJsZRHUUrkEgvZHdxW0VUTBEDZvFjS5u5ZJs3afrbazRrv9cxaG2Xlv31r9VRce897cc8/3fs8593vug//KuGKiC1wV1AEekAcuAt9Zowf+cVBXBQuBB4FGAZwOOAJqgaPAQWv0x38b1FXBNcB6YI2AXV3BfBg4ArRao3deFqirgnnAu8AdQAHoAT4CeoFfBOQqYb0EaAJmA+eADqDFGn0hy/ekMoAK2A3MA84DbwDt1uhTZex3AnOBtcAzwFPAtcBDVTF1VTAH2C+AJ4DXrNGfZti51mib8b4Z+EAK7X1r9GNpm3z6heP57wBLgVPAo9boL8RZjeP5V8ZROAQQR2GcApscR+GlOAq7Hc8PgQeAWxzP/yGOwu6yTF0V3Cdh/QN4yRq9PYPJAqAOmAz8DHxrjT6TYVcENgKngdus0WdH53Ip2yfkeVSKJu3oEeBD4BOgHdgD7HZVsCIjdW3ASSmuNcmJXCqXC4A/gT3W6F9TgE8DbwOLgeOAFqYNQJurglVJe2E/enSaMkGB+UAtUAK6UoD1wONyTrcAzcBKYJWkYxZQdFVQm2J7EBgClKuCmqwjM0ue/VJEyXEXUA8cskZvSLw/7qpgHTBHNr0MCBPz30vkpoj/UpppQQwGRN6SoxYYBLrTibNG9wBGZHF6avoi8BMwIp8x4e2XIzQjQ0n6ZVN1Io3J0M8WiRzOiNAIUCNkLmSBnpbJaa4KGlKL98vcDODJBGCNqE8T8A3QmVpXJ+wt8FtWTiPgDDBT9ParZO5Eh58DXnZVMFPYLwWWi9OiNbqUAq0XLQit0efHMLVG9wmjglRlMm8lYBPwpgC8ABSFYSew1hrdkXFWV8vzQCVFWilnaxC43xq9L0Mg7gaURKkPOCIbTts1ytEbFEU6Wa7L7JVQNgCvAPsyqnWv2I03XpXC7EoCjpFBifsO+bnYVcE9ZRr76PcpZVrdvcCdkorWalrbNGCXFMlhICjXjJMdBshbo0uuCqYCh4CbAG2NXp62z2WE75wUzSW5E20dL47W6IFE5bYI4IAUHuP2U+mVPY7n56Q6b3Q838ZReKyKC9wSSU8OeN0a/V7VoAL8peP5t8quFzmefyyOwt4KgHOBzwEXOGyNbi5nmxtn8+tEV68D3nJVcH0F21YR/hPAi5Wc5itNxlFoHc//GlghF6+Fjud3xlH4e7KCHc/fDjwMnAWet0YfcFUwdfRqMyFQAe5zPL9X+qcP5OIo7EzcqbYAz8rPDdbodlk3dFlME8DG8fxhKaxGx/MLjuf/6Hj+RgnlELDNGr25Gn9VgQpwl+P5NwCLgNuBmyWkI0CbNXr9v/kH6jPJcUFebbVGt0zER36ioHEUdjieP0la2w5rdJH/R5nxF5fwh1FRVK/SAAAAAElFTkSuQmCC");
+}
+
+/* 生活費 — 쌓인 동전 */
+.site-header .header-menu > .header-button[formaction*="/CostServlet"]::before {
+    width: 1.45em;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAAAjCAYAAAATx8MeAAAEx0lEQVR42u2YXYhWRRzGf9uu9uGuOtqulkkbq/YxaLZaZpayRYyVYtE3QmVGQURYd11EkdAHdFNdmCAWiF6EFykuMilhRlGmoq7Tmvn5irrumqOuxdaubjfPC9PxYPu+bdGFA4ez55z3zDzz/J//8/+fhYvjfzyMddUXel7RDwvUAZOB64B6oBq4IbPGbuAosAXYHoM/+K+AMtY1AQ8C9wJjgao+vnoK+BJYGYNf0W+gjHWLgGeBgbr1BxCAHUAHcDzzyiigFrhJR3EDPwCLYvCf/CNQxrq1wExd7gBWAl8AR2Lwhy7w3hCgDhgK3Ak8DEwDeoBnYvDLywJlrJsHLNXlW8CnMfj9ZbI9GlgIPA10Ag0x+I5yQDUD9wM7Y/Dj+ykTzwCDgKYY/AaAS0qc43RxLmNdfc4Cg411g0sANA44qctzxftVJYI6kwh3nbHu/Rj84uLDGPzpPoJplJ5e1FwAveWCSscY4GNj3SuAV/btBbqArOCvBkYD4+VhU4FrEjAVadTKBfUjsAx4FbheB8BZ4Ffgl0yG10o3xdEDLNccSwRwYLmgihR3xeDflfAnAncAN8vVz4mVFFQH0A78DLQCa2Lw6xXKYrJ19QmUsW5IDP5UcqtD58HSUAvQAiwz1g0DrgQGyIt6xdw54Hel/fEYfKfmHgO8lGiqp0+gMoBQaHqAEdLSfqAQg98agz8BnPibTV5rrJstZucBVySPq3LNM2XGWDdZGTIGmARUAhOAyzJrtYnBINaOKUS7gSHAFIV2InB7kWVgnzT1MmCAaTH4b3PN01h3FzAfmAUMz+ipUyDQRFVapDLHz7YAvwHjFFaAwwIbgM9j8FuNdQVpcHoM/uvzwmesmwt8kIBpAdYD3wMFtR+XKpN6E7YblEHTxcZIoAnYI92cVpFuTyVhrHsh0dT5BdlYNwnYrMs9wNvANzH43SU49FBgGPC46loFMCsGv1bPhwM1At4EPJf404wY/MYsU0/ofAiYG4PfVKp5xeBPqmy8o5r2IbDKWLdSYEYqlMUStU2GWqlMJVv7Jui8txxAxro6Y11tAvAjYKcs4klpdLIA7RIJ85OaNyjPEo7qPMlY9yawNAZfKIGl9gTgVIG4UbcWA1/JtduA1hh8wVh3n0CTJNBfQBWb+RrgDeARY90qYANwADiWV3DVFVQDI6SVqcCcJPUBlsTgNyfv1BjrHlJPhhrFQp7QVwOzZYhBO0376r3AQRlop/yqGrhcGXRLBu9GZSMS/XYlwa3yvUY92w48FYPfkcdUt87rY/DPG+seUNt6j8TYmEyUN7pV23YBK+RHn6kreD0v4jLPRTH4XeRZe1J7hkojzUCzWKxXsR0lDWRdvaD6diAGvydh3yRmekSZ2Qp8B2yOwW/N211VplwUhT4nBr8qEfEB6aqUbHxUOkNZtqmviZNqagawTky0AQvEQKv8py9AhqkazAReA67Sx+fEUjaULcjzgfeSMnNE32YtSoDD0k53Zp6ROm6TkItN335gQQx+ddmgknIzD3hMHWN29Kghq1T4B+T8pl2sL4zB/1SqEVdcIBRTgLvVcjTIcY1sIG1tz6rYdgCbVLy3lVMVSvoYNdaNVW9Uq+w8K8a69fcxYF8MPl78n9J/Of4ECUecZl7YugUAAAAASUVORK5CYII=");
+}
+
+/* コミュニティー — 사람 두 명 */
+.site-header .header-menu > .header-button[formaction*="/community" i]::before {
+    width: 1.58em;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAcCAYAAAAX4C3rAAAER0lEQVR42u2Ya2xURRTHf608emMLHakXH9iKXFEZxZCgjR9KDRonjYk1pomPGInxSYxEEr9oYgyJhuArVFRAk36QAtrYoIaoE40JIl9aIqBOEOSKPHzgbTstBbldrPHL2WRTuttli+IHJrmZ3dk5d/5n5n/+58zCufY/aUqbWqWN/q/WKztNcHcCtwOXArOADHAY2AZ0eGf3nlWgSpvpQCtwE1Arw38B5fIAfA+84Z1de1aAKm1C4AOgQYbagQ6gB5gCXAc8BkTAAPCCd/aVUd4zG2gCNHAB8CvwDfCpd/bImQD6DvAwcBJ4AnjPOzs4Yk4EPAc8IDt9j3e2U36rBJYAjwJ1oyyxDVjtnV1fCMd5Y4CcB6wBhoFl3tmVaRJnRs5Lk7gvCCMHXCM7q9MkfgsgCKP7hTbVsuNrgI3ATuB8oB64Iwijg2kS78qHpXyMDW2QXd/pnX2x0ETv7I/Acvk6W2lzm3y+RPoDwCLv7FLv7Ove2WeFCm3ABOBloUdJQOdK/12RnO8GfgAmAlfL2N/Sr/POfjTCuT+ApcBu4EKgpVSgWWoMFQm0AvhzBMBAZKwtz0kcBbIOzCkV6O7c45PAKNSqgSvl837pa4ETQK/SZmoeu5PSD5cKdLv0TUqbZu/ssTzylW2LgSqgF/hagEXAVGCud3Ygzzr10ielAu0C3hXOPaO0mT8C5BThGUqbp4RvAC8JqArRTIBleZSlCVgoznWWJE9pEmeCMNoFNALzgQVBGJUFYeSDMCoDhoMwmhGE0dPA8/K+zcDyNIkH0yQ+HoTRAhH5y4MwmhyEUVdW4pQ2DcA6cWijd3b1eFPoTOBt4HoZ+hb4BZgkeX8eUAl0emdbxKbKOzuotKkD3pQaoR/YAjihQyNwBbDBO/tIIQwTigDZCFwrXgcC6JZRpmaAaUqbZsB5Z/flKMEQMCjgmuUhh5cVSptbvbNflLSjSpvHgQeBG2XoN+AneflxYDJwDLhMslJW3L8EVsmcVcBVMj4gO3pUnL5Igm26ONMutcLPRQFV2lQJ+bPBsU+41A3EQI93tk8ivkooUCe5/l6xOSKyM0PsNwObgD1AKkBr5Ohb5AmAz4EnvbN7igHaKoUEwGtAu3d2R5F8XgwsEskZkmi+WVJsIbuHgFeFHh3e2bsLRr3S5j5ghTix1ju7JE3i34utG9Mk3h6EUZek35lAH2DTJD6ktKkJwqg8CKNJaRJnlDaVWQVIk3hHEEYHgLuAOUEY9aRJ3D3qjkqEfiyLfAU0e2f7S7yqNADvAxcDn3lnm4q0+1CC7bAkCT+a4N8gIE8An3hn+5U200oB6p3dCmSr/YVKm1lFmmYrsBrAnJKZlDbVAhSpvjfIgr3juEGsl4CamHNDGKvtBQ6KrNWfAlSOOFv57PfOHhrvPUe0NBGKqSJtfE5ZOZBP8LfK/ajtDN7LVsi9astp2LSKFK4898fEv9X+AX4LezFDC/ILAAAAAElFTkSuQmCC");
+}
+
+/* 추가 아이콘 너비 때문에 좁은 화면에서 헤더가 넘치지 않도록 */
+@media (max-width: 1000px) {
+    .site-header nav { min-width: 0; }
+    .site-header .header-menu { flex-wrap: wrap; }
+}
