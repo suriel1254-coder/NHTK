@@ -15,7 +15,7 @@
 
 <c:url var="checklistUrl" value="/Checklist" />
 
-<c:url var="communityUrl" value="/Community" />
+<c:url var="communityUrl" value="/community" />
 
 
 <%-- 인덱스 시안 이미지 --%>
