@@ -710,3 +710,54 @@
     margin: 0;
     padding: 0;
 }
+/* ========================================
+   커뮤니티 전체 페이지 크기 통일
+======================================== */
+
+@media (min-width: 900px) {
+
+    /* 상세, 작성, 수정, 관리자 페이지 */
+    body main:not(.community-page) {
+        box-sizing: border-box;
+        width: min(100%, 1220px) !important;
+        max-width: 1220px !important;
+        margin: 0 auto;
+        padding: 32px 32px 80px;
+        font-size: 17px;
+    }
+
+    /* 페이지 제목 */
+    body main:not(.community-page) h1 {
+        font-size: 34px;
+    }
+
+    /* 소제목 */
+    body main:not(.community-page) h2 {
+        font-size: 22px;
+    }
+
+    /* 본문 */
+    body main:not(.community-page) p,
+    body main:not(.community-page) li {
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    /* 입력창 및 버튼 */
+    body main:not(.community-page) input,
+    body main:not(.community-page) textarea,
+    body main:not(.community-page) select,
+    body main:not(.community-page) button {
+        font-size: 16px;
+    }
+
+    /* 입력 항목 이름 */
+    body main:not(.community-page) label {
+        font-size: 16px;
+    }
+
+    /* 목록으로 돌아가기 */
+    body main:not(.community-page) .back-button {
+        font-size: 17px;
+    }
+}

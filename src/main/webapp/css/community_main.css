@@ -537,6 +537,109 @@
 }
 /* 게시글 제목 굵기 조절 */
 .community-page .post-text h2 {
-    font-weight: 400 !important;
+    font-weight: 700 !important;
     font-synthesis: none;
+}
+/* ========================================
+   커뮤니티 전체 화면 크기 확대
+======================================== */
+
+@media (min-width: 900px) {
+
+    /* 전체 너비 */
+    .community-page {
+        width: min(100%, 1220px);
+        padding: 32px 32px 60px;
+        font-size: 17px;
+    }
+
+    /* 현재 위치 */
+    .community-page .breadcrumb {
+        font-size: 15px;
+    }
+
+    /* 메인 제목 */
+    .community-page .page-intro h1 {
+        font-size: 36px;
+    }
+
+    /* 메인 설명 */
+    .community-page .page-intro p {
+        font-size: 17px;
+    }
+
+    /* 게시판 메뉴 */
+    .community-page .board-tab {
+        min-height: 56px;
+        font-size: 18px;
+    }
+
+    /* 이용 안내 */
+    .community-page .guide-note {
+        padding: 22px 26px;
+        font-size: 17px;
+    }
+
+    .community-page .guide-note p {
+        font-size: 15px;
+    }
+
+    /* 검색 영역 */
+    .community-page .field {
+        font-size: 15px;
+    }
+
+    .community-page select,
+    .community-page .search-input,
+    .community-page .search-button {
+        height: 46px;
+        font-size: 16px;
+    }
+
+    .community-page .search-input input {
+        font-size: 16px;
+    }
+
+    /* 게시글 목록 */
+    .community-page .post-row {
+        grid-template-columns: 150px minmax(0, 1fr) auto;
+        padding: 22px 16px;
+    }
+
+    /* 카테고리 배지 */
+    .community-page .tag {
+        font-size: 14px;
+        padding: 5px 12px;
+    }
+
+    /* 게시글 제목 */
+    .community-page .post-text h2 {
+        font-size: 19px;
+    }
+
+    /* 작성자 및 작성일 */
+    .community-page .post-text p {
+        font-size: 14px;
+    }
+
+    /* 조회수, 댓글, 좋아요 */
+    .community-page .post-stats,
+    .community-page .comment-count {
+        font-size: 15px;
+    }
+
+    /* 글쓰기 영역 */
+    .community-page .compose h2 {
+        font-size: 20px;
+    }
+
+    .community-page .compose-options label,
+    .community-page .region-choice {
+        font-size: 16px;
+    }
+
+    .community-page .post-button {
+        min-height: 46px;
+        font-size: 17px;
+    }
 }
