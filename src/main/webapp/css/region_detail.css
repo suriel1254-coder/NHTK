@@ -1,0 +1,1540 @@
+@charset "UTF-8";
+
+
+/* =====================================
+   기본 설정
+===================================== */
+
+.rd-page,
+.rd-page * {
+    box-sizing: border-box;
+}
+
+.rd-page {
+
+    --main: #5fa8df;
+    --light: #eff8ff;
+    --border: #c4e2fb;
+
+    position: relative;
+
+    width: 100%;
+
+    background: #fff;
+
+    color: #101f43;
+
+    font-family:
+        "Zen Maru Gothic",
+        "Yu Gothic",
+        Meiryo,
+        sans-serif;
+}
+
+.rd-page h1,
+.rd-page h2,
+.rd-page h3,
+.rd-page p,
+.rd-page form {
+    margin: 0;
+}
+
+.rd-page button,
+.rd-page input,
+.rd-page select {
+    font-family: inherit;
+}
+
+.rd-page button {
+    cursor: pointer;
+}
+
+.rd-page button,
+.rd-page a {
+
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+}
+
+.rd-page button:focus-visible,
+.rd-page a:focus-visible,
+.rd-page input:focus-visible,
+.rd-page select:focus-visible {
+
+    outline: 3px solid #438bc6;
+
+    outline-offset: 3px;
+}
+
+
+/* =====================================
+   카테고리 색상
+===================================== */
+
+.rd-rent {
+
+    --main: #e76994;
+    --light: #fff2f7;
+    --border: #ffc7dc;
+}
+
+.rd-cost {
+
+    --main: #438fd8;
+    --light: #edf7ff;
+    --border: #b9ddff;
+}
+
+.rd-traffic {
+
+    --main: #56a153;
+    --light: #f0faed;
+    --border: #bce5b3;
+}
+
+
+/* =====================================
+   전체 레이아웃
+===================================== */
+
+.rd-container {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(92%, 1440px);
+
+    margin: 0 auto;
+
+    padding: 28px 0 40px;
+}
+
+
+/* =====================================
+   현재 위치
+===================================== */
+
+.rd-breadcrumb {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 13px;
+
+    margin-bottom: 30px;
+
+    color: #526078;
+
+    font-size: clamp(15px, 1.3vw, 21px);
+
+    font-weight: 700;
+}
+
+.rd-breadcrumb button {
+
+    border: none;
+
+    padding: 0;
+
+    background: transparent;
+
+    color: inherit;
+
+    font-size: inherit;
+
+    font-weight: inherit;
+}
+
+.rd-breadcrumb button:hover {
+    color: var(--main);
+}
+
+
+/* =====================================
+   상단 지역 소개
+===================================== */
+
+.rd-hero {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1.08fr;
+
+    gap: 45px;
+
+    align-items: center;
+
+    margin-bottom: 60px;
+}
+
+.rd-english {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+    font-size: clamp(18px, 1.6vw, 26px);
+
+    font-weight: 900;
+
+    letter-spacing: 1.5px;
+
+    color: #526079;
+}
+
+.rd-point {
+
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    width: 11px;
+
+    height: 34px;
+
+    border-radius: 20px;
+
+    background: var(--main);
+}
+
+.rd-hero h1 {
+
+    font-size: clamp(40px, 4vw, 68px);
+
+    line-height: 1.25;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+}
+
+.rd-hero p {
+
+    margin-top: 17px;
+
+    font-size: clamp(17px, 1.4vw, 22px);
+
+    font-weight: 700;
+
+    line-height: 1.8;
+
+    color: #526079;
+}
+
+
+/* =====================================
+   사진 및 지도
+===================================== */
+
+.rd-visual {
+
+    position: relative;
+
+    min-width: 0;
+}
+
+.rd-photo {
+
+    display: block;
+
+    width: 100%;
+
+    height: clamp(230px, 22vw, 335px);
+
+    object-fit: cover;
+
+    border-radius: 34px;
+
+    background: #edf6ff;
+}
+
+.rd-map {
+
+    position: absolute;
+
+    right: 0;
+
+    bottom: -32px;
+
+    width: clamp(115px, 12vw, 175px);
+
+    height: clamp(110px, 12vw, 175px);
+
+    filter: drop-shadow(
+        0 5px 5px rgba(27, 52, 80, .17)
+    );
+
+    pointer-events: none;
+}
+
+.rd-map svg {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+}
+
+
+/* =====================================
+   카테고리 버튼
+===================================== */
+
+.rd-tabs {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+.rd-tab {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 14px;
+
+    min-height: 78px;
+
+    padding: 15px;
+
+    border: 2px solid;
+
+    border-radius: 22px;
+
+    color: #122446;
+
+    font-size: clamp(17px, 1.7vw, 25px);
+
+    font-weight: 900;
+}
+
+.rd-tab svg {
+
+    width: 35px;
+
+    height: 35px;
+
+    flex-shrink: 0;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+.rent-tab {
+
+    background: #fff3f7;
+
+    border-color: #ffcadc;
+}
+
+.rent-tab svg {
+    color: #e76d99;
+}
+
+.cost-tab {
+
+    background: #eff8ff;
+
+    border-color: #b9dbff;
+}
+
+.cost-tab svg {
+    color: #3889d5;
+}
+
+.traffic-tab {
+
+    background: #f0faed;
+
+    border-color: #c1e8bb;
+}
+
+.traffic-tab svg {
+    color: #519f4c;
+}
+
+.rd-tab.active {
+
+    background: var(--light);
+
+    border-color: var(--main);
+
+    box-shadow:
+        inset 0 -5px 0 var(--main);
+}
+
+.rd-tab:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 7px 16px rgba(55, 95, 132, .12);
+}
+
+
+/* =====================================
+   공통 섹션
+===================================== */
+
+.rd-section {
+    margin-top: 45px;
+}
+
+.rd-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 22px !important;
+
+    font-size: clamp(23px, 2vw, 32px);
+
+    font-weight: 900;
+}
+
+.rd-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+
+    gap: 18px;
+}
+
+
+/* =====================================
+   통계 카드
+===================================== */
+
+.rd-stat {
+
+    padding: 26px;
+
+    border: 1.5px solid var(--border);
+
+    border-radius: 23px;
+
+    background: linear-gradient(
+        145deg,
+        #fff,
+        var(--light)
+    );
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.rd-stat:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 7px 18px rgba(61, 102, 135, .1);
+}
+
+.rd-stat h3 {
+
+    font-size: 24px;
+
+    font-weight: 900;
+}
+
+.rd-stat p {
+
+    margin-top: 10px;
+
+    color: #52637b;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    line-height: 1.7;
+}
+
+.rd-price {
+
+    margin: 12px 0;
+
+    color: #162f52;
+
+    font-size: clamp(31px, 2.6vw, 43px);
+
+    font-weight: 900;
+}
+
+.rd-price small {
+    font-size: .46em;
+}
+
+.rd-bar {
+
+    height: 12px;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    border-radius: 30px;
+
+    background: #e7edf4;
+}
+
+.rd-bar span {
+
+    display: block;
+
+    max-width: 100%;
+
+    height: 100%;
+
+    border-radius: 30px;
+
+    background: var(--main);
+}
+
+.rd-index-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 14px;
+
+    padding-top: 13px;
+
+    border-top: 1px solid #dce6f0;
+
+    font-size: 17px;
+
+    font-weight: 700;
+}
+
+
+/* =====================================
+   파스텔 안내 카드
+===================================== */
+
+.rd-box {
+
+    border: 1.5px solid;
+
+    border-radius: 23px;
+
+    padding: 26px;
+}
+
+.rd-box.pink {
+
+    background: #fff2f7;
+
+    border-color: #ffd4e3;
+}
+
+.rd-box.yellow {
+
+    background: #fffaec;
+
+    border-color: #f5e3b8;
+}
+
+.rd-box.blue {
+
+    background: #edf7ff;
+
+    border-color: #c7e3fc;
+}
+
+.rd-box.green {
+
+    background: #f1faed;
+
+    border-color: #cfe7c4;
+}
+
+.rd-box.soft {
+
+    background: var(--light);
+
+    border-color: var(--border);
+}
+
+.rd-box h3 {
+
+    font-size: 22px;
+
+    font-weight: 900;
+}
+
+.rd-box p {
+
+    margin-top: 12px;
+
+    color: #40546f;
+
+    font-size: 17px;
+
+    font-weight: 500;
+
+    line-height: 1.8;
+}
+
+.rd-box ul {
+
+    padding-left: 22px;
+
+    margin: 0;
+}
+
+.rd-box li {
+
+    font-size: 17px;
+
+    line-height: 1.9;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+.rd-number {
+
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: #5a7490;
+
+    font-size: 18px;
+
+    font-weight: 900;
+}
+
+
+/* =====================================
+   안내 목록
+===================================== */
+
+.rd-list {
+
+    padding: 8px 30px;
+
+    border: 1.5px solid #dce6ef;
+
+    border-radius: 23px;
+
+    background: #fff;
+}
+
+.rd-list > div {
+
+    display: grid;
+
+    grid-template-columns: minmax(200px, 32%) 1fr;
+
+    align-items: center;
+
+    gap: 25px;
+
+    padding: 23px 0;
+
+    border-bottom: 1px solid #eaf0f5;
+}
+
+.rd-list > div:last-child {
+    border-bottom: 0;
+}
+
+.rd-list h3 {
+
+    font-size: 19px;
+
+    font-weight: 900;
+}
+
+.rd-list p {
+
+    font-size: 17px;
+
+    font-weight: 500;
+
+    color: #43566e;
+
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   계산기
+===================================== */
+
+.rd-calculator {
+
+    padding: 30px;
+
+    border: 2px solid var(--border);
+
+    border-radius: 26px;
+
+    background: var(--light);
+}
+
+.rd-fields {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+.rd-fields label {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+    font-size: 17px;
+
+    font-weight: 700;
+}
+
+.rd-fields input,
+.rd-fields select {
+
+    width: 100%;
+
+    min-width: 0;
+
+    height: 55px;
+
+    padding: 0 17px;
+
+    border: 1.5px solid #d4e1ee;
+
+    border-radius: 14px;
+
+    background: #fff;
+
+    color: #182f52;
+
+    font-size: 18px;
+
+    font-weight: 700;
+}
+
+.rd-fields input:focus,
+.rd-fields select:focus {
+    border-color: var(--main);
+}
+
+.rd-fields input:invalid {
+    border-color: #d65872;
+}
+
+.rd-result {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 25px;
+
+    padding: 25px;
+
+    background: #fff;
+
+    border-radius: 20px;
+}
+
+.rd-result p {
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+    color: #40536c;
+}
+
+.rd-result strong {
+
+    text-align: right;
+
+    color: #15355c;
+
+    font-size: clamp(26px, 2.5vw, 40px);
+
+    font-weight: 900;
+}
+
+#fareAdvice,
+#fareDays {
+
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    font-size: 18px;
+
+    font-weight: 900;
+
+    color: #347b42;
+}
+
+#fareAdvice:empty,
+#fareDays:empty {
+    display: none;
+}
+
+
+/* =====================================
+   생활비 표
+===================================== */
+
+.rd-table-wrap {
+
+    overflow-x: auto;
+
+    border: 1.5px solid #d4e6f5;
+
+    border-radius: 22px;
+}
+
+.rd-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 18px;
+}
+
+.rd-table th,
+.rd-table td {
+
+    padding: 18px 24px;
+
+    text-align: right;
+
+    white-space: nowrap;
+}
+
+.rd-table th:first-child,
+.rd-table td:first-child {
+    text-align: left;
+}
+
+.rd-table thead {
+
+    background: #e7f4ff;
+
+    color: #234b72;
+
+    font-weight: 900;
+}
+
+.rd-table tbody tr {
+
+    border-bottom: 1px solid #edf2f7;
+}
+
+.rd-table tbody tr:nth-child(even) {
+    background: #f8fbff;
+}
+
+.rd-table tbody tr:hover {
+    background: #edf7ff;
+}
+
+.rd-table tbody td {
+    font-weight: 700;
+}
+
+.rd-table tfoot {
+
+    background: #e7f4ff;
+
+    font-size: 20px;
+
+    font-weight: 900;
+}
+
+
+/* =====================================
+   교통카드
+===================================== */
+
+.rd-ic-summary {
+
+    display: grid;
+
+    grid-template-columns: minmax(260px, 360px) 1fr;
+
+    align-items: center;
+
+    gap: 40px;
+
+    padding: 35px;
+
+    border: 2px solid #c8e8c0;
+
+    border-radius: 27px;
+
+    background: linear-gradient(
+        120deg,
+        #f0faed,
+        #fff
+    );
+}
+
+.rd-ic-card {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    overflow: hidden;
+
+    width: 100%;
+
+    aspect-ratio: 1.58;
+
+    padding: 22px;
+
+    border-radius: 22px;
+
+    color: #fff;
+
+    background: linear-gradient(
+        135deg,
+        #327654,
+        #4c936f
+    );
+
+    box-shadow: 0 12px 23px
+        rgba(46, 112, 76, .2);
+}
+
+.rd-ic-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+
+    height: 220px;
+
+    right: -80px;
+
+    bottom: -130px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .13);
+}
+
+.rd-ic-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 160px;
+
+    height: 160px;
+
+    right: 20px;
+
+    top: -100px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .1);
+}
+
+.rd-ic-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    font-size: 16px;
+
+    font-weight: 900;
+}
+
+.rd-chip {
+
+    width: 42px;
+
+    height: 30px;
+
+    border-radius: 7px;
+
+    border: 1px solid #d5b468;
+
+    background: linear-gradient(
+        135deg,
+        #ffedaa,
+        #e4c075
+    );
+}
+
+.rd-ic-card strong {
+
+    position: relative;
+
+    z-index: 1;
+
+    font-size: clamp(17px, 1.45vw, 23px);
+
+    line-height: 1.3;
+
+    font-weight: 900;
+
+    overflow-wrap: anywhere;
+}
+
+.rd-ic-card small {
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.rd-ic-info .rd-area {
+
+    display: inline-block;
+
+    padding: 8px 15px;
+
+    background: #deefd7;
+
+    border-radius: 25px;
+
+    color: #34633d;
+
+    font-size: 15px;
+
+    font-weight: 700;
+}
+
+.rd-ic-info h3 {
+
+    margin: 17px 0;
+
+    font-size: clamp(24px, 2.2vw, 35px);
+
+    font-weight: 900;
+}
+
+.rd-ic-info p {
+
+    font-size: 18px;
+
+    font-weight: 500;
+
+    line-height: 1.9;
+}
+
+
+/* =====================================
+   외부 연결
+===================================== */
+
+.rd-link {
+
+    display: inline-block;
+
+    margin-top: 18px;
+
+    padding: 11px 18px;
+
+    border: 1.5px solid var(--border);
+
+    border-radius: 30px;
+
+    background: #fff;
+
+    color: #234667;
+
+    font-size: 15px;
+
+    font-weight: 900;
+
+    text-decoration: none;
+}
+
+.rd-link:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 4px 12px rgba(61, 102, 135, .12);
+}
+
+.rd-note {
+
+    margin-top: 16px !important;
+
+    color: #536780;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   시뮬레이터
+===================================== */
+
+.rd-page .rd-simulator {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 25px;
+
+    margin-top: 40px;
+
+    padding: 30px;
+
+    border: 2px solid #f5dfae;
+
+    border-radius: 25px;
+
+    background: #fff9e9;
+}
+
+.rd-simulator h3 {
+
+    font-size: 23px;
+
+    font-weight: 900;
+}
+
+.rd-simulator p {
+
+    margin-top: 10px;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+}
+
+.rd-simulator button {
+
+    flex-shrink: 0;
+
+    padding: 15px 25px;
+
+    border: 2px solid #edcd86;
+
+    border-radius: 35px;
+
+    background: #fff;
+
+    color: #172b49;
+
+    font-size: 18px;
+
+    font-weight: 900;
+}
+
+.rd-simulator button:hover {
+
+    transform: translateY(-3px);
+
+    background: #fff0c8;
+}
+
+
+/* =====================================
+   출처
+===================================== */
+
+.rd-source {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 13px;
+
+    margin-top: 45px;
+
+    padding: 27px 30px;
+
+    border: 1.5px solid #dce7f1;
+
+    border-radius: 22px;
+
+    background: #f8fbfe;
+}
+
+.rd-source h3 {
+
+    font-size: 21px;
+
+    font-weight: 900;
+}
+
+.rd-source a {
+
+    text-decoration: none;
+
+    color: #316d9c;
+
+    font-size: 16px;
+
+    font-weight: 700;
+}
+
+.rd-source a:hover {
+    text-decoration: underline;
+}
+
+.rd-source small {
+
+    margin-top: 5px;
+
+    color: #61748b;
+
+    font-size: 14px;
+}
+
+
+/* =====================================
+   돌아가기
+===================================== */
+
+.rd-page .rd-back-form {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 40px;
+}
+
+.rd-back {
+
+    padding: 15px 38px;
+
+    border: 2px solid #acd5fb;
+
+    border-radius: 35px;
+
+    background: #fff;
+
+    color: #173655;
+
+    font-size: 19px;
+
+    font-weight: 900;
+}
+
+.rd-back:hover {
+
+    transform: translateY(-3px);
+
+    background: #edf7ff;
+}
+
+
+/* =====================================
+   하단 풍경
+===================================== */
+
+.rd-page > .region-scenery {
+
+    position: relative;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 0;
+
+    line-height: 0;
+
+    pointer-events: none;
+}
+
+.rd-page > .region-scenery img,
+.rd-page > .region-scenery svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+}
+
+
+/* =====================================
+   태블릿
+===================================== */
+
+@media (max-width: 900px) {
+
+    .rd-hero {
+
+        gap: 25px;
+
+        margin-bottom: 50px;
+    }
+
+    .rd-tabs {
+        gap: 10px;
+    }
+
+    .rd-tab {
+
+        gap: 9px;
+
+        min-height: 65px;
+    }
+
+    .rd-tab svg {
+
+        width: 28px;
+
+        height: 28px;
+    }
+
+    .rd-ic-summary {
+
+        grid-template-columns: 270px 1fr;
+
+        padding: 24px;
+
+        gap: 25px;
+    }
+
+    .rd-page .rd-simulator {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+}
+
+
+/* =====================================
+   모바일
+===================================== */
+
+@media (max-width: 680px) {
+
+    .rd-container {
+
+        width: 90%;
+
+        padding-top: 20px;
+    }
+
+    .rd-breadcrumb {
+
+        gap: 7px;
+
+        font-size: 13px;
+    }
+
+    .rd-hero {
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+    }
+
+    .rd-hero h1 {
+        font-size: 40px;
+    }
+
+    .rd-hero p {
+        font-size: 16px;
+    }
+
+    .rd-photo {
+
+        height: 200px;
+
+        border-radius: 24px;
+    }
+
+    .rd-map {
+
+        width: 110px;
+
+        height: 110px;
+
+        bottom: -22px;
+    }
+
+    .rd-tabs {
+        gap: 7px;
+    }
+
+    .rd-tab {
+
+        flex-direction: column;
+
+        gap: 8px;
+
+        padding: 12px 3px;
+
+        border-radius: 15px;
+
+        font-size: 13px;
+    }
+
+    .rd-section {
+        margin-top: 33px;
+    }
+
+    .rd-heading {
+        font-size: 22px;
+    }
+
+    .rd-grid,
+    .rd-fields,
+    .rd-ic-summary {
+
+        grid-template-columns: 1fr;
+    }
+
+    .rd-ic-card {
+
+        max-width: 340px;
+
+        min-height: 190px;
+
+        margin: 0 auto;
+    }
+
+    .rd-stat,
+    .rd-box,
+    .rd-calculator,
+    .rd-ic-summary,
+    .rd-source {
+
+        padding: 20px;
+    }
+
+    .rd-list {
+        padding: 8px 20px;
+    }
+
+    .rd-list > div {
+
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+    }
+
+    .rd-list p,
+    .rd-box p,
+    .rd-box li {
+        font-size: 16px;
+    }
+
+    .rd-result {
+
+        grid-template-columns: 1fr;
+
+        gap: 8px;
+
+        padding: 20px;
+    }
+
+    .rd-result strong {
+
+        text-align: left;
+
+        margin-bottom: 15px;
+    }
+
+    .rd-table {
+
+        font-size: 15px;
+    }
+
+    .rd-table th,
+    .rd-table td {
+
+        padding: 14px 13px;
+    }
+
+    .rd-table tfoot {
+        font-size: 16px;
+    }
+
+    .rd-simulator button {
+
+        width: 100%;
+
+        font-size: 15px;
+    }
+
+    .rd-back {
+
+        padding: 14px 24px;
+
+        font-size: 16px;
+    }
+}

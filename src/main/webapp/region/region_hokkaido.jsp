@@ -9,7 +9,7 @@
 <c:url var="indexUrl" value="/Index" />
 <c:url var="regionUrl" value="/Region" />
 <c:url var="guideUrl" value="/Guide" />
-
+<c:url var="detailUrl" value="/RegionDetail" />
 
 <%-- 홋카이도 대표 사진 --%>
 <c:url var="photoUrl"
@@ -193,9 +193,9 @@
                      1. 집세
                 ====================================== --%>
 
-                <form action="${regionUrl}"
-                      method="post"
-                      class="region-card-form">
+	                <form action="${detailUrl}"
+					      method="post"
+					      class="region-card-form">
 
                     <input type="hidden"
                            name="region"
@@ -272,9 +272,9 @@
                      2. 평균 생활비
                 ====================================== --%>
 
-                <form action="${regionUrl}"
-                      method="post"
-                      class="region-card-form">
+	                <form action="${detailUrl}"
+					      method="post"
+					      class="region-card-form">
 
                     <input type="hidden"
                            name="region"
@@ -346,9 +346,9 @@
                      3. 교통
                 ====================================== --%>
 
-                <form action="${regionUrl}"
-                      method="post"
-                      class="region-card-form">
+	                <form action="${detailUrl}"
+					      method="post"
+					      class="region-card-form">
 
                     <input type="hidden"
                            name="region"

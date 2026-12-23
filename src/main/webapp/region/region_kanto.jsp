@@ -7,6 +7,8 @@
 
 <c:set var="root"
     value="${pageContext.request.contextPath}" />
+    
+<c:url var="detailUrl" value="/RegionDetail" />
 
 <!DOCTYPE html>
 <html lang="ja">
@@ -297,9 +299,9 @@
                      1. 집세
                 ============================== -->
 
-                <form action="${root}/Region"
-                      method="post"
-                      class="region-card-form">
+	                <form action="${detailUrl}"
+					      method="post"
+					      class="region-card-form">
 
                     <input type="hidden"
                            name="region"
@@ -379,9 +381,9 @@
                      2. 평균 생활비
                 ============================== -->
 
-                <form action="${root}/Region"
-                      method="post"
-                      class="region-card-form">
+	                <form action="${detailUrl}"
+					      method="post"
+					      class="region-card-form">
 
                     <input type="hidden"
                            name="region"
@@ -454,9 +456,9 @@
                      3. 교통
                 ============================== -->
 
-                <form action="${root}/Region"
-                      method="post"
-                      class="region-card-form">
+	                <form action="${detailUrl}"
+					      method="post"
+					      class="region-card-form">
 
                     <input type="hidden"
                            name="region"
